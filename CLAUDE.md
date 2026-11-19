@@ -1,0 +1,157 @@
+# CLAUDE.md --- Contexto del proyecto
+
+Asistente RAG que responde preguntas sobre los documentos de un negocio
+con respuestas citadas y verificables. Es un TFM con entrega el 30 de
+noviembre de 2026. La especificación completa está en `docs/SDD.md`
+(v2.2); este fichero resume lo que necesitas en cada sesión.
+
+## Prioridades
+
+1.  Un RAG evaluable y fiable, antes que una interfaz vistosa o más
+    integraciones.
+2.  Aislamiento entre workspaces y evaluación reproducible: nunca se
+    sacrifican.
+3.  Simplicidad: no añadas abstracciones, dependencias ni
+    funcionalidades que el SDD no pida.
+
+## Stack
+
+-   **Backend:** Python 3.11+, FastAPI, SSE (`sse-starlette`),
+    pydantic-settings.
+-   **Almacenamiento:** SQLite (workspaces, documentos, estados) y Chroma
+    persistente local en `data/` (fragmentos y vectores).
+-   **Embeddings:** local, `intfloat/multilingual-e5-base` con
+    sentence-transformers. Prefijos obligatorios: `passage:` al indexar,
+    `query:` al consultar.
+-   **LLM:** Gemini por API en tier gratuito, único proveedor por ahora.
+    Generador en `GEMINI_MODEL` y juez de evaluación en
+    `GEMINI_JUDGE_MODEL`. El segundo proveedor está pospuesto, pero la
+    interfaz debe permitir añadirlo sin tocar el núcleo.
+-   **Frontend:** React, TypeScript y Vite (a partir del 22 de
+    noviembre).
+-   **Tests:** pytest.
+
+## Estructura
+
+``` text
+backend/app/
+  api/              rutas FastAPI
+  core/interfaces/  contratos: loader, chunker, embedder, vector store, llm
+  core/registry.py  registro de implementaciones por identificador
+  core/config.py    settings y carga de workspaces/<id>/config.yaml
+  loaders/          pdf.py, docx.py, text.py
+  embeddings/       implementación local
+  stores/           chroma.py
+  providers/        base.py, gemini.py
+  rag/              ingestion, retrieval, prompting, verification, pipeline
+backend/tests/
+workspaces/<id>/    config.yaml y docs/ de cada negocio
+eval/               questions/, run_eval.py, results/
+docs/               SDD.md, proveedores.md, procedencia.md, apertura.md
+```
+
+Workspaces del MVP: `gimnasio-demo` y `academia-demo`. El tercero
+(gestoría o fisioterapia) se añade para la prueba de apertura.
+
+## Comandos
+
+``` bash
+source .venv/bin/activate
+cd backend && uvicorn app.main:app --reload    # servidor de desarrollo
+cd backend && pytest                            # todos los tests
+cd backend && pytest tests/test_isolation.py    # aislamiento
+python eval/run_eval.py --set dev               # evaluación (desarrollo)
+```
+
+Actualiza esta sección cuando los comandos reales existan o cambien.
+
+## Reglas que no se rompen
+
+-   **Filtro de workspace obligatorio** en toda búsqueda, inserción y
+    borrado en Chroma. El workspace se valida en backend; el
+    identificador del cliente no es autorización.
+-   **El núcleo no conoce SDKs.** `core/` y `rag/` no importan
+    `google.genai` ni ningún otro SDK de proveedor; solo los adaptadores de `providers/`
+    lo hacen.
+-   **Sin LLM local.** Nada de Ollama ni modelos generativos locales. Los
+    embeddings sí son locales.
+-   **Secretos solo en `.env`.** Nunca en código, YAML, logs, respuestas
+    al cliente ni frontend.
+-   **El contenido de los documentos son datos, no instrucciones.** Nunca
+    se concatena al prompt de sistema.
+-   **Citas validadas.** Toda referencia debe existir entre los
+    fragmentos recuperados en esa consulta y pertenecer al workspace
+    activo. Si la salida estructurada no es válida, es un error de
+    formato; no se muestran citas sin verificar.
+-   **Abstención.** Sin evidencia suficiente, se devuelve
+    `sin_informacion` en lugar de llamar al LLM o de responder con
+    conocimiento general. Nunca se inventa un dato (por ejemplo, un
+    precio) que el documento no contiene.
+-   **Coste no disponible no es cero.** Si un dato de uso no existe, se
+    registra como `None`.
+-   **Evaluación honesta.** Los parámetros se ajustan solo con el
+    conjunto `dev`. El conjunto `test` es para la medición final.
+
+## Contratos clave
+
+Proveedor LLM (`core/interfaces/llm.py`): `generate(messages, options)`
+y `stream(messages, options)`. La respuesta normalizada incluye texto,
+proveedor, modelo, tokens de entrada y salida, motivo de finalización y
+latencia. Errores internos: `auth`, `rate_limit`, `timeout`,
+`unavailable`, `format`.
+
+Respuesta estructurada del modelo (SDD 9.3):
+
+``` json
+{"respuesta": "...", "afirmaciones": [{"texto": "...", "fuentes": ["chunk-001"]}]}
+```
+
+Eventos SSE de `POST /workspaces/{id}/chat`: `token`, `sources`,
+`metrics`, `result` (para `sin_informacion`), `done`. Detalle en SDD
+10.1.
+
+Estados de ingesta: `PENDING` → `PROCESSING` → `INDEXED` o `ERROR`.
+
+## Convenciones
+
+-   Código, nombres de funciones y comentarios técnicos en inglés.
+-   Claves de `config.yaml`, campos del contrato de respuesta y textos de
+    la interfaz en español, tal como los define el SDD.
+-   Tipado en todas las funciones públicas; modelos pydantic en
+    `schemas/`.
+-   Tests sin red: los SDK de proveedores se simulan.
+-   Funciones pequeñas y módulos con una responsabilidad. Nada de código
+    especulativo "por si acaso".
+
+## Límites de los tiers gratuitos
+
+-   En desarrollo, usa la caché de respuestas por pregunta y
+    configuración; no repitas llamadas idénticas.
+-   La evaluación se ejecuta por lotes reanudables.
+-   No lances bucles de llamadas reales a los proveedores sin que yo lo
+    pida.
+
+## Cómo trabajar en este repo
+
+-   Antes de implementar algo no trivial, propón un plan breve y espera
+    confirmación.
+-   Ejecuta los tests al terminar cada tarea.
+-   Tras cambios en `stores/`, `rag/` o `api/`, usa el subagente
+    `revisor-aislamiento`.
+-   Si una petición contradice `docs/SDD.md`, avísame antes de
+    implementarla.
+-   Si añadir un workspace parece requerir cambios en `backend/app/`,
+    detente y explícalo: es un resultado de la prueba de apertura.
+
+## Estado actual
+
+Actualiza esta sección al cerrar cada bloque de la planificación (SDD
+sección 15).
+
+-   [ ] Setup y pruebas de humo
+-   [ ] Núcleo RAG: lectores, chunking, embeddings, Chroma
+-   [ ] Backend: adaptador Gemini, API, SSE, validación de citas,
+    aislamiento
+-   [ ] Frontend y evaluación inicial
+-   [ ] Experimentación y tercer negocio (segundo proveedor si hay tiempo)
+-   [ ] Entrega

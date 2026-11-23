@@ -18,6 +18,11 @@ def get_loader(file: Path) -> Loader:
     return loader_cls()
 
 
+from app.loaders.docx import DocxLoader  # noqa: E402
 from app.loaders.pdf import PdfLoader  # noqa: E402
+from app.loaders.text import MarkdownLoader, TextLoader  # noqa: E402
 
 register_loader(".pdf", PdfLoader)
+register_loader(".docx", DocxLoader)
+register_loader(".txt", TextLoader)
+register_loader(".md", MarkdownLoader)

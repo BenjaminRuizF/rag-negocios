@@ -36,7 +36,7 @@ def test_ingest_document_indexes_and_returns_chunk_count(tmp_path):
 
 
 def test_ingest_document_propagates_unsupported_extension(tmp_path):
-    unsupported = tmp_path / "documento.docx"
+    unsupported = tmp_path / "documento.rtf"
     unsupported.write_bytes(b"contenido irrelevante")
     store = ChromaVectorStore(tmp_path / "chroma")
 
@@ -48,7 +48,7 @@ def test_ingest_workspace_skips_unsupported_files_without_aborting(tmp_path):
     docs_dir = tmp_path / "docs"
     docs_dir.mkdir()
     shutil.copy(FIXTURE, docs_dir / "sample.pdf")
-    (docs_dir / "otro.docx").write_bytes(b"contenido irrelevante")
+    (docs_dir / "otro.rtf").write_bytes(b"contenido irrelevante")
     store = ChromaVectorStore(tmp_path / "chroma")
 
     results = ingest_workspace("gimnasio-demo", docs_dir, ParagraphChunker(), _FakeEmbedder(), store)
@@ -57,8 +57,8 @@ def test_ingest_workspace_skips_unsupported_files_without_aborting(tmp_path):
     assert by_name["sample.pdf"].chunks_indexed is not None
     assert by_name["sample.pdf"].chunks_indexed > 0
     assert by_name["sample.pdf"].error is None
-    assert by_name["otro.docx"].chunks_indexed is None
-    assert by_name["otro.docx"].error is not None
+    assert by_name["otro.rtf"].chunks_indexed is None
+    assert by_name["otro.rtf"].error is not None
 
 
 def test_ingest_workspace_returns_one_result_per_file(tmp_path):
@@ -66,9 +66,9 @@ def test_ingest_workspace_returns_one_result_per_file(tmp_path):
     docs_dir.mkdir()
     shutil.copy(FIXTURE, docs_dir / "a.pdf")
     shutil.copy(FIXTURE, docs_dir / "b.pdf")
-    (docs_dir / "c.docx").write_bytes(b"x")
+    (docs_dir / "c.rtf").write_bytes(b"x")
     store = ChromaVectorStore(tmp_path / "chroma")
 
     results = ingest_workspace("gimnasio-demo", docs_dir, ParagraphChunker(), _FakeEmbedder(), store)
 
-    assert [result.file_name for result in results] == ["a.pdf", "b.pdf", "c.docx"]
+    assert [result.file_name for result in results] == ["a.pdf", "b.pdf", "c.rtf"]

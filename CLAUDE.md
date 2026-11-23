@@ -154,8 +154,9 @@ sección 15).
 
 -   [x] Setup y pruebas de humo
 -   [x] Núcleo RAG: lectores, chunking, embeddings, Chroma
--   [ ] Backend: adaptador Gemini, API, SSE, validación de citas,
-    aislamiento
+-   [x] Backend: adaptador Gemini, API, SSE, validación de citas,
+    aislamiento (CRUD de administración de workspaces/documentos
+    pendiente: `POST/GET /workspaces`, subida y borrado de documentos)
 -   [ ] Frontend y evaluación inicial
 -   [ ] Experimentación y tercer negocio (segundo proveedor si hay tiempo)
 -   [ ] Entrega

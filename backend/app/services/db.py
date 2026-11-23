@@ -26,7 +26,11 @@ def connect(db_path: str | Path) -> sqlite3.Connection:
     path_str = str(db_path)
     if path_str != ":memory:":
         Path(path_str).parent.mkdir(parents=True, exist_ok=True)
-    conn = sqlite3.connect(path_str)
+    # check_same_thread=False: en la API, la conexion (un singleton via
+    # lru_cache en api/deps.py) se usa desde el hilo que atiende cada
+    # peticion, que FastAPI despacha en un threadpool para dependencias
+    # sincronas, nunca el hilo donde se creo la conexion.
+    conn = sqlite3.connect(path_str, check_same_thread=False)
     conn.row_factory = sqlite3.Row
     _init_schema(conn)
     return conn

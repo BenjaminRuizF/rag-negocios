@@ -135,6 +135,10 @@ Estados de ingesta: `PENDING` → `PROCESSING` → `INDEXED` o `ERROR`.
 
 -   Antes de implementar algo no trivial, propón un plan breve y espera
     confirmación.
+-   Cada plan aprobado se guarda en `docs/planes/<fecha>-<slug>.md` (fecha
+    `AAAA-MM-DD`) antes de implementar, con el commit que lo materializa
+    añadido al pie en cuanto exista. Es constancia del porqué de cada
+    decisión, útil para la memoria del TFM.
 -   Ejecuta los tests al terminar cada tarea.
 -   Tras cambios en `stores/`, `rag/` o `api/`, usa el subagente
     `revisor-aislamiento`.

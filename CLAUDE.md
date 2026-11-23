@@ -59,7 +59,7 @@ Workspaces del MVP: `gimnasio-demo` y `academia-demo`. El tercero
 source .venv/bin/activate
 cd backend && uvicorn app.main:app --reload    # servidor de desarrollo
 cd backend && pytest                            # todos los tests
-cd backend && pytest tests/test_isolation.py    # aislamiento
+cd backend && pytest tests/stores/test_chroma.py tests/rag/test_prompting.py  # aislamiento
 python eval/run_eval.py --set dev               # evaluación (desarrollo)
 ```
 

@@ -152,8 +152,8 @@ Estados de ingesta: `PENDING` → `PROCESSING` → `INDEXED` o `ERROR`.
 Actualiza esta sección al cerrar cada bloque de la planificación (SDD
 sección 15).
 
--   [ ] Setup y pruebas de humo
--   [ ] Núcleo RAG: lectores, chunking, embeddings, Chroma
+-   [x] Setup y pruebas de humo
+-   [x] Núcleo RAG: lectores, chunking, embeddings, Chroma
 -   [ ] Backend: adaptador Gemini, API, SSE, validación de citas,
     aislamiento
 -   [ ] Frontend y evaluación inicial

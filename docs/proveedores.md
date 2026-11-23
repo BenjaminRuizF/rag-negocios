@@ -19,6 +19,22 @@ Registro de decisiones y condiciones de uso de cada proveedor (SDD, secciones 7 
 > Rellenar tras crear la clave en aistudio.google.com. Comprobar los límites
 > y condiciones en la documentación oficial, ya que cambian con frecuencia.
 
+### Adaptador (`backend/app/providers/gemini.py`) — diferencias respecto al contrato
+
+- Gemini no tiene rol `system` nativo: los mensajes `Message(role="system", ...)`
+  se extraen y se concatenan en `config.system_instruction`, nunca entran en
+  la lista de `contents`. `assistant` se mapea al rol `"model"` de Gemini.
+- `GenerationOptions.timeout_seconds` se convierte a milisegundos
+  (`types.HttpOptions.timeout`), que es la unidad que exige el SDK.
+- `generate()` reintenta hasta 3 veces (backoff exponencial) solo errores
+  transitorios (`rate_limit`, `timeout`, `unavailable`); `auth` y `format`
+  nunca se reintentan. `stream()` no reintenta nunca, aunque el error sea
+  transitorio: reintentar a mitad de un streaming ya iniciado duplicaría
+  texto ya entregado al cliente.
+- Cualquier excepción del SDK no reconocida se traduce a `unavailable` en
+  vez de propagarse tal cual, para no filtrar tipos de excepción internos
+  del proveedor fuera de `providers/`.
+
 ## Segundo proveedor
 
 Pospuesto (SDD v2.2). Candidato inicial: Mistral. Condicionado al calendario.

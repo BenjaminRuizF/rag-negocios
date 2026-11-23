@@ -1,0 +1,28 @@
+workspace: academia-demo
+idioma: es
+tono: cercano y profesional
+
+modelo:
+  proveedor: gemini
+  nombre: gemini-3.5-flash-lite
+  temperatura: 0.1
+  max_tokens: 1000
+  timeout_segundos: 30
+
+embeddings:
+  proveedor: local
+  nombre: intfloat/multilingual-e5-base
+
+recuperacion:
+  fragmentos: 5
+  metrica: cosine
+  umbral: null
+  tamano_fragmento: 800
+  solape: 100
+  reranking: false
+
+reglas_extra:
+  - No dar precios que no aparezcan en los documentos.
+
+mensaje_sin_respuesta: >
+  No tengo esa información en los documentos disponibles.

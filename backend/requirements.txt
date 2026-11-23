@@ -10,6 +10,7 @@ chromadb
 sentence-transformers
 pypdf
 python-docx
+reportlab
 google-genai
 tenacity
 pytest

@@ -1,12 +1,12 @@
 """Evaluation harness: runs the real chat pipeline over the question
 dataset and computes the metrics that can be checked by existence
-(Recall@K, Precision@K, MRR, citation precision, isolation, latency).
-
-Faithfulness/accuracy/answer relevancy via the judge model are a
-separate, later block (SDD 12.3) -- not computed here.
+(Recall@K, Precision@K, MRR, citation precision, abstention, isolation,
+latency). With --juez, the judge model (eval/judge.py, SDD 12.3) adds
+accuracy, faithfulness, relevancy and invented data.
 
 Usage:
     python eval/run_eval.py --set dev
+    python eval/run_eval.py --set dev --juez
     python eval/run_eval.py --set dev --workspace gimnasio-demo --limit 2
     python eval/run_eval.py --cruzadas
 """
@@ -26,6 +26,7 @@ EVAL_DIR = REPO_ROOT / "eval"
 CACHE_DIR = EVAL_DIR / "results" / "cache"
 
 sys.path.insert(0, str(BACKEND_DIR))
+sys.path.insert(0, str(EVAL_DIR))
 
 from app.core.config import Settings, load_workspace_config, resolve_data_dir  # noqa: E402
 from app.core.interfaces.llm import LLMError  # noqa: E402
@@ -35,6 +36,11 @@ from app.rag.pipeline import run_chat  # noqa: E402
 from app.rag.prompting import build_messages  # noqa: E402
 from app.rag.retrieval import retrieve  # noqa: E402
 from app.stores.chroma import ChromaVectorStore  # noqa: E402
+from judge import Judge, summarize  # noqa: E402
+
+# Tier gratuito de GEMINI_JUDGE_MODEL (gemini-3.8-flash, docs/proveedores.md):
+# 5 peticiones/minuto y 20/dia. 13 s entre llamadas = <= 4,6/minuto.
+_JUDGE_MIN_SECONDS_BETWEEN_CALLS = 13.0
 
 WORKSPACES = ["gimnasio-demo", "academia-demo", "fisioterapia-demo"]
 
@@ -213,8 +219,30 @@ def _abstention_rates(rows: list[dict]) -> dict:
     }
 
 
+def _judge_summary(per_question: list[dict]) -> dict:
+    return {
+        "global": summarize(per_question),
+        "por_tipo": {
+            tipo: summarize([r for r in per_question if r["tipo"] == tipo])
+            for tipo in ("simple", "combinada", "sin_respuesta")
+            if any(r["tipo"] == tipo for r in per_question)
+        },
+        "por_workspace": {
+            workspace_id: summarize([r for r in per_question if r["workspace_id"] == workspace_id])
+            for workspace_id in sorted({r["workspace_id"] for r in per_question})
+        },
+    }
+
+
 def evaluate_set(
-    conjunto: str, workspace_filter: str | None, limit: int | None, model: str, embedder, vector_store, llm_provider
+    conjunto: str,
+    workspace_filter: str | None,
+    limit: int | None,
+    model: str,
+    embedder,
+    vector_store,
+    llm_provider,
+    judge: Judge | None = None,
 ) -> dict:
     per_question = []
     for workspace_id in WORKSPACES:
@@ -230,6 +258,10 @@ def evaluate_set(
             print(f"[{workspace_id}] {question['id']}: {question['pregunta']}")
             result = run_cached(workspace_id, question["pregunta"], config, model, embedder, vector_store, llm_provider)
             metrics = _metrics_for_question(question, result)
+            metrics["respuesta"] = result.get("respuesta")
+            if judge is not None:
+                metrics["n_afirmaciones"] = len(result.get("afirmaciones", []))
+                metrics.update(judge.evaluate(question, result))
             per_question.append({"id": question["id"], "workspace_id": workspace_id, **metrics})
 
     summary: dict = {"por_tipo": {}, "latencias_ms": []}
@@ -261,6 +293,9 @@ def evaluate_set(
         }
     elif latencies:
         summary["latencias_ms"] = {"mediana": round(latencies[0], 1), "p90": None}
+
+    if judge is not None:
+        summary["juez"] = _judge_summary(per_question)
 
     return {"conjunto": conjunto, "preguntas": per_question, "resumen": summary}
 
@@ -306,10 +341,18 @@ def main() -> None:
     parser.add_argument("--workspace", choices=WORKSPACES, help="Limitar a un workspace")
     parser.add_argument("--limit", type=int, help="Limitar el numero de preguntas (pruebas rapidas)")
     parser.add_argument("--cruzadas", action="store_true", help="Ejecutar eval/questions/cruzadas.json")
+    parser.add_argument("--juez", action="store_true", help="Evaluar con el modelo juez (GEMINI_JUDGE_MODEL)")
+    parser.add_argument(
+        "--juez-max-llamadas",
+        type=int,
+        help="Tope de llamadas reales al juez en esta ejecucion (su tier gratuito es de 20/dia)",
+    )
     args = parser.parse_args()
 
     if not args.cruzadas and args.set is None:
         parser.error("se requiere --set dev|test, o --cruzadas")
+    if args.juez and args.cruzadas:
+        parser.error("--juez solo se aplica a --set dev|test")
 
     settings = Settings()
     embedder = LocalEmbedder(settings.embeddings_model)
@@ -321,7 +364,19 @@ def main() -> None:
         output = evaluate_cruzadas(args.limit, settings.gemini_model, embedder, vector_store, llm_provider)
         prefix = "cruzadas"
     else:
-        output = evaluate_set(args.set, args.workspace, args.limit, settings.gemini_model, embedder, vector_store, llm_provider)
+        judge = None
+        if args.juez:
+            judge = Judge(
+                GeminiProvider(api_key=settings.gemini_api_key, model=settings.gemini_judge_model),
+                settings.gemini_judge_model,
+                CACHE_DIR / "juez",
+                _JUDGE_MIN_SECONDS_BETWEEN_CALLS,
+                max_calls=args.juez_max_llamadas,
+            )
+        output = evaluate_set(
+            args.set, args.workspace, args.limit, settings.gemini_model, embedder, vector_store, llm_provider, judge
+        )
+        output["modelos"] = {"generador": settings.gemini_model, "juez": settings.gemini_judge_model if args.juez else None}
         prefix = args.set
 
     timestamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")

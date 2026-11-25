@@ -11,6 +11,20 @@ Registro de decisiones y condiciones de uso de cada proveedor (SDD, secciones 7 
 - **Límite de peticiones por minuto (RPM):** 15.
 - **Límite de peticiones por día (RPD):** 500.
 - **Límite de tokens por minuto (TPM):** 250 000.
+- **Ámbito de esos límites:** son los del generador
+  (`gemini-3.5-flash-lite`).
+- **Límites del juez (`gemini-3.8-flash`), comprobados el 25-11-2026 en
+  el panel de AI Studio por el usuario:** 5 RPM, 250 000 TPM y **20 RPD**.
+  - Una primera ejecución de `run_eval.py --juez` espaciada 8 s
+    (7,5/min, por encima del límite) obtuvo solo 4 veredictos de 39:
+    `timeout`/`unavailable` al principio y `rate_limit` después. Los
+    reintentos del adaptador (hasta 3 por llamada) gastaban cuota extra.
+  - Ahora: 13 s entre llamadas (≤ 4,6/min), tope por ejecución con
+    `--juez-max-llamadas` y parada al primer `rate_limit`. Lo no evaluado
+    queda como `no_evaluado` y la siguiente ejecución lo retoma desde la
+    caché.
+  - Con 20 RPD, juzgar `dev` (~35 llamadas) y `test` (~20) exige
+    repartirlo en varios días.
 - Confirmado empíricamente en la primera ejecución completa del conjunto
   `dev` (`eval/run_eval.py`): sin espaciar las llamadas, una tanda de ~40
   preguntas sin pausa agota las 15 RPM y Gemini devuelve `rate_limit` en

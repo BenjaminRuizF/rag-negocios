@@ -1,0 +1,81 @@
+# Modelo juez: exactitud, fidelidad, relevancia y datos inventados
+
+- **Fecha de aprobación:** 2026-11-25
+- **Commit:** (pendiente)
+
+## Contexto
+
+`run_eval.py` solo mide lo comprobable por existencia (recall, precisión
+de citas por fichero, abstención por estado). Exactitud, faithfulness y
+answer relevancy (SDD 12.2) dependen de un modelo juez (SDD 12.3), y
+hasta ahora se han suplido con revisiones hechas por el asistente de
+código, que **no son revisión humana**. Además, la métrica de abstención
+por estado penaliza respuestas que reconocen que falta el dato sin
+inventarlo; hace falta una medida de "dato inventado".
+
+## Diseño
+
+1. **Juez:** `GEMINI_JUDGE_MODEL` (`gemini-3.8-flash`, misma familia que
+   el generador: sesgo declarado en SDD 12.3) a través del mismo
+   `GeminiProvider`, temperatura 0. Código en `eval/judge.py`, fuera del
+   núcleo.
+2. **Veredicto por pregunta** (JSON validado con pydantic):
+   - `exactitud`: `correcta` / `parcial` / `incorrecta` frente a la
+     respuesta esperada (`no_aplica` en preguntas sin respuesta).
+   - `afirmaciones_respaldadas`: cuántas afirmaciones están respaldadas
+     por los fragmentos que citan → fidelidad y precisión semántica de
+     citas (H4).
+   - `relevante`: si la respuesta atiende a la pregunta.
+   - `inventa_dato`: si da algún dato concreto que no está en los
+     fragmentos (clave para las preguntas sin respuesta, H5).
+   - `comentario`: justificación breve.
+3. **Sin llamada** cuando el estado es `sin_informacion`: el veredicto es
+   determinista (respondible → `incorrecta`; sin respuesta → correcta
+   abstención, `inventa_dato: false`). Los errores del generador tampoco
+   se juzgan.
+4. **Seguridad:** el prompt de sistema del juez solo lleva criterios
+   fijos; pregunta, respuesta y fragmentos van en el mensaje de usuario y
+   se declaran datos, no instrucciones.
+5. **Caché** en `eval/results/cache/juez/`, por hash de modelo juez y
+   mensajes; los errores no se cachean (reanudable).
+6. **Cuotas:** los límites registrados en `docs/proveedores.md` (15 RPM,
+   500 RPD) parecen del generador; los de `gemini-3.8-flash` no están
+   confirmados. Las llamadas al juez se espacian 8 s (≤ 7,5/min) hasta
+   confirmarlos.
+7. **Uso:** `python eval/run_eval.py --set dev --juez`. El resumen añade
+   exactitud, fidelidad, relevancia y datos inventados por tipo y por
+   workspace.
+8. **Revisión humana:** hoja `eval/revision_humana/dev.md` con una
+   muestra (correctas, incorrectas, abstenciones, citas) para que la
+   rellene el autor del TFM; el acuerdo juez-humano se calculará cuando
+   esté rellena.
+9. **Tests** sin red: prompt, validación del veredicto, veredicto
+   determinista, clave de caché, agregados.
+
+## Estado al cierre del 25-11
+
+- Implementado y probado: 146 tests en verde (14 nuevos del juez).
+- Límites reales del juez (panel de AI Studio): 5 RPM, 20 RPD. La
+  primera ejecución, espaciada 8 s, solo obtuvo 4 veredictos de 39; la
+  segunda, ya con 13 s, tope y parada al primer `rate_limit`, recibió
+  `rate_limit` en la primera llamada y se detuvo sin gastar más: la
+  cuota diaria estaba agotada, aunque el panel mostrara 0/20.
+- Veredictos válidos en caché: 4 (`gym-s05`, `gym-s06`, `gym-s08`,
+  `gym-c01`, todos correctos, fidelidad 6/6) y 11 deterministas
+  (abstenciones). Quedan ~35 preguntas de `dev` por juzgar. Ningún
+  fichero de resultados de estas ejecuciones se conserva en el repo:
+  sus resúmenes no son representativos.
+- Siguiente tanda: cuando se renueve la cuota diaria, con
+  `--juez-max-llamadas 18`.
+
+## Fuera de alcance
+
+- Medición final sobre `test` (siguiente bloque, tras congelar la
+  configuración).
+- Coste equivalente por 100 consultas.
+
+### Archivos críticos
+- `eval/judge.py`
+- `eval/run_eval.py`
+- `backend/tests/eval/test_judge.py`
+- `docs/proveedores.md`

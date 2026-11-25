@@ -1,7 +1,7 @@
 # Lector DOCX: extraer también las tablas
 
 - **Fecha de aprobación:** 2026-11-25
-- **Commit:** (pendiente)
+- **Commit:** `436ec66` — Lector DOCX: extraer tambien las tablas, en orden de aparicion
 
 ## Contexto
 

@@ -68,6 +68,30 @@ inventarlo; hace falta una medida de "dato inventado".
 - Siguiente tanda: cuando se renueve la cuota diaria, con
   `--juez-max-llamadas 18`.
 
+## Revisión humana (26-11)
+
+Punto 8 del diseño, implementado sin gastar cuota:
+`eval/revision_humana.py`.
+
+- `generar`: muestra estratificada por tipo, aleatoria con semilla fija
+  (2026), a partir de la caché de respuestas (sin llamadas). Escribe un
+  CSV para Excel sin el veredicto del juez (revisión a ciegas).
+  Generada `eval/revision_humana/dev_muestra.csv`: 20 respuestas (9
+  simples, 5 combinadas, 6 sin respuesta; 10 del gimnasio, 6 de la
+  academia, 4 de fisioterapia). Instrucciones en
+  `eval/revision_humana/instrucciones.md`, con los mismos criterios que
+  el juez.
+- `acuerdo`: compara la hoja rellenada con los veredictos del juez de un
+  fichero de resultados (exactitud y dato inventado). Las filas con
+  veredicto determinista no cuentan; en esta muestra son 4 abstenciones
+  `sin_informacion`, así que el acuerdo se medirá sobre unas 16 filas.
+- Método de selección y tamaño documentados aquí, como pide SDD 12.3.
+  La rellena el autor del TFM: las valoraciones del asistente de código
+  no son revisión humana.
+- Tests: 6 nuevos (muestreo reproducible y estratificado, hoja sin
+  veredicto, ida y vuelta del CSV, cálculo del acuerdo); suite 161 en
+  verde.
+
 ## Fuera de alcance
 
 - Medición final sobre `test` (siguiente bloque, tras congelar la

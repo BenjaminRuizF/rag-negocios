@@ -43,6 +43,8 @@ class RecuperacionConfig(BaseModel):
 
 class WorkspaceConfig(BaseModel):
     workspace: str
+    # Display name (SDD 8.1: workspace = ID, nombre, ruta); defaults to the id.
+    nombre: str | None = None
     idioma: str = "es"
     tono: str | None = None
     modelo: ModeloConfig

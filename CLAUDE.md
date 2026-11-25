@@ -168,8 +168,10 @@ sección 15).
 -   [x] Setup y pruebas de humo
 -   [x] Núcleo RAG: lectores, chunking, embeddings, Chroma
 -   [x] Backend: adaptador Gemini, API, SSE, validación de citas,
-    aislamiento (CRUD de administración de workspaces/documentos
-    pendiente: `POST/GET /workspaces`, subida y borrado de documentos)
--   [ ] Frontend y evaluación inicial
+    aislamiento, `GET /workspaces` (pendiente: `POST /workspaces`,
+    subida y borrado de documentos por API; la ingesta se hace con
+    `backend/scripts/ingest.py`)
+-   [x] Frontend y evaluación inicial (chat con citas; `run_eval.py` con
+    abstención y modelo juez; juez de `dev` pendiente de cuota diaria)
 -   [ ] Experimentación y tercer negocio (segundo proveedor si hay tiempo)
 -   [ ] Entrega

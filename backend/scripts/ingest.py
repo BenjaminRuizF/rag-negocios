@@ -55,7 +55,7 @@ def run_ingestion(
 
     summary: list[WorkspaceIngestion] = []
     for workspace_id, config in configs.items():
-        sync_workspace(conn, workspace_id, workspace_config_path(workspace_id))
+        sync_workspace(conn, workspace_id, workspace_config_path(workspace_id), config.nombre)
         chunker = ParagraphChunker(config.recuperacion.tamano_fragmento, config.recuperacion.solape)
         results = ingest_workspace(
             workspace_id, workspace_docs_dir(workspace_id), chunker, embedder, vector_store, conn, force

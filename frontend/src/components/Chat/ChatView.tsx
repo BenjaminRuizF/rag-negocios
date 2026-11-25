@@ -1,13 +1,7 @@
-import { useState } from "react";
-import { streamChat } from "../../services/api";
-import type { Afirmacion, Fragmento, MetricsPayload } from "../../services/types";
+import { useEffect, useState } from "react";
+import { listWorkspaces, streamChat } from "../../services/api";
+import type { Afirmacion, Fragmento, MetricsPayload, Workspace } from "../../services/types";
 import { SourcesPanel } from "../Sources/SourcesPanel";
-
-const WORKSPACES = [
-  { id: "gimnasio-demo", nombre: "FitZone (gimnasio)" },
-  { id: "academia-demo", nombre: "LinguaViva (academia)" },
-  { id: "fisioterapia-demo", nombre: "FisioVida (fisioterapia)" },
-];
 
 type EstadoExchange = "loading" | "ok" | "sin_informacion" | "error";
 
@@ -22,7 +16,22 @@ interface Exchange {
 }
 
 export function ChatView() {
-  const [workspaceId, setWorkspaceId] = useState(WORKSPACES[0].id);
+  const [workspaces, setWorkspaces] = useState<Workspace[] | null>(null);
+  const [workspacesError, setWorkspacesError] = useState<string | null>(null);
+  const [workspaceId, setWorkspaceId] = useState("");
+
+  useEffect(() => {
+    listWorkspaces()
+      .then((lista) => {
+        setWorkspaces(lista);
+        if (lista.length > 0) {
+          setWorkspaceId(lista[0].id);
+        }
+      })
+      .catch((err: unknown) => {
+        setWorkspacesError(err instanceof Error ? err.message : "No se pudo cargar la lista de negocios.");
+      });
+  }, []);
   const [pregunta, setPregunta] = useState("");
   const [exchanges, setExchanges] = useState<Exchange[]>([]);
   const [enviando, setEnviando] = useState(false);
@@ -34,7 +43,7 @@ export function ChatView() {
   async function enviarPregunta(event: React.FormEvent) {
     event.preventDefault();
     const preguntaActual = pregunta.trim();
-    if (preguntaActual === "" || enviando) {
+    if (preguntaActual === "" || enviando || workspaceId === "") {
       return;
     }
 
@@ -92,18 +101,26 @@ export function ChatView() {
     <div className="chat-view">
       <div className="workspace-selector">
         <label htmlFor="workspace">Negocio:</label>
-        <select
-          id="workspace"
-          value={workspaceId}
-          onChange={(e) => setWorkspaceId(e.target.value)}
-          disabled={enviando}
-        >
-          {WORKSPACES.map((workspace) => (
-            <option key={workspace.id} value={workspace.id}>
-              {workspace.nombre}
-            </option>
-          ))}
-        </select>
+        {workspacesError !== null ? (
+          <span className="error-mensaje">{workspacesError}</span>
+        ) : workspaces === null ? (
+          <span className="cargando">Cargando negocios...</span>
+        ) : workspaces.length === 0 ? (
+          <span className="error-mensaje">No hay negocios configurados.</span>
+        ) : (
+          <select
+            id="workspace"
+            value={workspaceId}
+            onChange={(e) => setWorkspaceId(e.target.value)}
+            disabled={enviando}
+          >
+            {workspaces.map((workspace) => (
+              <option key={workspace.id} value={workspace.id}>
+                {workspace.nombre}
+              </option>
+            ))}
+          </select>
+        )}
       </div>
 
       <div className="exchanges">
@@ -135,9 +152,9 @@ export function ChatView() {
           value={pregunta}
           onChange={(e) => setPregunta(e.target.value)}
           placeholder="Escribe tu pregunta..."
-          disabled={enviando}
+          disabled={enviando || workspaceId === ""}
         />
-        <button type="submit" disabled={enviando || pregunta.trim() === ""}>
+        <button type="submit" disabled={enviando || workspaceId === "" || pregunta.trim() === ""}>
           Enviar
         </button>
       </form>

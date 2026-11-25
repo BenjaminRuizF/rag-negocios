@@ -1,4 +1,4 @@
-import type { ChatEvent } from "./types";
+import type { ChatEvent, Workspace } from "./types";
 
 const API_BASE = "http://localhost:8000";
 
@@ -22,7 +22,7 @@ function parseBlock(block: string): ChatEvent | null {
 }
 
 export async function* streamChat(workspaceId: string, pregunta: string): AsyncGenerator<ChatEvent> {
-  const response = await fetch(`${API_BASE}/workspaces/${workspaceId}/chat`, {
+  const response = await fetch(`${API_BASE}/workspaces/${encodeURIComponent(workspaceId)}/chat`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ pregunta }),
@@ -56,10 +56,10 @@ export async function* streamChat(workspaceId: string, pregunta: string): AsyncG
   }
 }
 
-export async function getWorkspaceConfig(workspaceId: string): Promise<{ tono: string | null; idioma: string }> {
-  const response = await fetch(`${API_BASE}/workspaces/${workspaceId}/config`);
+export async function listWorkspaces(): Promise<Workspace[]> {
+  const response = await fetch(`${API_BASE}/workspaces`);
   if (!response.ok) {
-    throw new Error("No se pudo cargar la configuracion del workspace.");
+    throw new Error("No se pudo cargar la lista de negocios.");
   }
   return response.json();
 }

@@ -10,11 +10,11 @@ class WorkspaceRecord:
     ruta_configuracion: str
 
 
-def sync_workspace(conn: sqlite3.Connection, workspace_id: str, config_path: Path) -> None:
+def sync_workspace(conn: sqlite3.Connection, workspace_id: str, config_path: Path, nombre: str | None = None) -> None:
     """Registra o actualiza el workspace a partir de su config.yaml ya localizado.
 
-    No hay un campo de nombre comercial separado del id en config.yaml
-    todavia, asi que nombre == workspace_id hasta que el SDD lo añada.
+    `nombre` es el campo opcional `nombre` de config.yaml; si falta, se usa
+    el id.
     """
     conn.execute(
         """
@@ -23,7 +23,7 @@ def sync_workspace(conn: sqlite3.Connection, workspace_id: str, config_path: Pat
             nombre = excluded.nombre,
             ruta_configuracion = excluded.ruta_configuracion
         """,
-        (workspace_id, workspace_id, str(config_path)),
+        (workspace_id, nombre or workspace_id, str(config_path)),
     )
     conn.commit()
 

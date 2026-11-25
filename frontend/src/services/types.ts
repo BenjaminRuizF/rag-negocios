@@ -1,3 +1,8 @@
+export interface Workspace {
+  id: string;
+  nombre: string;
+}
+
 export interface Afirmacion {
   texto: string;
   fuentes: string[];

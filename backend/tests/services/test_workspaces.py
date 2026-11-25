@@ -16,6 +16,14 @@ def test_sync_and_get_workspace():
     assert Path(record.ruta_configuracion).name == "config.yaml"
 
 
+def test_sync_workspace_stores_display_name_when_given():
+    conn = connect(":memory:")
+
+    sync_workspace(conn, "gimnasio-demo", Path("a/config.yaml"), "FitZone (gimnasio)")
+
+    assert get_workspace(conn, "gimnasio-demo").nombre == "FitZone (gimnasio)"
+
+
 def test_sync_workspace_updates_existing_record():
     conn = connect(":memory:")
     sync_workspace(conn, "gimnasio-demo", Path("a/config.yaml"))

@@ -1,7 +1,7 @@
 # `GET /workspaces` y selector del frontend desde la API
 
 - **Fecha de aprobación:** 2026-11-25
-- **Commit:** (pendiente)
+- **Commit:** `4bc813b` — GET /workspaces y selector del frontend cargado desde la API
 
 ## Contexto
 

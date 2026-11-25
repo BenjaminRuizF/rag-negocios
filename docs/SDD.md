@@ -979,13 +979,10 @@ completo de usuarios y roles.
 
 ## 15. Planificación hasta la entrega
 
-**Fecha de actualización: 16 de noviembre de 2026. Fecha objetivo: 30 de
-noviembre de 2026.**
-
 El calendario es ajustado. Se prioriza una solución RAG evaluable sobre
 una interfaz avanzada o múltiples integraciones.
 
-### 16-18 noviembre: núcleo RAG
+### Núcleo RAG
 
 -   [x] Cerrar decisiones de proveedor, embeddings y negocios (ver
     sección 18).
@@ -1000,7 +997,7 @@ una interfaz avanzada o múltiples integraciones.
 -   [ ] Implementar chunking, embeddings e indexación Chroma.
 -   [ ] Probar recuperación desde terminal.
 
-### 19-21 noviembre: backend y fiabilidad
+### Backend y fiabilidad
 
 -   [ ] Implementar interfaces y adaptador de Gemini, con caché de
     respuestas para desarrollo.
@@ -1010,7 +1007,7 @@ una interfaz avanzada o múltiples integraciones.
 -   [ ] Implementar estados de ingesta y gestión de errores.
 -   [ ] Implementar pruebas de aislamiento.
 
-### 22-24 noviembre: frontend y evaluación
+### Frontend y evaluación
 
 -   [ ] Implementar chat React funcional.
 -   [ ] Mostrar fuentes y fragmentos.
@@ -1021,7 +1018,7 @@ una interfaz avanzada o múltiples integraciones.
     coste.
 -   [ ] Empezar o completar la redacción de metodología.
 
-### 25-27 noviembre: experimentación y cierre técnico
+### Experimentación y cierre técnico
 
 -   [ ] Comparar parámetros de recuperación.
 -   [ ] Integrar un segundo proveedor si el MVP principal está estable
@@ -1033,7 +1030,7 @@ una interfaz avanzada o múltiples integraciones.
 -   [ ] Analizar fallos y resultados.
 -   [ ] Congelar la versión evaluada y guardar configuraciones.
 
-### 28-30 noviembre: entrega
+### Entrega
 
 -   [ ] Terminar memoria y conclusiones.
 -   [ ] Preparar README y repositorio.

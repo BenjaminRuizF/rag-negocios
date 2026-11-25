@@ -1,7 +1,7 @@
 # Abstención en dos capas
 
 - **Fecha de aprobación:** 2026-11-25
-- **Commit:** (pendiente)
+- **Commit:** `19ad751` — Abstencion en dos capas: el modelo declara sin_informacion
 
 ## Contexto
 

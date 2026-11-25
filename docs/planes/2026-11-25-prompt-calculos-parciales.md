@@ -1,7 +1,7 @@
 # Experimento de prompt: cálculos, respuestas parciales y referencias
 
 - **Fecha de aprobación:** 2026-11-25
-- **Commit:** (pendiente)
+- **Commit:** `f25454c` — Prompt: calculos sencillos, abstencion solo total y referencias fuera del texto
 
 ## Contexto
 

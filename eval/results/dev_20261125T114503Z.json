@@ -1,0 +1,44 @@
+{
+  "conjunto": "dev",
+  "preguntas": [
+    {
+      "id": "gym-s01",
+      "workspace_id": "gimnasio-demo",
+      "tipo": "simple",
+      "recall_at_k": 1,
+      "precision_at_k": 0.2,
+      "mrr": 0.333,
+      "coverage": 1.0,
+      "citation_precision": 1.0,
+      "status": "ok",
+      "latency_ms": 922.0000000004802
+    },
+    {
+      "id": "aca-s01",
+      "workspace_id": "academia-demo",
+      "tipo": "simple",
+      "recall_at_k": 1,
+      "precision_at_k": 0.2,
+      "mrr": 0.5,
+      "coverage": 1.0,
+      "citation_precision": 1.0,
+      "status": "ok",
+      "latency_ms": 734.0000000003783
+    }
+  ],
+  "resumen": {
+    "por_tipo": {
+      "simple": {
+        "n": 2,
+        "recall_at_k": 1,
+        "precision_at_k": 0.2,
+        "mrr": 0.416,
+        "citation_precision": 1.0
+      }
+    },
+    "latencias_ms": {
+      "mediana": 828.0,
+      "p90": 903.2
+    }
+  }
+}

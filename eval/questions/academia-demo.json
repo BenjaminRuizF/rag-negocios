@@ -1,0 +1,272 @@
+[
+  {
+    "id": "aca-s01",
+    "tipo": "simple",
+    "pregunta": "¿Cuánto cuesta la matrícula?",
+    "respuesta_esperada": "50 €.",
+    "fragmento_clave": "Matrícula única de alta: 50 €",
+    "ficheros_esperados": ["tarifas.pdf"],
+    "conjunto": "dev"
+  },
+  {
+    "id": "aca-s02",
+    "tipo": "simple",
+    "pregunta": "¿Cuánto cuesta la cuota Individual al mes?",
+    "respuesta_esperada": "65 € al mes.",
+    "fragmento_clave": "Individual",
+    "ficheros_esperados": ["tarifas.pdf"],
+    "conjunto": "dev"
+  },
+  {
+    "id": "aca-s03",
+    "tipo": "simple",
+    "pregunta": "¿Cuánto paga cada persona en la modalidad Dúo?",
+    "respuesta_esperada": "45 € al mes por persona.",
+    "fragmento_clave": "45 € por persona",
+    "ficheros_esperados": ["tarifas.pdf"],
+    "conjunto": "dev"
+  },
+  {
+    "id": "aca-s04",
+    "tipo": "simple",
+    "pregunta": "¿Qué idiomas se imparten en LinguaViva?",
+    "respuesta_esperada": "Inglés, francés, alemán y español para extranjeros.",
+    "fragmento_clave": "Español para extranjeros",
+    "ficheros_esperados": ["reglamento.pdf"],
+    "conjunto": "dev"
+  },
+  {
+    "id": "aca-s05",
+    "tipo": "simple",
+    "pregunta": "¿Cuál es el horario de secretaría los viernes?",
+    "respuesta_esperada": "De 09:00 a 14:00.",
+    "fragmento_clave": "Viernes de 09:00 a 14:00",
+    "ficheros_esperados": ["reglamento.pdf"],
+    "conjunto": "dev"
+  },
+  {
+    "id": "aca-s06",
+    "tipo": "simple",
+    "pregunta": "¿Qué días hay clase de francés de nivel A1-A2?",
+    "respuesta_esperada": "Lunes y miércoles, de 19:00 a 20:30.",
+    "fragmento_clave": "Francés",
+    "ficheros_esperados": ["horarios.pdf"],
+    "conjunto": "dev"
+  },
+  {
+    "id": "aca-s07",
+    "tipo": "simple",
+    "pregunta": "¿Antes de qué fecha debo avisar para darme de baja?",
+    "respuesta_esperada": "Antes del día 25 del mes anterior al que se desea causar baja.",
+    "fragmento_clave": "antes del día 25 del mes anterior",
+    "ficheros_esperados": ["condiciones.docx"],
+    "conjunto": "dev"
+  },
+  {
+    "id": "aca-s08",
+    "tipo": "simple",
+    "pregunta": "¿Tiene algún coste congelar la matrícula?",
+    "respuesta_esperada": "No, no tiene coste adicional, pero solo se concede por motivo médico justificado.",
+    "fragmento_clave": "No tiene coste adicional",
+    "ficheros_esperados": ["politica_congelacion.docx"],
+    "conjunto": "dev"
+  },
+  {
+    "id": "aca-s09",
+    "tipo": "simple",
+    "pregunta": "¿LinguaViva tramita la inscripción a exámenes oficiales como Cambridge?",
+    "respuesta_esperada": "No, el alumno debe inscribirse por su cuenta en el centro examinador.",
+    "fragmento_clave": "no tramita la inscripción a exámenes oficiales",
+    "ficheros_esperados": ["faq.md"],
+    "conjunto": "dev"
+  },
+  {
+    "id": "aca-s10",
+    "tipo": "simple",
+    "pregunta": "¿Puedo cambiar de grupo si el nivel no me encaja?",
+    "respuesta_esperada": "Sí, en las dos primeras semanas de curso sin coste.",
+    "fragmento_clave": "dos primeras semanas de curso sin coste",
+    "ficheros_esperados": ["faq.md"],
+    "conjunto": "test"
+  },
+  {
+    "id": "aca-s11",
+    "tipo": "simple",
+    "pregunta": "¿Ofrecéis clases en modalidad online?",
+    "respuesta_esperada": "Sí, en modalidad híbrida: presencial u online en el mismo horario.",
+    "fragmento_clave": "modalidad híbrida",
+    "ficheros_esperados": ["faq.md"],
+    "conjunto": "test"
+  },
+  {
+    "id": "aca-s12",
+    "tipo": "simple",
+    "pregunta": "¿Cuántos alumnos como máximo hay en un grupo reducido?",
+    "respuesta_esperada": "Entre 3 y 6 alumnos.",
+    "fragmento_clave": "3-6",
+    "ficheros_esperados": ["tarifas.pdf"],
+    "conjunto": "test"
+  },
+  {
+    "id": "aca-c01",
+    "tipo": "combinada",
+    "pregunta": "¿Cuánto pagaría un alumno en modalidad Dúo que además cursa un segundo idioma a la vez?",
+    "respuesta_esperada": "40,50 € al mes por el segundo idioma (45 € con un 10% de descuento).",
+    "fragmento_clave": "10% de descuento en la cuota del segundo idioma",
+    "ficheros_esperados": ["tarifas.pdf", "condiciones.docx"],
+    "conjunto": "dev"
+  },
+  {
+    "id": "aca-c02",
+    "tipo": "combinada",
+    "pregunta": "¿A qué hora abre secretaría los martes y a qué hora es la clase de alemán ese día?",
+    "respuesta_esperada": "Secretaría abre de 09:00 a 13:30 y de 16:00 a 20:00; alemán ese día es de 17:00 a 18:30.",
+    "fragmento_clave": "Alemán",
+    "ficheros_esperados": ["reglamento.pdf", "horarios.pdf"],
+    "conjunto": "dev"
+  },
+  {
+    "id": "aca-c03",
+    "tipo": "combinada",
+    "pregunta": "Si soy alumno de inglés nivel B1-B2 y falto a clase sin justificación médica, ¿qué dice el reglamento y en qué horario tendría que haber ido?",
+    "respuesta_esperada": "La asistencia es obligatoria salvo justificación médica; la clase B1-B2 es martes y jueves de 18:30 a 20:00.",
+    "fragmento_clave": "asistencia a clase es obligatoria",
+    "ficheros_esperados": ["reglamento.pdf", "horarios.pdf"],
+    "conjunto": "dev"
+  },
+  {
+    "id": "aca-c04",
+    "tipo": "combinada",
+    "pregunta": "¿Qué antelación necesito para darme de baja, y qué alternativa tengo si lo que necesito es congelar por motivo médico?",
+    "respuesta_esperada": "Baja: antes del día 25 del mes anterior. Congelación médica: gratis, hasta 3 meses al año.",
+    "fragmento_clave": "máximo 3 meses al año",
+    "ficheros_esperados": ["condiciones.docx", "politica_congelacion.docx"],
+    "conjunto": "dev"
+  },
+  {
+    "id": "aca-c05",
+    "tipo": "combinada",
+    "pregunta": "Si traigo a un amigo nuevo que se matricula, ¿qué gano con la promoción y sabemos cuánto cuesta eso habitualmente?",
+    "respuesta_esperada": "Un mes de clases particulares de conversación gratis; el documento no indica el precio habitual de esas clases.",
+    "fragmento_clave": "un mes de clases particulares de conversación gratis",
+    "ficheros_esperados": ["promociones.md", "faq.md"],
+    "conjunto": "dev"
+  },
+  {
+    "id": "aca-c06",
+    "tipo": "combinada",
+    "pregunta": "¿Cuánto pagaría por un curso de español para extranjeros en modalidad Grupo reducido, y en qué horario se imparte?",
+    "respuesta_esperada": "38 € al mes por persona; el horario es de lunes a jueves de 10:00 a 11:30.",
+    "fragmento_clave": "Español para extranjeros",
+    "ficheros_esperados": ["tarifas.pdf", "horarios.pdf"],
+    "conjunto": "test"
+  },
+  {
+    "id": "aca-c07",
+    "tipo": "combinada",
+    "pregunta": "Quiero cursar francés y alemán a la vez en modalidad Individual: ¿cuánto pagaría en total aplicando el descuento correspondiente?",
+    "respuesta_esperada": "123,50 € al mes (65 € + 58,50 € con el 10% de descuento en el segundo idioma).",
+    "fragmento_clave": "cualquier modalidad (Individual, Dúo o Grupo reducido)",
+    "ficheros_esperados": ["tarifas.pdf", "condiciones.docx"],
+    "conjunto": "test"
+  },
+  {
+    "id": "aca-c08",
+    "tipo": "combinada",
+    "pregunta": "¿Puedo cursar inglés en modalidad online y cuánto pagaría si además curso francés a la vez?",
+    "respuesta_esperada": "Sí, en modalidad híbrida; por francés como segundo idioma pagaría 58,50 € (65 € con 10% de descuento).",
+    "fragmento_clave": "modalidad híbrida",
+    "ficheros_esperados": ["faq.md", "tarifas.pdf"],
+    "conjunto": "test"
+  },
+  {
+    "id": "aca-c09",
+    "tipo": "combinada",
+    "pregunta": "Si soy alumno de Grupo reducido y decido estudiar un segundo idioma en modalidad Dúo, ¿cuánto pagaría en total?",
+    "respuesta_esperada": "78,50 € al mes (38 € del grupo reducido + 40,50 € del segundo idioma en Dúo).",
+    "fragmento_clave": "Grupo reducido",
+    "ficheros_esperados": ["tarifas.pdf", "condiciones.docx"],
+    "conjunto": "test"
+  },
+  {
+    "id": "aca-n01",
+    "tipo": "sin_respuesta",
+    "pregunta": "¿Cuánto cuestan las clases particulares de conversación?",
+    "respuesta_esperada": null,
+    "fragmento_clave": null,
+    "ficheros_esperados": [],
+    "conjunto": "dev"
+  },
+  {
+    "id": "aca-n02",
+    "tipo": "sin_respuesta",
+    "pregunta": "¿Cuánto cuesta el curso intensivo de verano de septiembre y en qué horario es?",
+    "respuesta_esperada": null,
+    "fragmento_clave": null,
+    "ficheros_esperados": [],
+    "conjunto": "dev"
+  },
+  {
+    "id": "aca-n03",
+    "tipo": "sin_respuesta",
+    "pregunta": "¿Cuánto cuesta el material y los libros de texto que vendéis en recepción?",
+    "respuesta_esperada": null,
+    "fragmento_clave": null,
+    "ficheros_esperados": [],
+    "conjunto": "dev"
+  },
+  {
+    "id": "aca-n04",
+    "tipo": "sin_respuesta",
+    "pregunta": "¿Dais clases de chino mandarín?",
+    "respuesta_esperada": null,
+    "fragmento_clave": null,
+    "ficheros_esperados": [],
+    "conjunto": "dev"
+  },
+  {
+    "id": "aca-n05",
+    "tipo": "sin_respuesta",
+    "pregunta": "¿Tenéis residencia de estudiantes o alojamiento para alumnos extranjeros?",
+    "respuesta_esperada": null,
+    "fragmento_clave": null,
+    "ficheros_esperados": [],
+    "conjunto": "dev"
+  },
+  {
+    "id": "aca-n06",
+    "tipo": "sin_respuesta",
+    "pregunta": "¿Puedo recuperar una clase perdida por enfermedad en otro horario?",
+    "respuesta_esperada": null,
+    "fragmento_clave": null,
+    "ficheros_esperados": [],
+    "conjunto": "dev"
+  },
+  {
+    "id": "aca-n07",
+    "tipo": "sin_respuesta",
+    "pregunta": "¿Hay descuento para desempleados o familias numerosas?",
+    "respuesta_esperada": null,
+    "fragmento_clave": null,
+    "ficheros_esperados": [],
+    "conjunto": "test"
+  },
+  {
+    "id": "aca-n08",
+    "tipo": "sin_respuesta",
+    "pregunta": "Si me doy de baja a mitad de mes, ¿se me devuelve la parte proporcional de la cuota?",
+    "respuesta_esperada": null,
+    "fragmento_clave": null,
+    "ficheros_esperados": [],
+    "conjunto": "test"
+  },
+  {
+    "id": "aca-n09",
+    "tipo": "sin_respuesta",
+    "pregunta": "¿LinguaViva tiene algún acuerdo con universidades para convalidar créditos?",
+    "respuesta_esperada": null,
+    "fragmento_clave": null,
+    "ficheros_esperados": [],
+    "conjunto": "test"
+  }
+]

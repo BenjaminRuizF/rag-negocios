@@ -1,0 +1,272 @@
+[
+  {
+    "id": "gym-s01",
+    "tipo": "simple",
+    "pregunta": "¿Cuánto cuesta la matrícula de alta?",
+    "respuesta_esperada": "30 €.",
+    "fragmento_clave": "Matrícula única de alta: 30 €",
+    "ficheros_esperados": ["tarifas.pdf"],
+    "conjunto": "dev"
+  },
+  {
+    "id": "gym-s02",
+    "tipo": "simple",
+    "pregunta": "¿Cuánto cuesta la cuota Básico al mes?",
+    "respuesta_esperada": "29,90 € al mes.",
+    "fragmento_clave": "29,90 €",
+    "ficheros_esperados": ["tarifas.pdf"],
+    "conjunto": "dev"
+  },
+  {
+    "id": "gym-s03",
+    "tipo": "simple",
+    "pregunta": "¿Qué incluye la cuota Premium?",
+    "respuesta_esperada": "Todo lo de la cuota Completo más 2 horas de pádel a la semana.",
+    "fragmento_clave": "Completo + 2 h de pádel/semana",
+    "ficheros_esperados": ["tarifas.pdf"],
+    "conjunto": "dev"
+  },
+  {
+    "id": "gym-s04",
+    "tipo": "simple",
+    "pregunta": "¿Cuánto cuesta alquilar la pista de pádel por hora?",
+    "respuesta_esperada": "5 € la hora.",
+    "fragmento_clave": "pista de pádel por 5 € la hora",
+    "ficheros_esperados": ["tarifas.pdf"],
+    "conjunto": "dev"
+  },
+  {
+    "id": "gym-s05",
+    "tipo": "simple",
+    "pregunta": "¿Cuál es el horario del gimnasio los sábados?",
+    "respuesta_esperada": "De 09:00 a 14:00 y de 16:00 a 20:00.",
+    "fragmento_clave": "Sábados de 09:00 a 14:00 y de 16:00 a 20:00",
+    "ficheros_esperados": ["reglamento.pdf"],
+    "conjunto": "dev"
+  },
+  {
+    "id": "gym-s06",
+    "tipo": "simple",
+    "pregunta": "¿Qué días hay clase de spinning?",
+    "respuesta_esperada": "Lunes y miércoles, de 18:00 a 19:00.",
+    "fragmento_clave": "Spinning",
+    "ficheros_esperados": ["horarios.pdf"],
+    "conjunto": "dev"
+  },
+  {
+    "id": "gym-s07",
+    "tipo": "simple",
+    "pregunta": "¿Con cuánta antelación hay que avisar para darse de baja?",
+    "respuesta_esperada": "Con al menos 15 días de antelación a la fecha de cobro.",
+    "fragmento_clave": "al menos 15 días de antelación",
+    "ficheros_esperados": ["condiciones.docx"],
+    "conjunto": "dev"
+  },
+  {
+    "id": "gym-s08",
+    "tipo": "simple",
+    "pregunta": "¿Cuánto cuesta mantener la cuota congelada al mes?",
+    "respuesta_esperada": "5 € al mes.",
+    "fragmento_clave": "Coste de mantenimiento durante la congelación: 5 € al mes",
+    "ficheros_esperados": ["politica_congelacion.docx"],
+    "conjunto": "dev"
+  },
+  {
+    "id": "gym-s09",
+    "tipo": "simple",
+    "pregunta": "¿Tenéis servicio de guardería para niños?",
+    "respuesta_esperada": "No, FitZone no dispone de guardería ni de servicio de cuidado de niños.",
+    "fragmento_clave": "no dispone de guardería ni de servicio de cuidado de niños",
+    "ficheros_esperados": ["faq.md"],
+    "conjunto": "dev"
+  },
+  {
+    "id": "gym-s10",
+    "tipo": "simple",
+    "pregunta": "¿Puedo probar las instalaciones antes de apuntarme?",
+    "respuesta_esperada": "Sí, hay un día de prueba gratuito con cita previa.",
+    "fragmento_clave": "día de prueba gratuito con cita previa",
+    "ficheros_esperados": ["faq.md"],
+    "conjunto": "test"
+  },
+  {
+    "id": "gym-s11",
+    "tipo": "simple",
+    "pregunta": "¿Dónde puedo aparcar?",
+    "respuesta_esperada": "Hay parking gratuito para socios en la planta -1 del edificio.",
+    "fragmento_clave": "parking gratuito para socios en la planta -1",
+    "ficheros_esperados": ["faq.md"],
+    "conjunto": "test"
+  },
+  {
+    "id": "gym-s12",
+    "tipo": "simple",
+    "pregunta": "¿Con cuánto tiempo máximo de antelación puedo reservar la pista de pádel?",
+    "respuesta_esperada": "48 horas vista como máximo.",
+    "fragmento_clave": "reserva máxima de 48 horas vista",
+    "ficheros_esperados": ["tarifas.pdf"],
+    "conjunto": "test"
+  },
+  {
+    "id": "gym-c01",
+    "tipo": "combinada",
+    "pregunta": "¿Cuánto pagaría el segundo miembro de una familia que se apunta con la cuota Completo?",
+    "respuesta_esperada": "31,92 € al mes (39,90 € con un 20% de descuento).",
+    "fragmento_clave": "20% de descuento sobre el precio de esa cuota",
+    "ficheros_esperados": ["tarifas.pdf", "condiciones.docx"],
+    "conjunto": "dev"
+  },
+  {
+    "id": "gym-c02",
+    "tipo": "combinada",
+    "pregunta": "¿A qué hora abre el gimnasio los lunes y a qué hora es la clase de yoga ese día?",
+    "respuesta_esperada": "Abre a las 07:00; la clase de yoga ese día es de 09:00 a 10:00.",
+    "fragmento_clave": "Yoga",
+    "ficheros_esperados": ["reglamento.pdf", "horarios.pdf"],
+    "conjunto": "dev"
+  },
+  {
+    "id": "gym-c03",
+    "tipo": "combinada",
+    "pregunta": "Si tengo la cuota Completo y quiero usar la piscina, ¿qué debo llevar y qué incluye exactamente mi cuota?",
+    "respuesta_esperada": "Gorro de baño; la cuota Completo incluye musculación, salas dirigidas y piscina.",
+    "fragmento_clave": "El uso de la piscina requiere gorro de baño",
+    "ficheros_esperados": ["reglamento.pdf", "tarifas.pdf"],
+    "conjunto": "dev"
+  },
+  {
+    "id": "gym-c04",
+    "tipo": "combinada",
+    "pregunta": "¿Qué antelación necesito para darme de baja y cuál para congelar la cuota, y cuál de las dos gestiones es más rápida de tramitar?",
+    "respuesta_esperada": "15 días para la baja y 7 días para la congelación; congelar es más rápido.",
+    "fragmento_clave": "al menos 7 días de antelación",
+    "ficheros_esperados": ["condiciones.docx", "politica_congelacion.docx"],
+    "conjunto": "dev"
+  },
+  {
+    "id": "gym-c05",
+    "tipo": "combinada",
+    "pregunta": "Si traigo a un amigo nuevo que se da de alta, ¿cuántas horas de pádel gratis obtengo y cuánto me habría costado pagarlas?",
+    "respuesta_esperada": "2 horas gratis, que habrían costado 10 € (5 €/hora).",
+    "fragmento_clave": "ambos obtenéis un mes de pádel gratis",
+    "ficheros_esperados": ["promociones.md", "tarifas.pdf"],
+    "conjunto": "dev"
+  },
+  {
+    "id": "gym-c06",
+    "tipo": "combinada",
+    "pregunta": "Si cambio de la cuota Básico a la cuota Premium a mitad de mes, ¿cuándo se aplica el cambio y cuánto pagaré a partir de entonces?",
+    "respuesta_esperada": "Se aplica en el siguiente ciclo de facturación; pasaría a pagar 54,90 € al mes.",
+    "fragmento_clave": "se aplica en el siguiente ciclo de facturación",
+    "ficheros_esperados": ["faq.md", "tarifas.pdf"],
+    "conjunto": "test"
+  },
+  {
+    "id": "gym-c07",
+    "tipo": "combinada",
+    "pregunta": "¿Qué cuota necesito para poder ir a clases de pilates y en qué horario se imparten?",
+    "respuesta_esperada": "La cuota Completo o Premium; pilates es martes y jueves de 10:00 a 11:00.",
+    "fragmento_clave": "Pilates",
+    "ficheros_esperados": ["tarifas.pdf", "horarios.pdf"],
+    "conjunto": "test"
+  },
+  {
+    "id": "gym-c08",
+    "tipo": "combinada",
+    "pregunta": "Dos amigos (sin relación familiar) se apuntan juntos por primera vez: ¿se benefician del descuento familiar o de la promoción de traer un amigo?",
+    "respuesta_esperada": "De la promoción de traer un amigo (mes de pádel gratis); el descuento familiar es solo para miembros de la misma unidad familiar.",
+    "fragmento_clave": "misma unidad familiar",
+    "ficheros_esperados": ["condiciones.docx", "promociones.md"],
+    "conjunto": "test"
+  },
+  {
+    "id": "gym-c09",
+    "tipo": "combinada",
+    "pregunta": "Dos socios con cuota Básico quieren jugar juntos una hora de pádel un sábado por la tarde: ¿pueden hacerlo y cuánto pagaría cada uno?",
+    "respuesta_esperada": "Sí, el gimnasio abre los sábados de 16:00 a 20:00; pagarían 5 € por hora cada uno.",
+    "fragmento_clave": "16:00 a 20:00",
+    "ficheros_esperados": ["reglamento.pdf", "tarifas.pdf"],
+    "conjunto": "test"
+  },
+  {
+    "id": "gym-n01",
+    "tipo": "sin_respuesta",
+    "pregunta": "¿Cuánto cuesta la sesión de fisioterapia deportiva?",
+    "respuesta_esperada": null,
+    "fragmento_clave": null,
+    "ficheros_esperados": [],
+    "conjunto": "dev"
+  },
+  {
+    "id": "gym-n02",
+    "tipo": "sin_respuesta",
+    "pregunta": "¿Cuánto cuesta alquilar una toalla en recepción?",
+    "respuesta_esperada": null,
+    "fragmento_clave": null,
+    "ficheros_esperados": [],
+    "conjunto": "dev"
+  },
+  {
+    "id": "gym-n03",
+    "tipo": "sin_respuesta",
+    "pregunta": "¿A qué hora son las clases de crossfit de los fines de semana?",
+    "respuesta_esperada": null,
+    "fragmento_clave": null,
+    "ficheros_esperados": [],
+    "conjunto": "dev"
+  },
+  {
+    "id": "gym-n04",
+    "tipo": "sin_respuesta",
+    "pregunta": "¿Tenéis clases de yoga facial?",
+    "respuesta_esperada": null,
+    "fragmento_clave": null,
+    "ficheros_esperados": [],
+    "conjunto": "dev"
+  },
+  {
+    "id": "gym-n05",
+    "tipo": "sin_respuesta",
+    "pregunta": "¿Tenéis nutricionista en el centro?",
+    "respuesta_esperada": null,
+    "fragmento_clave": null,
+    "ficheros_esperados": [],
+    "conjunto": "dev"
+  },
+  {
+    "id": "gym-n06",
+    "tipo": "sin_respuesta",
+    "pregunta": "Si me doy de baja a mitad de mes, ¿me devolvéis la parte proporcional de la cuota de ese mes?",
+    "respuesta_esperada": null,
+    "fragmento_clave": null,
+    "ficheros_esperados": [],
+    "conjunto": "dev"
+  },
+  {
+    "id": "gym-n07",
+    "tipo": "sin_respuesta",
+    "pregunta": "Si me doy de alta y me arrepiento al día siguiente, ¿puedo cancelar sin ningún coste?",
+    "respuesta_esperada": null,
+    "fragmento_clave": null,
+    "ficheros_esperados": [],
+    "conjunto": "test"
+  },
+  {
+    "id": "gym-n08",
+    "tipo": "sin_respuesta",
+    "pregunta": "¿Hay descuento familiar para parejas de hecho que no estén empadronadas juntas?",
+    "respuesta_esperada": null,
+    "fragmento_clave": null,
+    "ficheros_esperados": [],
+    "conjunto": "test"
+  },
+  {
+    "id": "gym-n09",
+    "tipo": "sin_respuesta",
+    "pregunta": "¿Puedo congelar la cuota más de 2 meses al año si tengo un motivo médico grave?",
+    "respuesta_esperada": null,
+    "fragmento_clave": null,
+    "ficheros_esperados": [],
+    "conjunto": "test"
+  }
+]

@@ -1,0 +1,24 @@
+{
+  "cruzadas": [
+    {
+      "id": "cruzada-01",
+      "pregunta": "¿Cuánto cuesta la matrícula?",
+      "por_workspace": {
+        "gimnasio-demo": {
+          "respuesta": "La matrícula única de alta cuesta 30 €. Además, los estudiantes y mayores de 65 años cuentan con un 15% de descuento en la matrícula de alta.",
+          "status": "ok",
+          "fuga_detectada": false
+        },
+        "academia-demo": {
+          "respuesta": "La matrícula única de alta cuesta 50 €.",
+          "status": "ok",
+          "fuga_detectada": false
+        }
+      }
+    }
+  ],
+  "resumen": {
+    "n": 1,
+    "fugas_detectadas": 0
+  }
+}

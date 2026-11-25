@@ -1,7 +1,7 @@
 # Tercer negocio y prueba de apertura: clínica de fisioterapia
 
 - **Fecha de aprobación:** 2026-11-25
-- **Commit:** (pendiente)
+- **Commit:** `f8685ad` — Tercer negocio (fisioterapia-demo) y prueba de apertura
 
 ## Contexto
 

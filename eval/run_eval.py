@@ -27,7 +27,7 @@ CACHE_DIR = EVAL_DIR / "results" / "cache"
 
 sys.path.insert(0, str(BACKEND_DIR))
 
-from app.core.config import Settings, load_workspace_config  # noqa: E402
+from app.core.config import Settings, load_workspace_config, resolve_data_dir  # noqa: E402
 from app.core.interfaces.llm import LLMError  # noqa: E402
 from app.embeddings.local import LocalEmbedder  # noqa: E402
 from app.providers.gemini import GeminiProvider  # noqa: E402
@@ -35,12 +35,6 @@ from app.rag.pipeline import run_chat  # noqa: E402
 from app.stores.chroma import ChromaVectorStore  # noqa: E402
 
 WORKSPACES = ["gimnasio-demo", "academia-demo"]
-
-# Los documentos ya indexados viven en backend/data/ (misma convencion que
-# usa la API: `cd backend && uvicorn ...` resuelve `./data` como
-# backend/data/, no repo_root/data/ -- ya nos equivocamos una vez con esto
-# en la demo del frontend).
-DATA_DIR = BACKEND_DIR / "data"
 
 MARKERS = {
     "gimnasio-demo": ["fitzone", "fitzonemadrid", "calle mayor"],
@@ -279,7 +273,8 @@ def main() -> None:
 
     settings = Settings()
     embedder = LocalEmbedder(settings.embeddings_model)
-    vector_store = ChromaVectorStore(DATA_DIR / "chroma")
+    # Mismo indice que la API y scripts/ingest.py (DATA_DIR relativo a backend/).
+    vector_store = ChromaVectorStore(resolve_data_dir(settings.data_dir) / "chroma")
     llm_provider = GeminiProvider(api_key=settings.gemini_api_key, model=settings.gemini_model)
 
     if args.cruzadas:

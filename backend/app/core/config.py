@@ -1,3 +1,4 @@
+import re
 from pathlib import Path
 
 import yaml
@@ -5,6 +6,7 @@ from pydantic import BaseModel
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 _REPO_ROOT = Path(__file__).resolve().parents[3]
+_BACKEND_DIR = _REPO_ROOT / "backend"
 
 
 class Settings(BaseSettings):
@@ -58,10 +60,49 @@ def _workspaces_root() -> Path:
     return _REPO_ROOT / "workspaces"
 
 
-def load_workspace_config(workspace_id: str) -> WorkspaceConfig:
+def resolve_data_dir(data_dir: Path) -> Path:
+    """A relative DATA_DIR always resolves against backend/, never the cwd.
+
+    The API (`cd backend && uvicorn ...`), eval/run_eval.py and
+    scripts/ingest.py must all read the same index regardless of the
+    directory they are launched from.
+    """
+    if data_dir.is_absolute():
+        return data_dir
+    return (_BACKEND_DIR / data_dir).resolve()
+
+
+_WORKSPACE_ID = re.compile(r"[a-z0-9][a-z0-9-]*")
+
+
+def workspace_config_path(workspace_id: str) -> Path:
+    """Validated path to a workspace's config.yaml; rejects unknown ids and path traversal.
+
+    Only canonical ids are accepted (lowercase letters, digits and
+    hyphens). Variants that resolve to the same folder on a
+    case-insensitive filesystem, like 'GIMNASIO-DEMO' or
+    'gimnasio-demo.', would otherwise create a duplicate Chroma
+    collection and duplicate SQLite rows under a different id.
+    """
+    if not _WORKSPACE_ID.fullmatch(workspace_id):
+        raise WorkspaceNotFoundError(f"Workspace '{workspace_id}' not found")
     root = _workspaces_root().resolve()
     config_path = (root / workspace_id / "config.yaml").resolve()
     if root not in config_path.parents or not config_path.is_file():
         raise WorkspaceNotFoundError(f"Workspace '{workspace_id}' not found")
+    return config_path
+
+
+def workspace_docs_dir(workspace_id: str) -> Path:
+    return workspace_config_path(workspace_id).parent / "docs"
+
+
+def list_workspace_ids() -> list[str]:
+    root = _workspaces_root()
+    return sorted(p.name for p in root.iterdir() if (p / "config.yaml").is_file())
+
+
+def load_workspace_config(workspace_id: str) -> WorkspaceConfig:
+    config_path = workspace_config_path(workspace_id)
     data = yaml.safe_load(config_path.read_text(encoding="utf-8"))
     return WorkspaceConfig.model_validate(data)

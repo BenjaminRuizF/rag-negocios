@@ -3,7 +3,7 @@ from collections.abc import Iterator
 from functools import lru_cache
 
 from app.chunkers.paragraph import ParagraphChunker
-from app.core.config import Settings
+from app.core.config import Settings, resolve_data_dir
 from app.embeddings.local import LocalEmbedder
 from app.providers.gemini import GeminiProvider
 from app.services.db import connect
@@ -27,7 +27,7 @@ def get_embedder() -> LocalEmbedder:
 
 @lru_cache
 def get_vector_store() -> ChromaVectorStore:
-    return ChromaVectorStore(get_settings().data_dir / "chroma")
+    return ChromaVectorStore(resolve_data_dir(get_settings().data_dir) / "chroma")
 
 
 @lru_cache
@@ -45,7 +45,7 @@ def get_db_connection() -> Iterator[sqlite3.Connection]:
     gets its own short-lived connection instead of reusing one cached
     across the whole process.
     """
-    conn = connect(get_settings().data_dir / "app.db")
+    conn = connect(resolve_data_dir(get_settings().data_dir) / "app.db")
     try:
         yield conn
     finally:

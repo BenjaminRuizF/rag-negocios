@@ -1,6 +1,51 @@
 import pytest
 
-from app.core.config import Settings, WorkspaceNotFoundError, load_workspace_config
+from pathlib import Path
+
+from app.core.config import (
+    Settings,
+    WorkspaceNotFoundError,
+    list_workspace_ids,
+    load_workspace_config,
+    resolve_data_dir,
+    workspace_docs_dir,
+)
+
+_BACKEND_DIR = Path(__file__).resolve().parents[2]
+
+
+def test_resolve_data_dir_relative_path_is_anchored_to_backend(monkeypatch, tmp_path):
+    monkeypatch.chdir(tmp_path)
+
+    assert resolve_data_dir(Path("./data")) == (_BACKEND_DIR / "data").resolve()
+
+
+def test_resolve_data_dir_keeps_absolute_path(tmp_path):
+    assert resolve_data_dir(tmp_path / "indice") == tmp_path / "indice"
+
+
+def test_workspace_docs_dir_points_to_docs_folder():
+    docs = workspace_docs_dir("gimnasio-demo")
+
+    assert docs.name == "docs"
+    assert (docs / "tarifas.pdf").is_file()
+
+
+def test_workspace_docs_dir_blocks_path_traversal():
+    with pytest.raises(WorkspaceNotFoundError):
+        workspace_docs_dir("../backend")
+
+
+@pytest.mark.parametrize(
+    "workspace_id", ["GIMNASIO-DEMO", "gimnasio-demo.", "gimnasio-demo/.", "academia-demo/../gimnasio-demo", ""]
+)
+def test_non_canonical_workspace_ids_are_rejected(workspace_id):
+    with pytest.raises(WorkspaceNotFoundError):
+        load_workspace_config(workspace_id)
+
+
+def test_list_workspace_ids_includes_demo_workspaces():
+    assert {"gimnasio-demo", "academia-demo"} <= set(list_workspace_ids())
 
 
 def test_load_workspace_config_reads_gimnasio_demo():

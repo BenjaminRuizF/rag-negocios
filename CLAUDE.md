@@ -57,12 +57,16 @@ Workspaces del MVP: `gimnasio-demo` y `academia-demo`. El tercero
 
 ``` bash
 source .venv/bin/activate
+python backend/scripts/ingest.py --all         # indexar workspaces (--force para reindexar)
 cd backend && uvicorn app.main:app --reload    # servidor de desarrollo
 cd frontend && npm run dev                      # frontend (necesita el backend arriba)
 cd backend && pytest                            # todos los tests
 cd backend && pytest tests/stores/test_chroma.py tests/rag/test_prompting.py  # aislamiento
 python eval/run_eval.py --set dev               # evaluación (desarrollo)
 ```
+
+En Windows (PowerShell), los pasos completos están en
+`docs/despliegue-local.md`.
 
 Actualiza esta sección cuando los comandos reales existan o cambien.
 

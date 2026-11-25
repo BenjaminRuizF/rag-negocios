@@ -148,6 +148,52 @@ def test_ingest_document_tracks_state_independently_per_workspace(tmp_path):
     assert embedder.embed_documents_calls == 2
 
 
+class _BrokenEmbedder(_FakeEmbedder):
+    def embed_documents(self, texts: list[str]) -> list[list[float]]:
+        raise RuntimeError("embedder crashed")
+
+
+def test_ingest_document_sets_error_state_on_unexpected_failure(tmp_path):
+    store = ChromaVectorStore(tmp_path / "chroma")
+    conn = connect(":memory:")
+
+    with pytest.raises(RuntimeError):
+        ingest_document("gimnasio-demo", "sample", FIXTURE, ParagraphChunker(), _BrokenEmbedder(), store, conn)
+
+    record = get_document(conn, "gimnasio-demo", "sample")
+    assert record.estado == "ERROR"
+    assert record.detalle_error == "Error interno durante la indexacion (RuntimeError)"
+    assert "embedder crashed" not in record.detalle_error
+
+
+def test_ingest_workspace_aborts_on_unexpected_failure(tmp_path):
+    docs_dir = tmp_path / "docs"
+    docs_dir.mkdir()
+    shutil.copy(FIXTURE, docs_dir / "a.pdf")
+    shutil.copy(FIXTURE, docs_dir / "b.pdf")
+    store = ChromaVectorStore(tmp_path / "chroma")
+    conn = connect(":memory:")
+
+    with pytest.raises(RuntimeError):
+        ingest_workspace("gimnasio-demo", docs_dir, ParagraphChunker(), _BrokenEmbedder(), store, conn)
+
+    assert get_document(conn, "gimnasio-demo", "a").estado == "ERROR"
+    assert get_document(conn, "gimnasio-demo", "b") is None
+
+
+def test_ingest_document_force_reindexes_unchanged_file(tmp_path):
+    store = ChromaVectorStore(tmp_path / "chroma")
+    conn = connect(":memory:")
+    embedder = _FakeEmbedder()
+
+    ingest_document("gimnasio-demo", "sample", FIXTURE, ParagraphChunker(), embedder, store, conn)
+    count = ingest_document("gimnasio-demo", "sample", FIXTURE, ParagraphChunker(), embedder, store, conn, force=True)
+
+    assert count > 0
+    assert embedder.embed_documents_calls == 2
+    assert get_document(conn, "gimnasio-demo", "sample").estado == "INDEXED"
+
+
 def test_ingest_document_propagates_unsupported_extension(tmp_path):
     unsupported = tmp_path / "documento.rtf"
     unsupported.write_bytes(b"contenido irrelevante")

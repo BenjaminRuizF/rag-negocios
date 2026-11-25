@@ -1,7 +1,7 @@
 # Script de ingesta reproducible
 
 - **Fecha de aprobación:** 2026-11-25
-- **Commit:** (pendiente)
+- **Commit:** `53150d8` — Script de ingesta reproducible (backend/scripts/ingest.py)
 
 ## Contexto
 

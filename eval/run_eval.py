@@ -88,13 +88,37 @@ def _serialize_result(result) -> dict:
     }
 
 
+#  Gemini free tier (confirmado por el usuario, 2026-11-25): 500 peticiones/dia,
+# 15 peticiones/minuto, 250k tokens/minuto. Espaciamos las llamadas reales para
+# no superar las 15/minuto -- sin esto, una tanda de 40+ preguntas sin pausa
+# agota la cuota por minuto y Gemini devuelve rate_limit en cuanto se queman
+# los reintentos del adaptador.
+_MIN_SECONDS_BETWEEN_CALLS = 4.5
+_last_call_at: float | None = None
+
+
+def _wait_for_rate_limit() -> None:
+    global _last_call_at
+    now = time.monotonic()
+    if _last_call_at is not None:
+        elapsed = now - _last_call_at
+        if elapsed < _MIN_SECONDS_BETWEEN_CALLS:
+            time.sleep(_MIN_SECONDS_BETWEEN_CALLS - elapsed)
+    _last_call_at = time.monotonic()
+
+
 def run_cached(workspace_id: str, pregunta: str, config, embedder, vector_store, llm_provider) -> dict:
     CACHE_DIR.mkdir(parents=True, exist_ok=True)
     key = _cache_key(workspace_id, pregunta, config)
     cache_path = CACHE_DIR / f"{key}.json"
     if cache_path.is_file():
-        return json.loads(cache_path.read_text(encoding="utf-8"))
+        cached = json.loads(cache_path.read_text(encoding="utf-8"))
+        # Un rate_limit cacheado no es un resultado real: no se guarda como
+        # definitivo, se reintenta (autocuracion de la cache).
+        if not (cached.get("status") == "error" and cached.get("error_kind") == "rate_limit"):
+            return cached
 
+    _wait_for_rate_limit()
     try:
         result = run_chat(workspace_id, pregunta, config, embedder, vector_store, llm_provider)
         serialized = _serialize_result(result)

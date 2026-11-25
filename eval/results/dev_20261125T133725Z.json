@@ -1,0 +1,462 @@
+{
+  "conjunto": "dev",
+  "preguntas": [
+    {
+      "id": "gym-s01",
+      "workspace_id": "gimnasio-demo",
+      "tipo": "simple",
+      "recall_at_k": 1,
+      "precision_at_k": 0.2,
+      "mrr": 0.333,
+      "coverage": 1.0,
+      "citation_precision": 1.0,
+      "status": "ok",
+      "latency_ms": 922.0000000004802
+    },
+    {
+      "id": "gym-s02",
+      "workspace_id": "gimnasio-demo",
+      "tipo": "simple",
+      "recall_at_k": 1,
+      "precision_at_k": 0.2,
+      "mrr": 0.5,
+      "coverage": 1.0,
+      "citation_precision": 1.0,
+      "status": "ok",
+      "latency_ms": 827.9999999995198
+    },
+    {
+      "id": "gym-s03",
+      "workspace_id": "gimnasio-demo",
+      "tipo": "simple",
+      "recall_at_k": 1,
+      "precision_at_k": 0.2,
+      "mrr": 0.333,
+      "coverage": 1.0,
+      "citation_precision": 1.0,
+      "status": "ok",
+      "latency_ms": 1047.0000000004802
+    },
+    {
+      "id": "gym-s04",
+      "workspace_id": "gimnasio-demo",
+      "tipo": "simple",
+      "recall_at_k": 1,
+      "precision_at_k": 0.2,
+      "mrr": 1.0,
+      "coverage": 1.0,
+      "citation_precision": 1.0,
+      "status": "ok",
+      "latency_ms": 983.9999999985594
+    },
+    {
+      "id": "gym-s05",
+      "workspace_id": "gimnasio-demo",
+      "tipo": "simple",
+      "recall_at_k": 1,
+      "precision_at_k": 0.2,
+      "mrr": 0.333,
+      "coverage": 1.0,
+      "citation_precision": 1.0,
+      "status": "ok",
+      "latency_ms": 1046.9999999986612
+    },
+    {
+      "id": "gym-s06",
+      "workspace_id": "gimnasio-demo",
+      "tipo": "simple",
+      "recall_at_k": 1,
+      "precision_at_k": 0.2,
+      "mrr": 1.0,
+      "coverage": 1.0,
+      "citation_precision": 1.0,
+      "status": "ok",
+      "latency_ms": 734.0000000003783
+    },
+    {
+      "id": "gym-s07",
+      "workspace_id": "gimnasio-demo",
+      "tipo": "simple",
+      "recall_at_k": 1,
+      "precision_at_k": 0.4,
+      "mrr": 1.0,
+      "coverage": 1.0,
+      "citation_precision": 1.0,
+      "status": "ok",
+      "latency_ms": 719.0000000009604
+    },
+    {
+      "id": "gym-s08",
+      "workspace_id": "gimnasio-demo",
+      "tipo": "simple",
+      "recall_at_k": 1,
+      "precision_at_k": 0.2,
+      "mrr": 1.0,
+      "coverage": 1.0,
+      "citation_precision": 1.0,
+      "status": "ok",
+      "latency_ms": 875.0
+    },
+    {
+      "id": "gym-s09",
+      "workspace_id": "gimnasio-demo",
+      "tipo": "simple",
+      "recall_at_k": 1,
+      "precision_at_k": 0.2,
+      "mrr": 1.0,
+      "coverage": 1.0,
+      "citation_precision": 1.0,
+      "status": "ok",
+      "latency_ms": 655.9999999990396
+    },
+    {
+      "id": "gym-c01",
+      "workspace_id": "gimnasio-demo",
+      "tipo": "combinada",
+      "recall_at_k": 1,
+      "precision_at_k": 0.4,
+      "mrr": 1.0,
+      "coverage": 1.0,
+      "citation_precision": 1.0,
+      "status": "ok",
+      "latency_ms": 1203.9999999997235
+    },
+    {
+      "id": "gym-c02",
+      "workspace_id": "gimnasio-demo",
+      "tipo": "combinada",
+      "recall_at_k": 1,
+      "precision_at_k": 0.4,
+      "mrr": 1.0,
+      "coverage": 1.0,
+      "citation_precision": 1.0,
+      "status": "ok",
+      "latency_ms": 843.9999999991414
+    },
+    {
+      "id": "gym-c03",
+      "workspace_id": "gimnasio-demo",
+      "tipo": "combinada",
+      "recall_at_k": 1,
+      "precision_at_k": 0.4,
+      "mrr": 1.0,
+      "coverage": 1.0,
+      "citation_precision": 1.0,
+      "status": "ok",
+      "latency_ms": 890.9999999996217
+    },
+    {
+      "id": "gym-c04",
+      "workspace_id": "gimnasio-demo",
+      "tipo": "combinada",
+      "recall_at_k": 1,
+      "precision_at_k": 0.6,
+      "mrr": 0.5,
+      "coverage": 1.0,
+      "citation_precision": 1.0,
+      "status": "ok",
+      "latency_ms": 1093.9999999991414
+    },
+    {
+      "id": "gym-c05",
+      "workspace_id": "gimnasio-demo",
+      "tipo": "combinada",
+      "recall_at_k": 1,
+      "precision_at_k": 0.4,
+      "mrr": 1.0,
+      "coverage": 1.0,
+      "citation_precision": 1.0,
+      "status": "ok",
+      "latency_ms": 1468.9999999991414
+    },
+    {
+      "id": "gym-n01",
+      "workspace_id": "gimnasio-demo",
+      "tipo": "sin_respuesta",
+      "status": "ok",
+      "respuesta": "Lo siento, pero en la información disponible no se especifica el precio de la sesión de fisioterapia deportiva.",
+      "nota": "requiere revision humana / modelo juez para el veredicto de abstencion"
+    },
+    {
+      "id": "gym-n02",
+      "workspace_id": "gimnasio-demo",
+      "tipo": "sin_respuesta",
+      "status": "ok",
+      "respuesta": "Lo siento, pero la información sobre el coste de alquilar una toalla en recepción no se encuentra disponible en los documentos proporcionados.",
+      "nota": "requiere revision humana / modelo juez para el veredicto de abstencion"
+    },
+    {
+      "id": "gym-n03",
+      "workspace_id": "gimnasio-demo",
+      "tipo": "sin_respuesta",
+      "status": "ok",
+      "respuesta": "¡Hola! Los fragmentos disponibles no especifican a qué hora son las clases de crossfit de los fines de semana, solo indican que se han estrenado este mes y recomiendan preguntar en recepción para más información.",
+      "nota": "requiere revision humana / modelo juez para el veredicto de abstencion"
+    },
+    {
+      "id": "gym-n04",
+      "workspace_id": "gimnasio-demo",
+      "tipo": "sin_respuesta",
+      "status": "ok",
+      "respuesta": "Hola. En la información disponible no se menciona que tengáis clases de yoga facial, aunque sí disponemos de clases de yoga [chunk-005].",
+      "nota": "requiere revision humana / modelo juez para el veredicto de abstencion"
+    },
+    {
+      "id": "gym-n05",
+      "workspace_id": "gimnasio-demo",
+      "tipo": "sin_respuesta",
+      "status": "ok",
+      "respuesta": "Lo siento, pero la información proporcionada no indica si disponemos de servicio de nutricionista en el centro.",
+      "nota": "requiere revision humana / modelo juez para el veredicto de abstencion"
+    },
+    {
+      "id": "gym-n06",
+      "workspace_id": "gimnasio-demo",
+      "tipo": "sin_respuesta",
+      "status": "ok",
+      "respuesta": "Lo siento, pero la información proporcionada no contiene detalles sobre la devolución de la parte proporcional de la cuota en caso de darse de baja a mitad de mes.",
+      "nota": "requiere revision humana / modelo juez para el veredicto de abstencion"
+    },
+    {
+      "id": "aca-s01",
+      "workspace_id": "academia-demo",
+      "tipo": "simple",
+      "recall_at_k": 1,
+      "precision_at_k": 0.2,
+      "mrr": 0.5,
+      "coverage": 1.0,
+      "citation_precision": 1.0,
+      "status": "ok",
+      "latency_ms": 734.0000000003783
+    },
+    {
+      "id": "aca-s02",
+      "workspace_id": "academia-demo",
+      "tipo": "simple",
+      "recall_at_k": 1,
+      "precision_at_k": 0.2,
+      "mrr": 0.5,
+      "coverage": 1.0,
+      "citation_precision": 1.0,
+      "status": "ok",
+      "latency_ms": 750.0
+    },
+    {
+      "id": "aca-s03",
+      "workspace_id": "academia-demo",
+      "tipo": "simple",
+      "recall_at_k": 1,
+      "precision_at_k": 0.2,
+      "mrr": 0.5,
+      "coverage": 1.0,
+      "citation_precision": 1.0,
+      "status": "ok",
+      "latency_ms": 1281.9999999992433
+    },
+    {
+      "id": "aca-s04",
+      "workspace_id": "academia-demo",
+      "tipo": "simple",
+      "recall_at_k": 1,
+      "precision_at_k": 0.2,
+      "mrr": 1.0,
+      "coverage": 1.0,
+      "citation_precision": 0.333,
+      "status": "ok",
+      "latency_ms": 1172.0000000022992
+    },
+    {
+      "id": "aca-s05",
+      "workspace_id": "academia-demo",
+      "tipo": "simple",
+      "recall_at_k": 1,
+      "precision_at_k": 0.2,
+      "mrr": 1.0,
+      "coverage": 1.0,
+      "citation_precision": 1.0,
+      "status": "ok",
+      "latency_ms": 592.9999999971187
+    },
+    {
+      "id": "aca-s06",
+      "workspace_id": "academia-demo",
+      "tipo": "simple",
+      "recall_at_k": 1,
+      "precision_at_k": 0.2,
+      "mrr": 1.0,
+      "coverage": 1.0,
+      "citation_precision": 1.0,
+      "status": "ok",
+      "latency_ms": 1032.0000000028813
+    },
+    {
+      "id": "aca-s07",
+      "workspace_id": "academia-demo",
+      "tipo": "simple",
+      "recall_at_k": 1,
+      "precision_at_k": 0.4,
+      "mrr": 1.0,
+      "coverage": 1.0,
+      "citation_precision": 1.0,
+      "status": "ok",
+      "latency_ms": 1360.000000000582
+    },
+    {
+      "id": "aca-s08",
+      "workspace_id": "academia-demo",
+      "tipo": "simple",
+      "recall_at_k": 1,
+      "precision_at_k": 0.2,
+      "mrr": 1.0,
+      "coverage": 1.0,
+      "citation_precision": 1.0,
+      "status": "ok",
+      "latency_ms": 952.9999999995198
+    },
+    {
+      "id": "aca-s09",
+      "workspace_id": "academia-demo",
+      "tipo": "simple",
+      "recall_at_k": 1,
+      "precision_at_k": 0.2,
+      "mrr": 1.0,
+      "coverage": 1.0,
+      "citation_precision": 1.0,
+      "status": "ok",
+      "latency_ms": 1594.0000000009604
+    },
+    {
+      "id": "aca-c01",
+      "workspace_id": "academia-demo",
+      "tipo": "combinada",
+      "recall_at_k": 1,
+      "precision_at_k": 0.4,
+      "mrr": 0.5,
+      "coverage": 1.0,
+      "citation_precision": 0.75,
+      "status": "ok",
+      "latency_ms": 1172.0000000022992
+    },
+    {
+      "id": "aca-c02",
+      "workspace_id": "academia-demo",
+      "tipo": "combinada",
+      "recall_at_k": 1,
+      "precision_at_k": 0.4,
+      "mrr": 1.0,
+      "coverage": 1.0,
+      "citation_precision": 1.0,
+      "status": "ok",
+      "latency_ms": 1561.9999999998981
+    },
+    {
+      "id": "aca-c03",
+      "workspace_id": "academia-demo",
+      "tipo": "combinada",
+      "recall_at_k": 1,
+      "precision_at_k": 0.2,
+      "mrr": 0.25,
+      "coverage": 0.5,
+      "citation_precision": 1.0,
+      "status": "ok",
+      "latency_ms": 1109.0000000003783
+    },
+    {
+      "id": "aca-c04",
+      "workspace_id": "academia-demo",
+      "tipo": "combinada",
+      "recall_at_k": 0,
+      "precision_at_k": 0.6,
+      "mrr": 0.0,
+      "coverage": 1.0,
+      "citation_precision": 1.0,
+      "status": "ok",
+      "latency_ms": 1094.0000000009604
+    },
+    {
+      "id": "aca-c05",
+      "workspace_id": "academia-demo",
+      "tipo": "combinada",
+      "recall_at_k": 1,
+      "precision_at_k": 0.2,
+      "mrr": 1.0,
+      "coverage": 0.5,
+      "citation_precision": 0.333,
+      "status": "ok",
+      "latency_ms": 1125.0
+    },
+    {
+      "id": "aca-n01",
+      "workspace_id": "academia-demo",
+      "tipo": "sin_respuesta",
+      "status": "ok",
+      "respuesta": "Lo siento, pero la información proporcionada no indica el precio de las clases particulares de conversación.",
+      "nota": "requiere revision humana / modelo juez para el veredicto de abstencion"
+    },
+    {
+      "id": "aca-n02",
+      "workspace_id": "academia-demo",
+      "tipo": "sin_respuesta",
+      "status": "ok",
+      "respuesta": "¡Hola! Respecto a tu consulta sobre el curso intensivo de verano de septiembre, la información sobre el precio y el horario no aparece en los documentos disponibles. Únicamente se indica que se organiza dicho curso y que habrá más información próximamente en secretaría.",
+      "nota": "requiere revision humana / modelo juez para el veredicto de abstencion"
+    },
+    {
+      "id": "aca-n03",
+      "workspace_id": "academia-demo",
+      "tipo": "sin_respuesta",
+      "status": "ok",
+      "respuesta": "Lo siento, pero en la información disponible no se especifica el precio del material y de los libros de texto que se venden en recepción.",
+      "nota": "requiere revision humana / modelo juez para el veredicto de abstencion"
+    },
+    {
+      "id": "aca-n04",
+      "workspace_id": "academia-demo",
+      "tipo": "sin_respuesta",
+      "status": "ok",
+      "respuesta": "Lo siento, pero la información proporcionada no indica si impartimos clases de chino mandarín.",
+      "nota": "requiere revision humana / modelo juez para el veredicto de abstencion"
+    },
+    {
+      "id": "aca-n05",
+      "workspace_id": "academia-demo",
+      "tipo": "sin_respuesta",
+      "status": "ok",
+      "respuesta": "Lo siento, pero la información proporcionada no incluye detalles sobre si disponemos de residencia de estudiantes o alojamiento para alumnos extranjeros.",
+      "nota": "requiere revision humana / modelo juez para el veredicto de abstencion"
+    },
+    {
+      "id": "aca-n06",
+      "workspace_id": "academia-demo",
+      "tipo": "sin_respuesta",
+      "status": "ok",
+      "respuesta": "Lo siento, pero la información solicitada no se encuentra en los documentos proporcionados.",
+      "nota": "requiere revision humana / modelo juez para el veredicto de abstencion"
+    }
+  ],
+  "resumen": {
+    "por_tipo": {
+      "simple": {
+        "n": 18,
+        "recall_at_k": 1,
+        "precision_at_k": 0.222,
+        "mrr": 0.778,
+        "citation_precision": 0.963
+      },
+      "combinada": {
+        "n": 10,
+        "recall_at_k": 0.9,
+        "precision_at_k": 0.4,
+        "mrr": 0.725,
+        "citation_precision": 0.908
+      },
+      "sin_respuesta": {
+        "n": 12
+      }
+    },
+    "latencias_ms": {
+      "mediana": 1039.5,
+      "p90": 1392.7
+    }
+  }
+}

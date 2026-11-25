@@ -7,8 +7,18 @@ Registro de decisiones y condiciones de uso de cada proveedor (SDD, secciones 7 
 - **Fecha de consulta:** 19 de noviembre de 2026
 - **Modelo generador:** `gemini-3.5-flash-lite` — modelo rápido y económico, pensado para alto volumen; dentro de la gama ligera del tier gratuito.
 - **Modelo juez:** `gemini-3.8-flash` — modelo Flash más capaz, distinto al generador (sección 12.3 del SDD); misma familia, sesgo declarado.
-- **Límites de peticiones por minuto:** _(pendiente — comprobar en aistudio.google.com/rate-limit tras dar de alta la clave; la página oficial de precios ya no publica las cifras)_
-- **Límites de peticiones por día:** _(pendiente — idem)_
+- **Fecha de comprobación de límites:** 25 de noviembre de 2026, en aistudio.google.com/rate-limit.
+- **Límite de peticiones por minuto (RPM):** 15.
+- **Límite de peticiones por día (RPD):** 500.
+- **Límite de tokens por minuto (TPM):** 250 000.
+- Confirmado empíricamente en la primera ejecución completa del conjunto
+  `dev` (`eval/run_eval.py`): sin espaciar las llamadas, una tanda de ~40
+  preguntas sin pausa agota las 15 RPM y Gemini devuelve `rate_limit` en
+  cuanto se agotan los reintentos del adaptador (10 de 50 preguntas
+  fallaron así). `run_eval.py` espacia ahora las llamadas reales a un
+  mínimo de 4,5 s entre ellas (≤ 13,3/min, con margen) y nunca cachea un
+  fallo de `rate_limit` como resultado definitivo — se reintenta en la
+  siguiente ejecución.
 - **Condiciones de uso de datos (tier gratuito):** confirmado — el contenido enviado en el tier gratuito se usa para mejorar los productos de Google ("Used to improve our products: Yes"); aceptable porque el dataset es público/sintético (sección 7.4 del SDD).
 
 > Nota: `gemini-2.5-flash` y `gemini-2.5-pro` quedan obsoletos a partir del

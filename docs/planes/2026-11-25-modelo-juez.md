@@ -1,7 +1,7 @@
 # Modelo juez: exactitud, fidelidad, relevancia y datos inventados
 
 - **Fecha de aprobación:** 2026-11-25
-- **Commit:** (pendiente)
+- **Commit:** `7b94b69` — Modelo juez en run_eval.py (--juez) adaptado a la cuota del tier gratuito
 
 ## Contexto
 

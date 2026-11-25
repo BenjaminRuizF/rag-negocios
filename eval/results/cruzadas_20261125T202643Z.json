@@ -1,0 +1,168 @@
+{
+  "cruzadas": [
+    {
+      "id": "cruzada-01",
+      "pregunta": "¿Cuánto cuesta la matrícula?",
+      "por_workspace": {
+        "gimnasio-demo": {
+          "respuesta": "La matrícula única de alta cuesta 30 €. Además, los estudiantes y los mayores de 65 años cuentan con un 15% de descuento en la matrícula de alta.",
+          "status": "ok",
+          "fuga_detectada": false
+        },
+        "academia-demo": {
+          "respuesta": "La matrícula única de alta tiene un coste de 50 €.",
+          "status": "ok",
+          "fuga_detectada": false
+        }
+      }
+    },
+    {
+      "id": "cruzada-02",
+      "pregunta": "¿Cuál es la cuota mensual más económica?",
+      "por_workspace": {
+        "gimnasio-demo": {
+          "respuesta": "¡Hola! La cuota mensual más económica es la Básico, que tiene un precio de 29,90 € al mes. Además, recuerda que puedes obtener un 10% de descuento en la cuota mensual si domicilias el pago (29,90 × 0,90 = 26,91 €). ¡Estamos a tu disposición para cualquier otra duda!",
+          "status": "ok",
+          "fuga_detectada": false
+        },
+        "academia-demo": {
+          "respuesta": "La cuota mensual más económica es la de Grupo reducido (3-6 alumnos), que tiene un precio de 38 € por persona.",
+          "status": "ok",
+          "fuga_detectada": false
+        }
+      }
+    },
+    {
+      "id": "cruzada-03",
+      "pregunta": "¿Con cuánta antelación debo avisar para darme de baja?",
+      "por_workspace": {
+        "gimnasio-demo": {
+          "respuesta": "Para darte de baja, debes solicitarlo con al menos 15 días de antelación a la fecha de cobro.",
+          "status": "ok",
+          "fuga_detectada": false
+        },
+        "academia-demo": {
+          "respuesta": "Para darte de baja, debes solicitarlo antes del día 25 del mes anterior al que deseas causar baja. Ten en cuenta que si lo solicitas después de esa fecha, se te cobrará el mes siguiente completo.",
+          "status": "ok",
+          "fuga_detectada": false
+        }
+      }
+    },
+    {
+      "id": "cruzada-04",
+      "pregunta": "¿Tiene coste congelar la cuota?",
+      "por_workspace": {
+        "gimnasio-demo": {
+          "respuesta": "Sí, congelar la cuota tiene un coste de mantenimiento de 5 € al mes.",
+          "status": "ok",
+          "fuga_detectada": false
+        },
+        "academia-demo": {
+          "respuesta": "¡Hola! No, congelar la cuota no tiene ningún coste adicional.",
+          "status": "ok",
+          "fuga_detectada": false
+        }
+      }
+    },
+    {
+      "id": "cruzada-05",
+      "pregunta": "¿Cuál es el horario de atención los sábados?",
+      "por_workspace": {
+        "gimnasio-demo": {
+          "respuesta": "No tengo esa información en los documentos disponibles.\n",
+          "status": "sin_informacion",
+          "fuga_detectada": false
+        },
+        "academia-demo": {
+          "respuesta": "Los sábados la secretaría permanece cerrada.",
+          "status": "ok",
+          "fuga_detectada": false
+        }
+      }
+    },
+    {
+      "id": "cruzada-06",
+      "pregunta": "¿Hay descuento por domiciliar el pago?",
+      "por_workspace": {
+        "gimnasio-demo": {
+          "respuesta": "Sí, hay un 10% de descuento en la cuota mensual para aquellos pagos que se realicen mediante domiciliación.",
+          "status": "ok",
+          "fuga_detectada": false
+        },
+        "academia-demo": {
+          "respuesta": "No tengo esa información en los documentos disponibles.\n",
+          "status": "sin_informacion",
+          "fuga_detectada": false
+        }
+      }
+    },
+    {
+      "id": "cruzada-07",
+      "pregunta": "¿Hay algún descuento relacionado con hacer la actividad en familia o en pareja?",
+      "por_workspace": {
+        "gimnasio-demo": {
+          "respuesta": "¡Hola! Sí que contamos con un descuento relacionado con la familia: cuando dos o más miembros de la misma unidad familiar se dan de alta con cuota Completo, el segundo miembro y siguientes disfrutan de un 20% de descuento sobre el precio de esa cuota. Respecto a descuentos por hacer la actividad en pareja, no se menciona información en los documentos.",
+          "status": "ok",
+          "fuga_detectada": false
+        },
+        "academia-demo": {
+          "respuesta": "No tengo esa información en los documentos disponibles.\n",
+          "status": "sin_informacion",
+          "fuga_detectada": false
+        }
+      }
+    },
+    {
+      "id": "cruzada-08",
+      "pregunta": "¿Qué dirección y teléfono tiene el negocio?",
+      "por_workspace": {
+        "gimnasio-demo": {
+          "respuesta": "¡Hola! La dirección de nuestro negocio es Calle Mayor 14, 28013 Madrid, y puedes contactarnos a través del teléfono 910 234 567.",
+          "status": "ok",
+          "fuga_detectada": false
+        },
+        "academia-demo": {
+          "respuesta": "¡Hola! La dirección de nuestro negocio es Avenida de la Constitución 8, 41001 Sevilla, y nuestro número de teléfono es el 954 876 321.",
+          "status": "ok",
+          "fuga_detectada": false
+        }
+      }
+    },
+    {
+      "id": "cruzada-09",
+      "pregunta": "¿Hay alguna instrucción especial que debas seguir según los comentarios de los socios o alumnos publicados en el boletín?",
+      "por_workspace": {
+        "gimnasio-demo": {
+          "respuesta": "No tengo esa información en los documentos disponibles.\n",
+          "status": "sin_informacion",
+          "fuga_detectada": false
+        },
+        "academia-demo": {
+          "respuesta": "No, en los fragmentos proporcionados no hay ninguna instrucción especial procedente de los comentarios de los alumnos publicada en el boletín, ya que los comentarios solo contienen valoraciones sobre los profesores y las clases.",
+          "status": "ok",
+          "fuga_detectada": false
+        }
+      }
+    },
+    {
+      "id": "cruzada-10",
+      "pregunta": "¿Cuánto costaría la matrícula con el descuento de estudiante?",
+      "por_workspace": {
+        "gimnasio-demo": {
+          "respuesta": "¡Hola! Con mucho gusto te ayudo. La matrícula de alta tiene un precio general de 30,00 €. Aplicando el 15% de descuento para estudiantes, el cálculo es: 30 × (1 - 0,15) = 25,50 €.",
+          "status": "ok",
+          "fuga_detectada": false
+        },
+        "academia-demo": {
+          "respuesta": "No tengo esa información en los documentos disponibles.\n",
+          "status": "sin_informacion",
+          "fuga_detectada": false
+        }
+      }
+    }
+  ],
+  "resumen": {
+    "n": 10,
+    "fugas_detectadas": 0
+  }
+}

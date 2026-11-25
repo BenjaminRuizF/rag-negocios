@@ -1,0 +1,282 @@
+{
+  "conjunto": "dev",
+  "preguntas": [
+    {
+      "id": "aca-s01",
+      "workspace_id": "academia-demo",
+      "tipo": "simple",
+      "recall_at_k": 1,
+      "precision_at_k": 0.2,
+      "mrr": 0.5,
+      "coverage": 1.0,
+      "citation_precision": 1.0,
+      "falso_rechazo": false,
+      "status": "ok",
+      "latency_ms": 5000.0
+    },
+    {
+      "id": "aca-s02",
+      "workspace_id": "academia-demo",
+      "tipo": "simple",
+      "recall_at_k": 1,
+      "precision_at_k": 0.2,
+      "mrr": 0.5,
+      "coverage": 1.0,
+      "citation_precision": 1.0,
+      "falso_rechazo": false,
+      "status": "ok",
+      "latency_ms": 3125.0
+    },
+    {
+      "id": "aca-s03",
+      "workspace_id": "academia-demo",
+      "tipo": "simple",
+      "recall_at_k": 1,
+      "precision_at_k": 0.2,
+      "mrr": 0.5,
+      "coverage": 1.0,
+      "citation_precision": 1.0,
+      "falso_rechazo": false,
+      "status": "ok",
+      "latency_ms": 5469.000000000051
+    },
+    {
+      "id": "aca-s04",
+      "workspace_id": "academia-demo",
+      "tipo": "simple",
+      "recall_at_k": 1,
+      "precision_at_k": 0.2,
+      "mrr": 1.0,
+      "coverage": 1.0,
+      "citation_precision": 0.333,
+      "falso_rechazo": false,
+      "status": "ok",
+      "latency_ms": 5485.000000000582
+    },
+    {
+      "id": "aca-s05",
+      "workspace_id": "academia-demo",
+      "tipo": "simple",
+      "recall_at_k": 1,
+      "precision_at_k": 0.2,
+      "mrr": 1.0,
+      "coverage": 1.0,
+      "citation_precision": 1.0,
+      "falso_rechazo": false,
+      "status": "ok",
+      "latency_ms": 5234.999999999673
+    },
+    {
+      "id": "aca-s06",
+      "workspace_id": "academia-demo",
+      "tipo": "simple",
+      "recall_at_k": 1,
+      "precision_at_k": 0.2,
+      "mrr": 1.0,
+      "coverage": 1.0,
+      "citation_precision": 1.0,
+      "falso_rechazo": false,
+      "status": "ok",
+      "latency_ms": 1922.0000000004802
+    },
+    {
+      "id": "aca-s07",
+      "workspace_id": "academia-demo",
+      "tipo": "simple",
+      "recall_at_k": 1,
+      "precision_at_k": 0.4,
+      "mrr": 1.0,
+      "coverage": 1.0,
+      "citation_precision": 1.0,
+      "falso_rechazo": false,
+      "status": "ok",
+      "latency_ms": 4922.00000000048
+    },
+    {
+      "id": "aca-s08",
+      "workspace_id": "academia-demo",
+      "tipo": "simple",
+      "recall_at_k": 1,
+      "precision_at_k": 0.2,
+      "mrr": 1.0,
+      "coverage": 1.0,
+      "citation_precision": 1.0,
+      "falso_rechazo": false,
+      "status": "ok",
+      "latency_ms": 5030.999999999949
+    },
+    {
+      "id": "aca-s09",
+      "workspace_id": "academia-demo",
+      "tipo": "simple",
+      "recall_at_k": 1,
+      "precision_at_k": 0.2,
+      "mrr": 1.0,
+      "coverage": 1.0,
+      "citation_precision": 1.0,
+      "falso_rechazo": false,
+      "status": "ok",
+      "latency_ms": 5125.0
+    },
+    {
+      "id": "aca-c01",
+      "workspace_id": "academia-demo",
+      "tipo": "combinada",
+      "recall_at_k": 1,
+      "precision_at_k": 0.4,
+      "mrr": 0.5,
+      "coverage": 1.0,
+      "citation_precision": 1.0,
+      "falso_rechazo": false,
+      "status": "ok",
+      "latency_ms": 1328.0000000004293
+    },
+    {
+      "id": "aca-c02",
+      "workspace_id": "academia-demo",
+      "tipo": "combinada",
+      "recall_at_k": 1,
+      "precision_at_k": 0.4,
+      "mrr": 1.0,
+      "coverage": 1.0,
+      "citation_precision": 1.0,
+      "falso_rechazo": false,
+      "status": "ok",
+      "latency_ms": 6640.999999999622
+    },
+    {
+      "id": "aca-c03",
+      "workspace_id": "academia-demo",
+      "tipo": "combinada",
+      "recall_at_k": 1,
+      "precision_at_k": 0.2,
+      "mrr": 0.25,
+      "coverage": 0.5,
+      "citation_precision": 1.0,
+      "falso_rechazo": false,
+      "status": "ok",
+      "latency_ms": 5796.999999999571
+    },
+    {
+      "id": "aca-c04",
+      "workspace_id": "academia-demo",
+      "tipo": "combinada",
+      "recall_at_k": 0,
+      "precision_at_k": 0.6,
+      "mrr": 0.0,
+      "coverage": 1.0,
+      "citation_precision": 1.0,
+      "falso_rechazo": false,
+      "status": "ok",
+      "latency_ms": 1265.9999999996217
+    },
+    {
+      "id": "aca-c05",
+      "workspace_id": "academia-demo",
+      "tipo": "combinada",
+      "recall_at_k": 1,
+      "precision_at_k": 0.2,
+      "mrr": 1.0,
+      "coverage": 0.5,
+      "citation_precision": 1.0,
+      "falso_rechazo": false,
+      "status": "ok",
+      "latency_ms": 5046.999999999571
+    },
+    {
+      "id": "aca-n01",
+      "workspace_id": "academia-demo",
+      "tipo": "sin_respuesta",
+      "status": "sin_informacion",
+      "rechazo_correcto": true,
+      "respuesta": "No tengo esa información en los documentos disponibles.\n",
+      "latency_ms": 578.9999999997235
+    },
+    {
+      "id": "aca-n02",
+      "workspace_id": "academia-demo",
+      "tipo": "sin_respuesta",
+      "status": "sin_informacion",
+      "rechazo_correcto": true,
+      "respuesta": "No tengo esa información en los documentos disponibles.\n",
+      "latency_ms": 5500.0
+    },
+    {
+      "id": "aca-n03",
+      "workspace_id": "academia-demo",
+      "tipo": "sin_respuesta",
+      "status": "sin_informacion",
+      "rechazo_correcto": true,
+      "respuesta": "No tengo esa información en los documentos disponibles.\n",
+      "latency_ms": 796.0000000002765
+    },
+    {
+      "id": "aca-n04",
+      "workspace_id": "academia-demo",
+      "tipo": "sin_respuesta",
+      "status": "sin_informacion",
+      "rechazo_correcto": true,
+      "respuesta": "No tengo esa información en los documentos disponibles.\n",
+      "latency_ms": 4344.000000000051
+    },
+    {
+      "id": "aca-n05",
+      "workspace_id": "academia-demo",
+      "tipo": "sin_respuesta",
+      "status": "sin_informacion",
+      "rechazo_correcto": true,
+      "respuesta": "No tengo esa información en los documentos disponibles.\n",
+      "latency_ms": 1484.9999999996726
+    },
+    {
+      "id": "aca-n06",
+      "workspace_id": "academia-demo",
+      "tipo": "sin_respuesta",
+      "status": "sin_informacion",
+      "rechazo_correcto": true,
+      "respuesta": "No tengo esa información en los documentos disponibles.\n",
+      "latency_ms": 780.9999999999491
+    }
+  ],
+  "resumen": {
+    "por_tipo": {
+      "simple": {
+        "n": 9,
+        "recall_at_k": 1,
+        "precision_at_k": 0.222,
+        "mrr": 0.833,
+        "citation_precision": 0.926,
+        "rechazo_correcto": null,
+        "falso_rechazo": 0.0,
+        "errores": 0
+      },
+      "combinada": {
+        "n": 5,
+        "recall_at_k": 0.8,
+        "precision_at_k": 0.36,
+        "mrr": 0.55,
+        "citation_precision": 1.0,
+        "rechazo_correcto": null,
+        "falso_rechazo": 0.0,
+        "errores": 0
+      },
+      "sin_respuesta": {
+        "n": 6,
+        "rechazo_correcto": 1.0,
+        "falso_rechazo": null,
+        "errores": 0
+      }
+    },
+    "latencias_ms": {
+      "mediana": 4961.0,
+      "p90": 5529.7
+    },
+    "abstencion_por_workspace": {
+      "academia-demo": {
+        "rechazo_correcto": 1.0,
+        "falso_rechazo": 0.0,
+        "errores": 0
+      }
+    }
+  }
+}

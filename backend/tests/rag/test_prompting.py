@@ -60,6 +60,20 @@ def test_system_message_asks_for_sin_informacion_flag():
     assert '"sin_informacion": false' in system_message.content
 
 
+def test_system_message_allows_calculations_only_from_fragment_data():
+    system_message = next(m for m in build_messages("pregunta", _make_config(), []) if m.role == "system")
+
+    assert "muestra el cálculo" in system_message.content
+    assert "Nunca supongas un dato que falte" in system_message.content
+
+
+def test_system_message_restricts_sin_informacion_to_fully_unanswerable_questions():
+    system_message = next(m for m in build_messages("pregunta", _make_config(), []) if m.role == "system")
+
+    assert "solo si ninguna parte de la pregunta" in system_message.content
+    assert "no los escribas en el texto" in system_message.content
+
+
 def test_system_message_includes_tono_idioma_and_reglas_extra():
     config = _make_config(tono="formal", idioma="es", reglas_extra=["No revelar datos de otros clientes."])
 

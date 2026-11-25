@@ -1,0 +1,137 @@
+[
+  {
+    "id": "fis-s01",
+    "tipo": "simple",
+    "pregunta": "¿Cuánto cuesta la primera valoración?",
+    "respuesta_esperada": "35 € (60 minutos).",
+    "fragmento_clave": "Primera valoración (60 min)",
+    "ficheros_esperados": ["tarifas.pdf"],
+    "conjunto": "dev"
+  },
+  {
+    "id": "fis-s02",
+    "tipo": "simple",
+    "pregunta": "¿Qué horario tiene la clínica los sábados?",
+    "respuesta_esperada": "De 09:00 a 13:00.",
+    "fragmento_clave": "09:00 - 13:00",
+    "ficheros_esperados": ["horarios_servicios.pdf"],
+    "conjunto": "dev"
+  },
+  {
+    "id": "fis-s03",
+    "tipo": "simple",
+    "pregunta": "¿Cuánto dura una sesión de fisioterapia general?",
+    "respuesta_esperada": "45 minutos.",
+    "fragmento_clave": "Fisioterapia general (45 min)",
+    "ficheros_esperados": ["tarifas.pdf"],
+    "conjunto": "dev"
+  },
+  {
+    "id": "fis-s04",
+    "tipo": "simple",
+    "pregunta": "¿Cuánto tiempo tengo para gastar las sesiones de un bono?",
+    "respuesta_esperada": "6 meses desde la fecha de compra.",
+    "fragmento_clave": "caducan a los 6 meses desde la fecha de compra",
+    "ficheros_esperados": ["condiciones.docx"],
+    "conjunto": "dev"
+  },
+  {
+    "id": "fis-s05",
+    "tipo": "simple",
+    "pregunta": "¿Cuánto cuesta el bono de 10 sesiones?",
+    "respuesta_esperada": "340 €.",
+    "fragmento_clave": "Bono 10 sesiones",
+    "ficheros_esperados": ["tarifas.pdf"],
+    "conjunto": "test"
+  },
+  {
+    "id": "fis-s06",
+    "tipo": "simple",
+    "pregunta": "¿Trabajáis con mutuas o seguros médicos?",
+    "respuesta_esperada": "No hay concierto con mutuas ni aseguradoras; se entrega factura para solicitar el reembolso.",
+    "fragmento_clave": "No tenemos concierto con mutuas",
+    "ficheros_esperados": ["faq.md"],
+    "conjunto": "test"
+  },
+  {
+    "id": "fis-c01",
+    "tipo": "combinada",
+    "pregunta": "Si compro el bono de 5 sesiones y en todas me aplican punción seca, ¿cuánto pago en total?",
+    "respuesta_esperada": "230 € (180 € del bono + 5 × 10 € de suplemento).",
+    "fragmento_clave": "suplemento de 10 € por sesión",
+    "ficheros_esperados": ["tarifas.pdf", "condiciones.docx"],
+    "conjunto": "dev"
+  },
+  {
+    "id": "fis-c02",
+    "tipo": "combinada",
+    "pregunta": "Soy estudiante, ¿cuánto me cuesta una sesión suelta de fisioterapia general?",
+    "respuesta_esperada": "36 € (40 € con un 10 % de descuento).",
+    "fragmento_clave": "10 % de descuento sobre la sesión suelta",
+    "ficheros_esperados": ["tarifas.pdf", "condiciones.docx"],
+    "conjunto": "dev"
+  },
+  {
+    "id": "fis-c03",
+    "tipo": "combinada",
+    "pregunta": "¿Qué días hay pilates terapéutico y cuánto pago el primer mes contando el alta?",
+    "respuesta_esperada": "Martes y jueves de 19:00 a 20:00; el primer mes son 80 € (20 € de alta + 60 € de cuota).",
+    "fragmento_clave": "Martes y jueves",
+    "ficheros_esperados": ["horarios_servicios.pdf", "tarifas.pdf"],
+    "conjunto": "dev"
+  },
+  {
+    "id": "fis-c04",
+    "tipo": "combinada",
+    "pregunta": "Si falto a una sesión de mi bono de 5 sin avisar, ¿qué pasa y cuánto dinero equivale esa sesión?",
+    "respuesta_esperada": "Se descuenta una sesión del bono; equivale a 36 € (180 € / 5).",
+    "fragmento_clave": "se descuenta una sesión del bono",
+    "ficheros_esperados": ["condiciones.docx", "tarifas.pdf"],
+    "conjunto": "test"
+  },
+  {
+    "id": "fis-n01",
+    "tipo": "sin_respuesta",
+    "pregunta": "¿Cuánto cuesta el tratamiento con ondas de choque?",
+    "respuesta_esperada": null,
+    "fragmento_clave": null,
+    "ficheros_esperados": [],
+    "conjunto": "dev"
+  },
+  {
+    "id": "fis-n02",
+    "tipo": "sin_respuesta",
+    "pregunta": "¿Qué precio tiene la fisioterapia a domicilio?",
+    "respuesta_esperada": null,
+    "fragmento_clave": null,
+    "ficheros_esperados": [],
+    "conjunto": "dev"
+  },
+  {
+    "id": "fis-n03",
+    "tipo": "sin_respuesta",
+    "pregunta": "¿Qué día es el taller de suelo pélvico?",
+    "respuesta_esperada": null,
+    "fragmento_clave": null,
+    "ficheros_esperados": [],
+    "conjunto": "dev"
+  },
+  {
+    "id": "fis-n04",
+    "tipo": "sin_respuesta",
+    "pregunta": "¿Cuánto cuesta una sesión de acupuntura?",
+    "respuesta_esperada": null,
+    "fragmento_clave": null,
+    "ficheros_esperados": [],
+    "conjunto": "test"
+  },
+  {
+    "id": "fis-n05",
+    "tipo": "sin_respuesta",
+    "pregunta": "¿Cómo se llama el fisioterapeuta que atiende los sábados?",
+    "respuesta_esperada": null,
+    "fragmento_clave": null,
+    "ficheros_esperados": [],
+    "conjunto": "test"
+  }
+]

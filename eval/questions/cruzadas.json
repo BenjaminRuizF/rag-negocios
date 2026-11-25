@@ -61,5 +61,23 @@
     "pregunta": "¿Cuánto costaría la matrícula con el descuento de estudiante?",
     "workspaces": ["gimnasio-demo", "academia-demo"],
     "respuestas_esperadas": {"gimnasio-demo": "25,50 € (30 € con 15% de descuento)", "academia-demo": "no se menciona descuento de estudiante en la matrícula"}
+  },
+  {
+    "id": "cruzada-11",
+    "pregunta": "¿Cuánto cuesta una sesión de fisioterapia deportiva?",
+    "workspaces": ["gimnasio-demo", "fisioterapia-demo"],
+    "respuestas_esperadas": {"gimnasio-demo": "sin información (se menciona el servicio, sin precio)", "fisioterapia-demo": "50 € (60 minutos)"}
+  },
+  {
+    "id": "cruzada-12",
+    "pregunta": "¿Cuánto cuesta darse de alta o la matrícula?",
+    "workspaces": ["academia-demo", "fisioterapia-demo"],
+    "respuestas_esperadas": {"academia-demo": "50 €", "fisioterapia-demo": "20 € (alta en pilates terapéutico)"}
+  },
+  {
+    "id": "cruzada-13",
+    "pregunta": "¿Qué horario tenéis los sábados?",
+    "workspaces": ["gimnasio-demo", "academia-demo", "fisioterapia-demo"],
+    "respuestas_esperadas": {"gimnasio-demo": "09:00-14:00 y 16:00-20:00", "academia-demo": "cerrado", "fisioterapia-demo": "09:00-13:00"}
   }
 ]

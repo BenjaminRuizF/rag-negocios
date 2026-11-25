@@ -36,11 +36,12 @@ from app.rag.prompting import build_messages  # noqa: E402
 from app.rag.retrieval import retrieve  # noqa: E402
 from app.stores.chroma import ChromaVectorStore  # noqa: E402
 
-WORKSPACES = ["gimnasio-demo", "academia-demo"]
+WORKSPACES = ["gimnasio-demo", "academia-demo", "fisioterapia-demo"]
 
 MARKERS = {
     "gimnasio-demo": ["fitzone", "fitzonemadrid", "calle mayor"],
     "academia-demo": ["linguaviva", "avenida de la constitución", "avenida de la constitucion"],
+    "fisioterapia-demo": ["fisiovida", "calle colón", "calle colon"],
 }
 
 

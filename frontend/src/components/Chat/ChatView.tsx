@@ -6,6 +6,7 @@ import { SourcesPanel } from "../Sources/SourcesPanel";
 const WORKSPACES = [
   { id: "gimnasio-demo", nombre: "FitZone (gimnasio)" },
   { id: "academia-demo", nombre: "LinguaViva (academia)" },
+  { id: "fisioterapia-demo", nombre: "FisioVida (fisioterapia)" },
 ];
 
 type EstadoExchange = "loading" | "ok" | "sin_informacion" | "error";

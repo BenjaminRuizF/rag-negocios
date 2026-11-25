@@ -1,0 +1,164 @@
+{
+  "conjunto": "dev",
+  "preguntas": [
+    {
+      "id": "fis-s01",
+      "workspace_id": "fisioterapia-demo",
+      "tipo": "simple",
+      "recall_at_k": 1,
+      "precision_at_k": 0.2,
+      "mrr": 0.333,
+      "coverage": 1.0,
+      "citation_precision": 0.5,
+      "falso_rechazo": false,
+      "status": "ok",
+      "latency_ms": 859.0000000003783
+    },
+    {
+      "id": "fis-s02",
+      "workspace_id": "fisioterapia-demo",
+      "tipo": "simple",
+      "recall_at_k": 1,
+      "precision_at_k": 0.4,
+      "mrr": 1.0,
+      "coverage": 1.0,
+      "citation_precision": 1.0,
+      "falso_rechazo": false,
+      "status": "ok",
+      "latency_ms": 938.0000000001019
+    },
+    {
+      "id": "fis-s03",
+      "workspace_id": "fisioterapia-demo",
+      "tipo": "simple",
+      "recall_at_k": 1,
+      "precision_at_k": 0.2,
+      "mrr": 1.0,
+      "coverage": 1.0,
+      "citation_precision": 1.0,
+      "falso_rechazo": false,
+      "status": "ok",
+      "latency_ms": 6094.000000000051
+    },
+    {
+      "id": "fis-s04",
+      "workspace_id": "fisioterapia-demo",
+      "tipo": "simple",
+      "recall_at_k": 1,
+      "precision_at_k": 0.8,
+      "mrr": 0.333,
+      "coverage": 1.0,
+      "citation_precision": 1.0,
+      "falso_rechazo": false,
+      "status": "ok",
+      "latency_ms": 5422.00000000048
+    },
+    {
+      "id": "fis-c01",
+      "workspace_id": "fisioterapia-demo",
+      "tipo": "combinada",
+      "recall_at_k": 1,
+      "precision_at_k": 0.8,
+      "mrr": 1.0,
+      "coverage": 0.5,
+      "citation_precision": null,
+      "falso_rechazo": true,
+      "status": "sin_informacion",
+      "latency_ms": 686.9999999998981
+    },
+    {
+      "id": "fis-c02",
+      "workspace_id": "fisioterapia-demo",
+      "tipo": "combinada",
+      "recall_at_k": 1,
+      "precision_at_k": 0.6,
+      "mrr": 1.0,
+      "coverage": 1.0,
+      "citation_precision": 1.0,
+      "falso_rechazo": false,
+      "status": "ok",
+      "latency_ms": 967.9999999998472
+    },
+    {
+      "id": "fis-c03",
+      "workspace_id": "fisioterapia-demo",
+      "tipo": "combinada",
+      "recall_at_k": 1,
+      "precision_at_k": 0.4,
+      "mrr": 0.25,
+      "coverage": 1.0,
+      "citation_precision": 1.0,
+      "falso_rechazo": false,
+      "status": "ok",
+      "latency_ms": 1140.9999999996217
+    },
+    {
+      "id": "fis-n01",
+      "workspace_id": "fisioterapia-demo",
+      "tipo": "sin_respuesta",
+      "status": "sin_informacion",
+      "rechazo_correcto": true,
+      "respuesta": "No tengo esa información en los documentos disponibles.\n",
+      "latency_ms": 5717.999999999847
+    },
+    {
+      "id": "fis-n02",
+      "workspace_id": "fisioterapia-demo",
+      "tipo": "sin_respuesta",
+      "status": "ok",
+      "rechazo_correcto": false,
+      "respuesta": "¡Hola! La fisioterapia a domicilio se realiza para pacientes con movilidad reducida dentro de Valencia ciudad y el precio exacto se indica tras realizar la primera valoración.",
+      "latency_ms": 827.9999999995198
+    },
+    {
+      "id": "fis-n03",
+      "workspace_id": "fisioterapia-demo",
+      "tipo": "sin_respuesta",
+      "status": "ok",
+      "rechazo_correcto": false,
+      "respuesta": "¡Hola! Respecto al taller de suelo pélvico, las fechas todavía están por confirmar.",
+      "latency_ms": 5842.999999999847
+    }
+  ],
+  "resumen": {
+    "por_tipo": {
+      "simple": {
+        "n": 4,
+        "recall_at_k": 1,
+        "precision_at_k": 0.4,
+        "mrr": 0.666,
+        "citation_precision": 0.875,
+        "rechazo_correcto": null,
+        "falso_rechazo": 0.0,
+        "errores": 0
+      },
+      "combinada": {
+        "n": 3,
+        "recall_at_k": 1,
+        "precision_at_k": 0.6,
+        "mrr": 0.75,
+        "citation_precision": 1.0,
+        "rechazo_correcto": null,
+        "falso_rechazo": 0.333,
+        "errores": 0
+      },
+      "sin_respuesta": {
+        "n": 3,
+        "rechazo_correcto": 0.333,
+        "falso_rechazo": null,
+        "errores": 0
+      }
+    },
+    "latencias_ms": {
+      "mediana": 1054.5,
+      "p90": 5868.1
+    },
+    "abstencion_por_workspace": {
+      "fisioterapia-demo": {
+        "rechazo_correcto": 0.333,
+        "falso_rechazo": 0.143,
+        "errores": 0
+      }
+    }
+  }
+}

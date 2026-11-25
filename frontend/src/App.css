@@ -1,0 +1,161 @@
+.app {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 3rem;
+  font-family: system-ui, sans-serif;
+  color: #1a1a1a;
+}
+
+header h1 {
+  font-size: 1.4rem;
+  margin-bottom: 1.25rem;
+}
+
+.workspace-selector {
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.exchanges {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.exchange {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 0.9rem 1rem;
+}
+
+.exchange-error {
+  border-color: #e0a0a0;
+  background: #fdf2f2;
+}
+
+.exchange-sin_informacion {
+  border-color: #e0cfa0;
+  background: #fdf8ee;
+}
+
+.pregunta {
+  font-weight: 600;
+  margin: 0 0 0.5rem;
+}
+
+.respuesta {
+  margin: 0;
+  white-space: pre-wrap;
+}
+
+.cargando {
+  color: #777;
+  font-style: italic;
+  margin: 0;
+}
+
+.error-mensaje {
+  color: #a33;
+  margin: 0;
+}
+
+.metrics {
+  margin-top: 0.5rem;
+  font-size: 0.78rem;
+  color: #888;
+}
+
+.sources-panel {
+  margin-top: 0.75rem;
+  border-top: 1px solid #eee;
+  padding-top: 0.5rem;
+}
+
+.sources-panel h4 {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  color: #888;
+  margin: 0 0 0.4rem;
+}
+
+.sources-panel ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.afirmacion-texto {
+  font-size: 0.9rem;
+}
+
+.sin-fuente {
+  font-size: 0.8rem;
+  color: #a33;
+}
+
+.fuente-badge {
+  font-size: 0.75rem;
+  border: 1px solid #bbb;
+  background: #f5f5f5;
+  border-radius: 999px;
+  padding: 0.1rem 0.5rem;
+  margin-left: 0.25rem;
+  cursor: pointer;
+}
+
+.fuente-badge:hover {
+  background: #e8e8e8;
+}
+
+.fragmento-detalle {
+  margin-top: 0.4rem;
+  padding: 0.5rem 0.7rem;
+  background: #fafafa;
+  border-radius: 6px;
+  font-size: 0.85rem;
+}
+
+.fragmento-origen {
+  color: #666;
+  font-size: 0.75rem;
+  margin-bottom: 0.3rem;
+}
+
+.fragmento-detalle blockquote {
+  margin: 0;
+  white-space: pre-wrap;
+}
+
+.chat-form {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.chat-form input {
+  flex: 1;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 1rem;
+}
+
+.chat-form button {
+  padding: 0.6rem 1.1rem;
+  border: none;
+  border-radius: 6px;
+  background: #2a6f4a;
+  color: white;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.chat-form button:disabled {
+  background: #aaa;
+  cursor: default;
+}

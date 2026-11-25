@@ -1,0 +1,12 @@
+:root {
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+  background: #fafafa;
+}
+
+#root {
+  min-height: 100vh;
+}

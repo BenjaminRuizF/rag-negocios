@@ -101,6 +101,27 @@ def test_run_chat_filters_hallucinated_citation(tmp_path):
     assert result.afirmaciones[0].fuentes == []
 
 
+def test_run_chat_returns_sin_informacion_when_model_declares_it(tmp_path):
+    store = ChromaVectorStore(tmp_path / "chroma")
+    chunk = Chunk(text="Ofrecemos fisioterapia deportiva.", file_name="faq.md", position=0)
+    store.add("gimnasio-demo", "faq", [chunk], [[1.0, 0.0, 0.0]])
+    embedder = _FakeEmbedder([1.0, 0.0, 0.0])
+    config = _make_config()
+    llm = _FakeLLMProvider(
+        '{"sin_informacion": true, "respuesta": "texto propio del modelo", '
+        '"afirmaciones": [{"texto": "afirmacion que no debe mostrarse", "fuentes": ["chunk-001"]}]}'
+    )
+
+    result = run_chat("gimnasio-demo", "Cuanto cuesta la fisioterapia?", config, embedder, store, llm)
+
+    assert result.status == "sin_informacion"
+    assert result.respuesta == config.mensaje_sin_respuesta
+    assert result.afirmaciones == []
+    assert [f.id for f in result.fragments] == ["chunk-001"]
+    assert result.provider == "fake"
+    assert len(llm.calls) == 1
+
+
 def test_run_chat_rejects_mismatched_workspace_and_config(tmp_path):
     store = ChromaVectorStore(tmp_path / "chroma")
     embedder = _FakeEmbedder([1.0, 0.0, 0.0])

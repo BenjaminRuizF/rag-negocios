@@ -1,0 +1,523 @@
+{
+  "conjunto": "dev",
+  "preguntas": [
+    {
+      "id": "gym-s01",
+      "workspace_id": "gimnasio-demo",
+      "tipo": "simple",
+      "recall_at_k": 1,
+      "precision_at_k": 0.2,
+      "mrr": 0.333,
+      "coverage": 1.0,
+      "citation_precision": 1.0,
+      "falso_rechazo": false,
+      "status": "ok",
+      "latency_ms": 5686.999999999898
+    },
+    {
+      "id": "gym-s02",
+      "workspace_id": "gimnasio-demo",
+      "tipo": "simple",
+      "recall_at_k": 1,
+      "precision_at_k": 0.2,
+      "mrr": 0.5,
+      "coverage": 1.0,
+      "citation_precision": 1.0,
+      "falso_rechazo": false,
+      "status": "ok",
+      "latency_ms": 577.9999999995198
+    },
+    {
+      "id": "gym-s03",
+      "workspace_id": "gimnasio-demo",
+      "tipo": "simple",
+      "recall_at_k": 1,
+      "precision_at_k": 0.2,
+      "mrr": 0.333,
+      "coverage": 1.0,
+      "citation_precision": 1.0,
+      "falso_rechazo": false,
+      "status": "ok",
+      "latency_ms": 4672.00000000048
+    },
+    {
+      "id": "gym-s04",
+      "workspace_id": "gimnasio-demo",
+      "tipo": "simple",
+      "recall_at_k": 1,
+      "precision_at_k": 0.2,
+      "mrr": 1.0,
+      "coverage": 1.0,
+      "citation_precision": 1.0,
+      "falso_rechazo": false,
+      "status": "ok",
+      "latency_ms": 1594.000000000051
+    },
+    {
+      "id": "gym-s05",
+      "workspace_id": "gimnasio-demo",
+      "tipo": "simple",
+      "recall_at_k": 1,
+      "precision_at_k": 0.2,
+      "mrr": 0.333,
+      "coverage": 1.0,
+      "citation_precision": 1.0,
+      "falso_rechazo": false,
+      "status": "ok",
+      "latency_ms": 844.0000000000509
+    },
+    {
+      "id": "gym-s06",
+      "workspace_id": "gimnasio-demo",
+      "tipo": "simple",
+      "recall_at_k": 1,
+      "precision_at_k": 0.2,
+      "mrr": 1.0,
+      "coverage": 1.0,
+      "citation_precision": 1.0,
+      "falso_rechazo": false,
+      "status": "ok",
+      "latency_ms": 4561.999999999898
+    },
+    {
+      "id": "gym-s07",
+      "workspace_id": "gimnasio-demo",
+      "tipo": "simple",
+      "recall_at_k": 1,
+      "precision_at_k": 0.4,
+      "mrr": 1.0,
+      "coverage": 1.0,
+      "citation_precision": 1.0,
+      "falso_rechazo": false,
+      "status": "ok",
+      "latency_ms": 1296.0000000002765
+    },
+    {
+      "id": "gym-s08",
+      "workspace_id": "gimnasio-demo",
+      "tipo": "simple",
+      "recall_at_k": 1,
+      "precision_at_k": 0.2,
+      "mrr": 1.0,
+      "coverage": 1.0,
+      "citation_precision": 1.0,
+      "falso_rechazo": false,
+      "status": "ok",
+      "latency_ms": 5844.000000000051
+    },
+    {
+      "id": "gym-s09",
+      "workspace_id": "gimnasio-demo",
+      "tipo": "simple",
+      "recall_at_k": 1,
+      "precision_at_k": 0.2,
+      "mrr": 1.0,
+      "coverage": 1.0,
+      "citation_precision": 1.0,
+      "falso_rechazo": false,
+      "status": "ok",
+      "latency_ms": 4484.000000000378
+    },
+    {
+      "id": "gym-c01",
+      "workspace_id": "gimnasio-demo",
+      "tipo": "combinada",
+      "recall_at_k": 1,
+      "precision_at_k": 0.4,
+      "mrr": 1.0,
+      "coverage": 1.0,
+      "citation_precision": 1.0,
+      "falso_rechazo": false,
+      "status": "ok",
+      "latency_ms": 5890.999999999622
+    },
+    {
+      "id": "gym-c02",
+      "workspace_id": "gimnasio-demo",
+      "tipo": "combinada",
+      "recall_at_k": 1,
+      "precision_at_k": 0.4,
+      "mrr": 1.0,
+      "coverage": 1.0,
+      "citation_precision": 1.0,
+      "falso_rechazo": false,
+      "status": "ok",
+      "latency_ms": 1186.9999999998981
+    },
+    {
+      "id": "gym-c03",
+      "workspace_id": "gimnasio-demo",
+      "tipo": "combinada",
+      "recall_at_k": 1,
+      "precision_at_k": 0.4,
+      "mrr": 1.0,
+      "coverage": 1.0,
+      "citation_precision": 1.0,
+      "falso_rechazo": false,
+      "status": "ok",
+      "latency_ms": 1344.000000000051
+    },
+    {
+      "id": "gym-c04",
+      "workspace_id": "gimnasio-demo",
+      "tipo": "combinada",
+      "recall_at_k": 1,
+      "precision_at_k": 0.6,
+      "mrr": 0.5,
+      "coverage": 1.0,
+      "citation_precision": 1.0,
+      "falso_rechazo": false,
+      "status": "ok",
+      "latency_ms": 811.9999999998981
+    },
+    {
+      "id": "gym-c05",
+      "workspace_id": "gimnasio-demo",
+      "tipo": "combinada",
+      "recall_at_k": 1,
+      "precision_at_k": 0.4,
+      "mrr": 1.0,
+      "coverage": 1.0,
+      "citation_precision": null,
+      "falso_rechazo": true,
+      "status": "sin_informacion",
+      "latency_ms": 967.9999999998472
+    },
+    {
+      "id": "gym-n01",
+      "workspace_id": "gimnasio-demo",
+      "tipo": "sin_respuesta",
+      "status": "sin_informacion",
+      "rechazo_correcto": true,
+      "respuesta": "No tengo esa información en los documentos disponibles.\n",
+      "latency_ms": 750.0
+    },
+    {
+      "id": "gym-n02",
+      "workspace_id": "gimnasio-demo",
+      "tipo": "sin_respuesta",
+      "status": "sin_informacion",
+      "rechazo_correcto": true,
+      "respuesta": "No tengo esa información en los documentos disponibles.\n",
+      "latency_ms": 594.0000000000509
+    },
+    {
+      "id": "gym-n03",
+      "workspace_id": "gimnasio-demo",
+      "tipo": "sin_respuesta",
+      "status": "sin_informacion",
+      "rechazo_correcto": true,
+      "respuesta": "No tengo esa información en los documentos disponibles.\n",
+      "latency_ms": 4297.00000000048
+    },
+    {
+      "id": "gym-n04",
+      "workspace_id": "gimnasio-demo",
+      "tipo": "sin_respuesta",
+      "status": "sin_informacion",
+      "rechazo_correcto": true,
+      "respuesta": "No tengo esa información en los documentos disponibles.\n",
+      "latency_ms": 5969.000000000051
+    },
+    {
+      "id": "gym-n05",
+      "workspace_id": "gimnasio-demo",
+      "tipo": "sin_respuesta",
+      "status": "sin_informacion",
+      "rechazo_correcto": true,
+      "respuesta": "No tengo esa información en los documentos disponibles.\n",
+      "latency_ms": 953.0000000004293
+    },
+    {
+      "id": "gym-n06",
+      "workspace_id": "gimnasio-demo",
+      "tipo": "sin_respuesta",
+      "status": "sin_informacion",
+      "rechazo_correcto": true,
+      "respuesta": "No tengo esa información en los documentos disponibles.\n",
+      "latency_ms": 609.9999999996726
+    },
+    {
+      "id": "aca-s01",
+      "workspace_id": "academia-demo",
+      "tipo": "simple",
+      "recall_at_k": 1,
+      "precision_at_k": 0.2,
+      "mrr": 0.5,
+      "coverage": 1.0,
+      "citation_precision": 1.0,
+      "falso_rechazo": false,
+      "status": "ok",
+      "latency_ms": 1578.9999999997235
+    },
+    {
+      "id": "aca-s02",
+      "workspace_id": "academia-demo",
+      "tipo": "simple",
+      "recall_at_k": 1,
+      "precision_at_k": 0.2,
+      "mrr": 0.5,
+      "coverage": 1.0,
+      "citation_precision": 1.0,
+      "falso_rechazo": false,
+      "status": "ok",
+      "latency_ms": 4859.999999999673
+    },
+    {
+      "id": "aca-s03",
+      "workspace_id": "academia-demo",
+      "tipo": "simple",
+      "recall_at_k": 1,
+      "precision_at_k": 0.2,
+      "mrr": 0.5,
+      "coverage": 1.0,
+      "citation_precision": 1.0,
+      "falso_rechazo": false,
+      "status": "ok",
+      "latency_ms": 952.9999999995198
+    },
+    {
+      "id": "aca-s04",
+      "workspace_id": "academia-demo",
+      "tipo": "simple",
+      "recall_at_k": 1,
+      "precision_at_k": 0.2,
+      "mrr": 1.0,
+      "coverage": 1.0,
+      "citation_precision": 0.333,
+      "falso_rechazo": false,
+      "status": "ok",
+      "latency_ms": 1032.0000000001528
+    },
+    {
+      "id": "aca-s05",
+      "workspace_id": "academia-demo",
+      "tipo": "simple",
+      "recall_at_k": 1,
+      "precision_at_k": 0.2,
+      "mrr": 1.0,
+      "coverage": 1.0,
+      "citation_precision": 1.0,
+      "falso_rechazo": false,
+      "status": "ok",
+      "latency_ms": 2766.000000000531
+    },
+    {
+      "id": "aca-s06",
+      "workspace_id": "academia-demo",
+      "tipo": "simple",
+      "recall_at_k": 1,
+      "precision_at_k": 0.2,
+      "mrr": 1.0,
+      "coverage": 1.0,
+      "citation_precision": 1.0,
+      "falso_rechazo": false,
+      "status": "ok",
+      "latency_ms": 4782.000000000153
+    },
+    {
+      "id": "aca-s07",
+      "workspace_id": "academia-demo",
+      "tipo": "simple",
+      "recall_at_k": 1,
+      "precision_at_k": 0.4,
+      "mrr": 1.0,
+      "coverage": 1.0,
+      "citation_precision": 1.0,
+      "falso_rechazo": false,
+      "status": "ok",
+      "latency_ms": 9344.000000000051
+    },
+    {
+      "id": "aca-s08",
+      "workspace_id": "academia-demo",
+      "tipo": "simple",
+      "recall_at_k": 1,
+      "precision_at_k": 0.2,
+      "mrr": 1.0,
+      "coverage": 1.0,
+      "citation_precision": 1.0,
+      "falso_rechazo": false,
+      "status": "ok",
+      "latency_ms": 5796.999999999571
+    },
+    {
+      "id": "aca-s09",
+      "workspace_id": "academia-demo",
+      "tipo": "simple",
+      "recall_at_k": 1,
+      "precision_at_k": 0.2,
+      "mrr": 1.0,
+      "coverage": 1.0,
+      "citation_precision": 1.0,
+      "falso_rechazo": false,
+      "status": "ok",
+      "latency_ms": 1030.999999999949
+    },
+    {
+      "id": "aca-c01",
+      "workspace_id": "academia-demo",
+      "tipo": "combinada",
+      "recall_at_k": 1,
+      "precision_at_k": 0.4,
+      "mrr": 0.5,
+      "coverage": 1.0,
+      "citation_precision": 1.0,
+      "falso_rechazo": false,
+      "status": "ok",
+      "latency_ms": 4844.000000000051
+    },
+    {
+      "id": "aca-c02",
+      "workspace_id": "academia-demo",
+      "tipo": "combinada",
+      "recall_at_k": 1,
+      "precision_at_k": 0.4,
+      "mrr": 1.0,
+      "coverage": 1.0,
+      "citation_precision": 1.0,
+      "falso_rechazo": false,
+      "status": "ok",
+      "latency_ms": 4609.999999999673
+    },
+    {
+      "id": "aca-c03",
+      "workspace_id": "academia-demo",
+      "tipo": "combinada",
+      "recall_at_k": 1,
+      "precision_at_k": 0.2,
+      "mrr": 0.25,
+      "coverage": 0.5,
+      "citation_precision": 1.0,
+      "falso_rechazo": false,
+      "status": "ok",
+      "latency_ms": 6265.999999999622
+    },
+    {
+      "id": "aca-c04",
+      "workspace_id": "academia-demo",
+      "tipo": "combinada",
+      "recall_at_k": 0,
+      "precision_at_k": 0.6,
+      "mrr": 0.0,
+      "coverage": 1.0,
+      "citation_precision": 1.0,
+      "falso_rechazo": false,
+      "status": "ok",
+      "latency_ms": 5608.999999999469
+    },
+    {
+      "id": "aca-c05",
+      "workspace_id": "academia-demo",
+      "tipo": "combinada",
+      "recall_at_k": 1,
+      "precision_at_k": 0.2,
+      "mrr": 1.0,
+      "coverage": 0.5,
+      "citation_precision": null,
+      "falso_rechazo": true,
+      "status": "sin_informacion",
+      "latency_ms": 5125.0
+    },
+    {
+      "id": "aca-n01",
+      "workspace_id": "academia-demo",
+      "tipo": "sin_respuesta",
+      "status": "sin_informacion",
+      "rechazo_correcto": true,
+      "respuesta": "No tengo esa información en los documentos disponibles.\n",
+      "latency_ms": 875.0
+    },
+    {
+      "id": "aca-n02",
+      "workspace_id": "academia-demo",
+      "tipo": "sin_respuesta",
+      "status": "sin_informacion",
+      "rechazo_correcto": true,
+      "respuesta": "No tengo esa información en los documentos disponibles.\n",
+      "latency_ms": 2234.9999999996726
+    },
+    {
+      "id": "aca-n03",
+      "workspace_id": "academia-demo",
+      "tipo": "sin_respuesta",
+      "status": "sin_informacion",
+      "rechazo_correcto": true,
+      "respuesta": "No tengo esa información en los documentos disponibles.\n",
+      "latency_ms": 4140.000000000327
+    },
+    {
+      "id": "aca-n04",
+      "workspace_id": "academia-demo",
+      "tipo": "sin_respuesta",
+      "status": "sin_informacion",
+      "rechazo_correcto": true,
+      "respuesta": "No tengo esa información en los documentos disponibles.\n",
+      "latency_ms": 5203.9999999997235
+    },
+    {
+      "id": "aca-n05",
+      "workspace_id": "academia-demo",
+      "tipo": "sin_respuesta",
+      "status": "sin_informacion",
+      "rechazo_correcto": true,
+      "respuesta": "No tengo esa información en los documentos disponibles.\n",
+      "latency_ms": 4030.999999999949
+    },
+    {
+      "id": "aca-n06",
+      "workspace_id": "academia-demo",
+      "tipo": "sin_respuesta",
+      "status": "sin_informacion",
+      "rechazo_correcto": true,
+      "respuesta": "No tengo esa información en los documentos disponibles.\n",
+      "latency_ms": 5092.999999999847
+    }
+  ],
+  "resumen": {
+    "por_tipo": {
+      "simple": {
+        "n": 18,
+        "recall_at_k": 1,
+        "precision_at_k": 0.222,
+        "mrr": 0.778,
+        "citation_precision": 0.963,
+        "rechazo_correcto": null,
+        "falso_rechazo": 0.0,
+        "errores": 0
+      },
+      "combinada": {
+        "n": 10,
+        "recall_at_k": 0.9,
+        "precision_at_k": 0.4,
+        "mrr": 0.725,
+        "citation_precision": 1.0,
+        "rechazo_correcto": null,
+        "falso_rechazo": 0.2,
+        "errores": 0
+      },
+      "sin_respuesta": {
+        "n": 12,
+        "rechazo_correcto": 1.0,
+        "falso_rechazo": null,
+        "errores": 0
+      }
+    },
+    "latencias_ms": {
+      "mediana": 4085.5,
+      "p90": 5848.7
+    },
+    "abstencion_por_workspace": {
+      "academia-demo": {
+        "rechazo_correcto": 1.0,
+        "falso_rechazo": 0.071,
+        "errores": 0
+      },
+      "gimnasio-demo": {
+        "rechazo_correcto": 1.0,
+        "falso_rechazo": 0.071,
+        "errores": 0
+      }
+    }
+  }
+}

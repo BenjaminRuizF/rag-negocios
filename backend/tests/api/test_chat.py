@@ -128,6 +128,22 @@ def test_chat_returns_result_done_when_no_evidence(chat_client):
     assert events[0][1]["status"] == "sin_informacion"
 
 
+def test_chat_returns_result_done_when_model_declares_sin_informacion(chat_client):
+    client, store, embedder, llm = chat_client
+    chunk = Chunk(text="Ofrecemos fisioterapia deportiva.", file_name="faq.md", position=0)
+    store.add("gimnasio-demo", "faq", [chunk], [[1.0, 0.0, 0.0]])
+    llm.response_text = '{"sin_informacion": true, "respuesta": "texto propio del modelo", "afirmaciones": []}'
+
+    response = client.post("/workspaces/gimnasio-demo/chat", json={"pregunta": "Cuanto cuesta la fisioterapia?"})
+
+    events = _parse_sse(response.text)
+    assert [event_type for event_type, _ in events] == ["result", "done"]
+    assert events[0][1]["status"] == "sin_informacion"
+    assert events[0][1]["message"].startswith("No tengo esa informaci")
+    assert "texto propio del modelo" not in response.text
+    assert events[1][1]["status"] == "sin_informacion"
+
+
 def test_chat_error_event_never_leaks_exception_text(chat_client):
     client, store, embedder, llm = chat_client
     chunk = Chunk(text="texto", file_name="a.pdf", page_number=1, position=0)

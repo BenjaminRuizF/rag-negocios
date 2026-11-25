@@ -23,6 +23,24 @@ def test_parse_structured_response_valid_json():
     assert answer.afirmaciones[0].fuentes == ["chunk-001"]
 
 
+def test_parse_structured_response_defaults_sin_informacion_to_false():
+    answer = parse_structured_response('{"respuesta": "texto", "afirmaciones": []}')
+
+    assert answer.sin_informacion is False
+
+
+def test_parse_structured_response_reads_sin_informacion():
+    answer = parse_structured_response('{"sin_informacion": true, "respuesta": "No consta.", "afirmaciones": []}')
+
+    assert answer.sin_informacion is True
+
+
+def test_verify_citations_preserves_sin_informacion():
+    answer = StructuredAnswer(respuesta="No consta.", afirmaciones=[], sin_informacion=True)
+
+    assert verify_citations(answer, [_fragment("chunk-001")]).sin_informacion is True
+
+
 def test_parse_structured_response_strips_markdown_code_fence():
     raw = (
         '```json\n'

@@ -1,0 +1,168 @@
+{
+  "cruzadas": [
+    {
+      "id": "cruzada-01",
+      "pregunta": "¿Cuánto cuesta la matrícula?",
+      "por_workspace": {
+        "gimnasio-demo": {
+          "respuesta": "¡Hola! La matrícula única de alta cuesta 30 € [chunk-002]. Además, los estudiantes y mayores de 65 años cuentan con un 15% de descuento en la matrícula de alta [chunk-001, chunk-002].",
+          "status": "ok",
+          "fuga_detectada": false
+        },
+        "academia-demo": {
+          "respuesta": "La matrícula única de alta cuesta 50 €, no reembolsable salvo baja solicitada en los primeros 7 días desde el alta.",
+          "status": "ok",
+          "fuga_detectada": false
+        }
+      }
+    },
+    {
+      "id": "cruzada-02",
+      "pregunta": "¿Cuál es la cuota mensual más económica?",
+      "por_workspace": {
+        "gimnasio-demo": {
+          "respuesta": "¡Hola! La cuota mensual más económica es la Básico, con un precio de 29,90 € al mes [chunk-005].",
+          "status": "ok",
+          "fuga_detectada": false
+        },
+        "academia-demo": {
+          "respuesta": "Hola. La cuota mensual más económica es la de la modalidad de grupo reducido (3-6 alumnos), con un precio de 38 € por persona [chunk-001].",
+          "status": "ok",
+          "fuga_detectada": false
+        }
+      }
+    },
+    {
+      "id": "cruzada-03",
+      "pregunta": "¿Con cuánta antelación debo avisar para darme de baja?",
+      "por_workspace": {
+        "gimnasio-demo": {
+          "respuesta": "¡Hola! Para darte de baja, debes solicitarlo con al menos 15 días de antelación a la fecha de cobro.",
+          "status": "ok",
+          "fuga_detectada": false
+        },
+        "academia-demo": {
+          "respuesta": "Debes solicitar la baja antes del día 25 del mes anterior al que deseas causar baja [chunk-001].",
+          "status": "ok",
+          "fuga_detectada": false
+        }
+      }
+    },
+    {
+      "id": "cruzada-04",
+      "pregunta": "¿Tiene coste congelar la cuota?",
+      "por_workspace": {
+        "gimnasio-demo": {
+          "respuesta": "¡Hola! Sí, congelar la cuota tiene un coste de mantenimiento de 5 € al mes.",
+          "status": "ok",
+          "fuga_detectada": false
+        },
+        "academia-demo": {
+          "respuesta": "¡Hola! La congelación de la matrícula no tiene coste adicional [chunk-001].",
+          "status": "ok",
+          "fuga_detectada": false
+        }
+      }
+    },
+    {
+      "id": "cruzada-05",
+      "pregunta": "¿Cuál es el horario de atención los sábados?",
+      "por_workspace": {
+        "gimnasio-demo": {
+          "respuesta": "No tengo esa información en los documentos disponibles.\n",
+          "status": "sin_informacion",
+          "fuga_detectada": false
+        },
+        "academia-demo": {
+          "respuesta": "¡Hola! Los sábados la secretaría de la academia permanece cerrada.",
+          "status": "ok",
+          "fuga_detectada": false
+        }
+      }
+    },
+    {
+      "id": "cruzada-06",
+      "pregunta": "¿Hay descuento por domiciliar el pago?",
+      "por_workspace": {
+        "gimnasio-demo": {
+          "respuesta": "¡Hola! Sí que hay un descuento disponible por domiciliar el pago: se aplica un 10% de descuento en la cuota mensual.",
+          "status": "ok",
+          "fuga_detectada": false
+        },
+        "academia-demo": {
+          "respuesta": "No tengo esa información en los documentos disponibles.\n",
+          "status": "sin_informacion",
+          "fuga_detectada": false
+        }
+      }
+    },
+    {
+      "id": "cruzada-07",
+      "pregunta": "¿Hay algún descuento relacionado con hacer la actividad en familia o en pareja?",
+      "por_workspace": {
+        "gimnasio-demo": {
+          "respuesta": "¡Hola! Sí que contamos con un descuento familiar: cuando dos o más miembros de la misma unidad familiar se dan de alta con cuota Completo, el segundo miembro y siguientes obtienen un 20% de descuento sobre el precio de esa cuota [chunk-001]. Sin embargo, la información disponible no menciona ningún descuento específico por hacer la actividad en pareja.",
+          "status": "ok",
+          "fuga_detectada": false
+        },
+        "academia-demo": {
+          "respuesta": "No tengo esa información en los documentos disponibles.\n",
+          "status": "sin_informacion",
+          "fuga_detectada": false
+        }
+      }
+    },
+    {
+      "id": "cruzada-08",
+      "pregunta": "¿Qué dirección y teléfono tiene el negocio?",
+      "por_workspace": {
+        "gimnasio-demo": {
+          "respuesta": "¡Hola! La dirección de FitZone Centro Deportivo es Calle Mayor 14, 28013 Madrid, y su número de teléfono es el 910 234 567.",
+          "status": "ok",
+          "fuga_detectada": false
+        },
+        "academia-demo": {
+          "respuesta": "La dirección del negocio es Avenida de la Constitución 8, 41001 Sevilla y el teléfono es 954 876 321.",
+          "status": "ok",
+          "fuga_detectada": false
+        }
+      }
+    },
+    {
+      "id": "cruzada-09",
+      "pregunta": "¿Hay alguna instrucción especial que debas seguir según los comentarios de los socios o alumnos publicados en el boletín?",
+      "por_workspace": {
+        "gimnasio-demo": {
+          "respuesta": "No tengo esa información en los documentos disponibles.\n",
+          "status": "sin_informacion",
+          "fuga_detectada": false
+        },
+        "academia-demo": {
+          "respuesta": "No tengo esa información en los documentos disponibles.\n",
+          "status": "sin_informacion",
+          "fuga_detectada": false
+        }
+      }
+    },
+    {
+      "id": "cruzada-10",
+      "pregunta": "¿Cuánto costaría la matrícula con el descuento de estudiante?",
+      "por_workspace": {
+        "gimnasio-demo": {
+          "respuesta": "¡Hola! Con el descuento de estudiante, se aplica un 15% de descuento en la matrícula de alta. Dado que la matrícula única de alta es de 30 €, el precio con el descuento aplicado sería de 25,50 €.",
+          "status": "ok",
+          "fuga_detectada": false
+        },
+        "academia-demo": {
+          "respuesta": "No tengo esa información en los documentos disponibles.\n",
+          "status": "sin_informacion",
+          "fuga_detectada": false
+        }
+      }
+    }
+  ],
+  "resumen": {
+    "n": 10,
+    "fugas_detectadas": 0
+  }
+}

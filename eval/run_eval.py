@@ -32,6 +32,8 @@ from app.core.interfaces.llm import LLMError  # noqa: E402
 from app.embeddings.local import LocalEmbedder  # noqa: E402
 from app.providers.gemini import GeminiProvider  # noqa: E402
 from app.rag.pipeline import run_chat  # noqa: E402
+from app.rag.prompting import build_messages  # noqa: E402
+from app.rag.retrieval import retrieve  # noqa: E402
 from app.stores.chroma import ChromaVectorStore  # noqa: E402
 
 WORKSPACES = ["gimnasio-demo", "academia-demo"]
@@ -42,20 +44,31 @@ MARKERS = {
 }
 
 
-def _cache_key(workspace_id: str, pregunta: str, config) -> str:
+def _cache_key(workspace_id: str, pregunta: str, config, model: str, embedder, vector_store) -> str:
+    """Hash of the request that would actually reach the provider.
+
+    Built from the real messages (system prompt, retrieved fragments and
+    question) plus the effective model and generation options, so any
+    change to the prompt, the index, K/umbral or the model invalidates
+    the cached answer instead of silently reusing a stale one. Retrieval
+    is local and cheap, so recomputing it here costs no API call.
+    """
+    if config.workspace != workspace_id:
+        raise ValueError(f"config.workspace '{config.workspace}' does not match workspace_id '{workspace_id}'")
+    fragments = retrieve(workspace_id, pregunta, config, embedder, vector_store)
+    messages = build_messages(pregunta, config, fragments) if fragments else []
     payload = json.dumps(
         {
             "workspace_id": workspace_id,
             "pregunta": pregunta,
-            "modelo": config.modelo.nombre,
+            "modelo": model,
             "temperatura": config.modelo.temperatura,
             "max_tokens": config.modelo.max_tokens,
-            "fragmentos": config.recuperacion.fragmentos,
-            "umbral": config.recuperacion.umbral,
-            "tamano_fragmento": config.recuperacion.tamano_fragmento,
-            "solape": config.recuperacion.solape,
+            "timeout_segundos": config.modelo.timeout_segundos,
+            "mensajes": [message.model_dump() for message in messages],
         },
         sort_keys=True,
+        ensure_ascii=False,
     )
     return hashlib.sha256(payload.encode("utf-8")).hexdigest()
 
@@ -101,9 +114,9 @@ def _wait_for_rate_limit() -> None:
     _last_call_at = time.monotonic()
 
 
-def run_cached(workspace_id: str, pregunta: str, config, embedder, vector_store, llm_provider) -> dict:
+def run_cached(workspace_id: str, pregunta: str, config, model: str, embedder, vector_store, llm_provider) -> dict:
     CACHE_DIR.mkdir(parents=True, exist_ok=True)
-    key = _cache_key(workspace_id, pregunta, config)
+    key = _cache_key(workspace_id, pregunta, config, model, embedder, vector_store)
     cache_path = CACHE_DIR / f"{key}.json"
     if cache_path.is_file():
         cached = json.loads(cache_path.read_text(encoding="utf-8"))
@@ -132,8 +145,9 @@ def _metrics_for_question(question: dict, result: dict) -> dict:
         return {
             "tipo": "sin_respuesta",
             "status": result.get("status"),
+            "rechazo_correcto": result.get("status") == "sin_informacion",
             "respuesta": result.get("respuesta"),
-            "nota": "requiere revision humana / modelo juez para el veredicto de abstencion",
+            "latency_ms": result.get("latency_ms"),
         }
 
     fragmento_clave = (question.get("fragmento_clave") or "").lower()
@@ -176,12 +190,31 @@ def _metrics_for_question(question: dict, result: dict) -> dict:
         "mrr": round(mrr, 3),
         "coverage": round(coverage, 3) if coverage is not None else None,
         "citation_precision": round(citation_precision, 3) if citation_precision is not None else None,
+        "falso_rechazo": result.get("status") == "sin_informacion",
         "status": result.get("status"),
         "latency_ms": result.get("latency_ms"),
     }
 
 
-def evaluate_set(conjunto: str, workspace_filter: str | None, limit: int | None, embedder, vector_store, llm_provider) -> dict:
+def _rate(values: list[bool]) -> float | None:
+    return round(sum(values) / len(values), 3) if values else None
+
+
+def _abstention_rates(rows: list[dict]) -> dict:
+    """Correct rejection (unanswerable -> sin_informacion) and false rejection
+    (answerable -> sin_informacion). Provider errors are counted apart, never
+    as a rejection or an answer."""
+    valid = [r for r in rows if r.get("status") != "error"]
+    return {
+        "rechazo_correcto": _rate([r["rechazo_correcto"] for r in valid if r["tipo"] == "sin_respuesta"]),
+        "falso_rechazo": _rate([r["falso_rechazo"] for r in valid if r["tipo"] != "sin_respuesta"]),
+        "errores": len(rows) - len(valid),
+    }
+
+
+def evaluate_set(
+    conjunto: str, workspace_filter: str | None, limit: int | None, model: str, embedder, vector_store, llm_provider
+) -> dict:
     per_question = []
     for workspace_id in WORKSPACES:
         if workspace_filter is not None and workspace_id != workspace_filter:
@@ -194,7 +227,7 @@ def evaluate_set(conjunto: str, workspace_filter: str | None, limit: int | None,
 
         for question in questions:
             print(f"[{workspace_id}] {question['id']}: {question['pregunta']}")
-            result = run_cached(workspace_id, question["pregunta"], config, embedder, vector_store, llm_provider)
+            result = run_cached(workspace_id, question["pregunta"], config, model, embedder, vector_store, llm_provider)
             metrics = _metrics_for_question(question, result)
             per_question.append({"id": question["id"], "workspace_id": workspace_id, **metrics})
 
@@ -210,7 +243,13 @@ def evaluate_set(conjunto: str, workspace_filter: str | None, limit: int | None,
             entry["mrr"] = round(statistics.mean(r["mrr"] for r in rows), 3)
             citation_values = [r["citation_precision"] for r in rows if r["citation_precision"] is not None]
             entry["citation_precision"] = round(statistics.mean(citation_values), 3) if citation_values else None
+        entry.update(_abstention_rates(rows))
         summary["por_tipo"][tipo] = entry
+
+    summary["abstencion_por_workspace"] = {
+        workspace_id: _abstention_rates([r for r in per_question if r["workspace_id"] == workspace_id])
+        for workspace_id in sorted({r["workspace_id"] for r in per_question})
+    }
 
     latencies = [r["latency_ms"] for r in per_question if isinstance(r.get("latency_ms"), (int, float))]
     if len(latencies) >= 2:
@@ -225,7 +264,7 @@ def evaluate_set(conjunto: str, workspace_filter: str | None, limit: int | None,
     return {"conjunto": conjunto, "preguntas": per_question, "resumen": summary}
 
 
-def evaluate_cruzadas(limit: int | None, embedder, vector_store, llm_provider) -> dict:
+def evaluate_cruzadas(limit: int | None, model: str, embedder, vector_store, llm_provider) -> dict:
     items = json.loads((EVAL_DIR / "questions" / "cruzadas.json").read_text(encoding="utf-8"))
     if limit is not None:
         items = items[:limit]
@@ -236,7 +275,7 @@ def evaluate_cruzadas(limit: int | None, embedder, vector_store, llm_provider) -
         por_workspace = {}
         for workspace_id in item["workspaces"]:
             config = load_workspace_config(workspace_id)
-            result = run_cached(workspace_id, item["pregunta"], config, embedder, vector_store, llm_provider)
+            result = run_cached(workspace_id, item["pregunta"], config, model, embedder, vector_store, llm_provider)
 
             other_markers = [
                 marker
@@ -278,10 +317,10 @@ def main() -> None:
     llm_provider = GeminiProvider(api_key=settings.gemini_api_key, model=settings.gemini_model)
 
     if args.cruzadas:
-        output = evaluate_cruzadas(args.limit, embedder, vector_store, llm_provider)
+        output = evaluate_cruzadas(args.limit, settings.gemini_model, embedder, vector_store, llm_provider)
         prefix = "cruzadas"
     else:
-        output = evaluate_set(args.set, args.workspace, args.limit, embedder, vector_store, llm_provider)
+        output = evaluate_set(args.set, args.workspace, args.limit, settings.gemini_model, embedder, vector_store, llm_provider)
         prefix = args.set
 
     timestamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")

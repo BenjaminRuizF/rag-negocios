@@ -89,9 +89,15 @@ Actualiza esta sección cuando los comandos reales existan o cambien.
     activo. Si la salida estructurada no es válida, es un error de
     formato; no se muestran citas sin verificar.
 -   **Abstención.** Sin evidencia suficiente, se devuelve
-    `sin_informacion` en lugar de llamar al LLM o de responder con
-    conocimiento general. Nunca se inventa un dato (por ejemplo, un
-    precio) que el documento no contiene.
+    `sin_informacion` en lugar de responder con conocimiento general, y
+    siempre con el `mensaje_sin_respuesta` del workspace, nunca con texto
+    del modelo. Dos capas: el umbral de distancia (si se configura) evita
+    llamar al LLM, y el propio modelo declara `sin_informacion: true`
+    cuando los fragmentos no contienen lo pedido (SDD 8.4). El umbral está
+    en `null` porque en `dev` las distancias de preguntas con y sin
+    respuesta se solapan (ver `docs/planes/2026-11-25-abstencion.md`).
+    Nunca se inventa un dato (por ejemplo, un precio) que el documento no
+    contiene.
 -   **Coste no disponible no es cero.** Si un dato de uso no existe, se
     registra como `None`.
 -   **Evaluación honesta.** Los parámetros se ajustan solo con el
@@ -108,8 +114,10 @@ latencia. Errores internos: `auth`, `rate_limit`, `timeout`,
 Respuesta estructurada del modelo (SDD 9.3):
 
 ``` json
-{"respuesta": "...", "afirmaciones": [{"texto": "...", "fuentes": ["chunk-001"]}]}
+{"sin_informacion": false, "respuesta": "...", "afirmaciones": [{"texto": "...", "fuentes": ["chunk-001"]}]}
 ```
+
+`sin_informacion` es opcional (por defecto `false`).
 
 Eventos SSE de `POST /workspaces/{id}/chat`: `token`, `sources`,
 `metrics`, `result` (para `sin_informacion`), `done`. Detalle en SDD

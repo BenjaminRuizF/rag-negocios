@@ -16,7 +16,14 @@ Reglas que debes seguir siempre:
 
 _JSON_INSTRUCTIONS = """Responde siempre y únicamente con un JSON válido, sin texto antes ni
 después, exactamente con este formato:
-{"respuesta": "...", "afirmaciones": [{"texto": "...", "fuentes": ["chunk-001"]}]}"""
+{"sin_informacion": false, "respuesta": "...", "afirmaciones": [{"texto": "...", "fuentes": ["chunk-001"]}]}
+
+Si los fragmentos no contienen la información que se pregunta (por
+ejemplo, mencionan un servicio pero no su precio), devuelve
+"sin_informacion": true, "afirmaciones": [] y una respuesta breve que
+diga qué falta. Si puedes responder al menos una parte de la pregunta con
+los fragmentos, devuelve "sin_informacion": false, responde esa parte y
+di qué parte no está en los documentos."""
 
 
 def _system_prompt(config: WorkspaceConfig) -> str:

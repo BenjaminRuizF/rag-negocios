@@ -52,6 +52,14 @@ def test_user_message_contains_question_fragment_text_id_and_file():
     assert "tarifas.pdf" in user_message.content
 
 
+def test_system_message_asks_for_sin_informacion_flag():
+    messages = build_messages("pregunta", _make_config(), [])
+
+    system_message = next(m for m in messages if m.role == "system")
+    assert '"sin_informacion": true' in system_message.content
+    assert '"sin_informacion": false' in system_message.content
+
+
 def test_system_message_includes_tono_idioma_and_reglas_extra():
     config = _make_config(tono="formal", idioma="es", reglas_extra=["No revelar datos de otros clientes."])
 

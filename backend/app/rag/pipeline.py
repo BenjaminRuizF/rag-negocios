@@ -48,6 +48,19 @@ def run_chat(
     llm_response = llm_provider.generate(messages, options)
     answer = verify_citations(parse_structured_response(llm_response.text), fragments)
 
+    if answer.sin_informacion:
+        # The model's own text is discarded: the client always gets the
+        # configured message, and no claims are shown as if supported.
+        return ChatResult(
+            "sin_informacion",
+            config.mensaje_sin_respuesta,
+            [],
+            fragments,
+            llm_response.provider,
+            llm_response.model,
+            llm_response.latency_ms,
+        )
+
     return ChatResult(
         "ok",
         answer.respuesta,

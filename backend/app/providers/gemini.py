@@ -53,11 +53,14 @@ def _to_config(messages: list[Message], options: GenerationOptions) -> types.Gen
     http_options = None
     if options.timeout_seconds is not None:
         http_options = types.HttpOptions(timeout=int(options.timeout_seconds * 1000))
+    response_mime_type = "application/json" if options.response_json_schema is not None else None
     return types.GenerateContentConfig(
         system_instruction=_system_instruction(messages),
         temperature=options.temperature,
         max_output_tokens=options.max_output_tokens,
         http_options=http_options,
+        response_mime_type=response_mime_type,
+        response_json_schema=options.response_json_schema,
     )
 
 

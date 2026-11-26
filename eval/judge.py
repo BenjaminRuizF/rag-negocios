@@ -50,15 +50,20 @@ Evalúa:
 Responde únicamente con un JSON válido, sin texto antes ni después:
 {"exactitud": "...", "afirmaciones_respaldadas": 0, "relevante": true, "inventa_dato": false, "comentario": "..."}"""
 
-_OPTIONS = GenerationOptions(temperature=0.0, max_output_tokens=600, timeout_seconds=60)
-
-
 class JudgeVerdict(BaseModel):
     exactitud: Literal["correcta", "parcial", "incorrecta", "no_aplica"]
     afirmaciones_respaldadas: int = Field(ge=0)
     relevante: bool
     inventa_dato: bool
     comentario: str
+
+
+# response_json_schema forces structured JSON output instead of relying only
+# on the prompt's instruction: Gemma, unlike the Gemini generator, often
+# failed to return valid JSON on its own (see docs/proveedores.md).
+_OPTIONS = GenerationOptions(
+    temperature=0.0, max_output_tokens=700, timeout_seconds=60, response_json_schema=JudgeVerdict.model_json_schema()
+)
 
 
 def _fragment_block(result: dict) -> str:

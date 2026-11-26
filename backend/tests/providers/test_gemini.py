@@ -137,6 +137,31 @@ def test_format_error_translated_and_not_retried(monkeypatch):
     assert len(models.generate_calls) == 1
 
 
+def test_response_json_schema_sets_structured_output(monkeypatch):
+    models = _FakeModels(generate_side_effect=[_make_response(text='{"ok": true}')])
+    _install_fake_client(monkeypatch, models)
+    schema = {"type": "object", "properties": {"ok": {"type": "boolean"}}, "required": ["ok"]}
+
+    provider = GeminiProvider(api_key="fake", model="gemini-test")
+    provider.generate([Message(role="user", content="Hola")], GenerationOptions(response_json_schema=schema))
+
+    config = models.generate_calls[0]["config"]
+    assert config.response_mime_type == "application/json"
+    assert config.response_json_schema == schema
+
+
+def test_no_response_json_schema_leaves_structured_output_unset(monkeypatch):
+    models = _FakeModels(generate_side_effect=[_make_response()])
+    _install_fake_client(monkeypatch, models)
+
+    provider = GeminiProvider(api_key="fake", model="gemini-test")
+    provider.generate([Message(role="user", content="Hola")], GenerationOptions())
+
+    config = models.generate_calls[0]["config"]
+    assert config.response_mime_type is None
+    assert config.response_json_schema is None
+
+
 def test_stream_yields_text_chunks_and_skips_empty(monkeypatch):
     chunks = [SimpleNamespace(text="Hola"), SimpleNamespace(text=None), SimpleNamespace(text=" mundo")]
     models = _FakeModels(stream_chunks=chunks)

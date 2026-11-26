@@ -132,6 +132,85 @@ header h1 {
   white-space: pre-wrap;
 }
 
+.admin-panel {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  margin-bottom: 1.5rem;
+  font-size: 0.9rem;
+}
+
+.admin-form {
+  display: flex;
+  gap: 0.5rem;
+  margin: 0.5rem 0;
+}
+
+.admin-form input {
+  flex: 1;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+.documentos {
+  margin-top: 0.75rem;
+}
+
+.documentos-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.subir-documento {
+  padding: 0.4rem 0.8rem;
+  border: 1px solid #2a6f4a;
+  border-radius: 6px;
+  color: #2a6f4a;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+.subir-documento input {
+  display: none;
+}
+
+.documentos-lista {
+  list-style: none;
+  padding: 0;
+  margin: 0.5rem 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.documentos-lista li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.3rem 0;
+  border-bottom: 1px solid #eee;
+}
+
+.documento-estado {
+  font-size: 0.75rem;
+  color: #888;
+}
+
+.documento-ERROR .documento-estado {
+  color: #a33;
+}
+
+.documentos-lista button {
+  margin-left: auto;
+  border: none;
+  background: none;
+  color: #a33;
+  cursor: pointer;
+  font-size: 0.8rem;
+}
+
 .chat-form {
   display: flex;
   gap: 0.5rem;

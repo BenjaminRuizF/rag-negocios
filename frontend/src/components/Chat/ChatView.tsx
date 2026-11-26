@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { listWorkspaces, streamChat } from "../../services/api";
 import type { Afirmacion, Fragmento, MetricsPayload, Workspace } from "../../services/types";
+import { AdminPanel } from "../Admin/AdminPanel";
 import { SourcesPanel } from "../Sources/SourcesPanel";
 
 type EstadoExchange = "loading" | "ok" | "sin_informacion" | "error";
@@ -32,6 +33,12 @@ export function ChatView() {
         setWorkspacesError(err instanceof Error ? err.message : "No se pudo cargar la lista de negocios.");
       });
   }, []);
+
+  function handleWorkspaceCreated(workspace: Workspace) {
+    setWorkspaces((prev) => [...(prev ?? []), workspace]);
+    setWorkspaceId(workspace.id);
+  }
+
   const [pregunta, setPregunta] = useState("");
   const [exchanges, setExchanges] = useState<Exchange[]>([]);
   const [enviando, setEnviando] = useState(false);
@@ -122,6 +129,8 @@ export function ChatView() {
           </select>
         )}
       </div>
+
+      <AdminPanel workspaceId={workspaceId} onWorkspaceCreated={handleWorkspaceCreated} />
 
       <div className="exchanges">
         {exchanges.map((exchange, i) => (

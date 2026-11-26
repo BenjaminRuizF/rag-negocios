@@ -3,6 +3,19 @@ export interface Workspace {
   nombre: string;
 }
 
+export type EstadoDocumento = "PENDING" | "PROCESSING" | "INDEXED" | "ERROR";
+
+export interface DocumentOut {
+  id: string;
+  workspace_id: string;
+  nombre: string;
+  hash: string;
+  paginas: number | null;
+  estado: EstadoDocumento;
+  fecha: string;
+  detalle_error: string | null;
+}
+
 export interface Afirmacion {
   texto: string;
   fuentes: string[];

@@ -58,6 +58,10 @@ class WorkspaceNotFoundError(Exception):
     pass
 
 
+class WorkspaceAlreadyExistsError(Exception):
+    pass
+
+
 def _workspaces_root() -> Path:
     return _REPO_ROOT / "workspaces"
 
@@ -108,3 +112,42 @@ def load_workspace_config(workspace_id: str) -> WorkspaceConfig:
     config_path = workspace_config_path(workspace_id)
     data = yaml.safe_load(config_path.read_text(encoding="utf-8"))
     return WorkspaceConfig.model_validate(data)
+
+
+_MENSAJE_SIN_RESPUESTA_DEFECTO = "No tengo esa información en los documentos disponibles."
+
+
+def create_workspace_config(workspace_id: str, nombre: str, settings: Settings) -> Path:
+    """Creates a new workspace: its config.yaml (same defaults every
+    existing workspace uses for modelo/embeddings/recuperacion) and an
+    empty docs/ directory. Raises ValueError for an invalid id and
+    WorkspaceAlreadyExistsError if the id is already taken.
+    """
+    if not _WORKSPACE_ID.fullmatch(workspace_id):
+        raise ValueError(f"Id de workspace invalido: '{workspace_id}'")
+    workspace_dir = _workspaces_root() / workspace_id
+    if workspace_dir.exists():
+        raise WorkspaceAlreadyExistsError(f"El workspace '{workspace_id}' ya existe")
+
+    config = WorkspaceConfig(
+        workspace=workspace_id,
+        nombre=nombre,
+        modelo=ModeloConfig(proveedor="gemini", nombre=settings.gemini_model),
+        embeddings=EmbeddingsConfig(proveedor="local", nombre=settings.embeddings_model),
+        recuperacion=RecuperacionConfig(),
+        mensaje_sin_respuesta=_MENSAJE_SIN_RESPUESTA_DEFECTO,
+    )
+    try:
+        workspace_dir.mkdir(parents=True)
+    except FileExistsError as exc:
+        # Closes the race between the exists() check above and this mkdir:
+        # two concurrent POST /workspaces for the same id must both answer
+        # 409, never a generic 500 from an uncaught FileExistsError.
+        raise WorkspaceAlreadyExistsError(f"El workspace '{workspace_id}' ya existe") from exc
+    (workspace_dir / "docs").mkdir()
+    config_path = workspace_dir / "config.yaml"
+    config_path.write_text(
+        yaml.safe_dump(config.model_dump(exclude_none=True), allow_unicode=True, sort_keys=False),
+        encoding="utf-8",
+    )
+    return config_path

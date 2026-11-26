@@ -1,4 +1,13 @@
-import type { ChatEvent, Workspace } from "./types";
+import type { ChatEvent, DocumentOut, Workspace } from "./types";
+
+async function readErrorDetail(response: Response, fallback: string): Promise<string> {
+  try {
+    const body = await response.json();
+    return typeof body.detail === "string" ? body.detail : fallback;
+  } catch {
+    return fallback;
+  }
+}
 
 const API_BASE = "http://localhost:8000";
 
@@ -62,4 +71,47 @@ export async function listWorkspaces(): Promise<Workspace[]> {
     throw new Error("No se pudo cargar la lista de negocios.");
   }
   return response.json();
+}
+
+export async function createWorkspace(id: string, nombre: string): Promise<Workspace> {
+  const response = await fetch(`${API_BASE}/workspaces`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ id, nombre }),
+  });
+  if (!response.ok) {
+    throw new Error(await readErrorDetail(response, "No se pudo crear el negocio."));
+  }
+  return response.json();
+}
+
+export async function listDocuments(workspaceId: string): Promise<DocumentOut[]> {
+  const response = await fetch(`${API_BASE}/workspaces/${encodeURIComponent(workspaceId)}/documents`);
+  if (!response.ok) {
+    throw new Error("No se pudo cargar la lista de documentos.");
+  }
+  return response.json();
+}
+
+export async function uploadDocument(workspaceId: string, file: File): Promise<DocumentOut> {
+  const body = new FormData();
+  body.append("file", file);
+  const response = await fetch(`${API_BASE}/workspaces/${encodeURIComponent(workspaceId)}/documents`, {
+    method: "POST",
+    body,
+  });
+  if (!response.ok) {
+    throw new Error(await readErrorDetail(response, "No se pudo subir el documento."));
+  }
+  return response.json();
+}
+
+export async function deleteDocument(workspaceId: string, documentId: string): Promise<void> {
+  const response = await fetch(
+    `${API_BASE}/workspaces/${encodeURIComponent(workspaceId)}/documents/${encodeURIComponent(documentId)}`,
+    { method: "DELETE" },
+  );
+  if (!response.ok) {
+    throw new Error(await readErrorDetail(response, "No se pudo borrar el documento."));
+  }
 }

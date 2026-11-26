@@ -1,7 +1,9 @@
 import pytest
 from fastapi.testclient import TestClient
 
+from app.api.deps import get_db_connection
 from app.main import app
+from app.services.db import connect
 
 _CONFIG = """
 workspace: {id}
@@ -28,6 +30,48 @@ def _write(root, workspace_id: str, nombre_line: str = "") -> None:
 def workspaces_root(tmp_path, monkeypatch):
     monkeypatch.setattr("app.core.config._workspaces_root", lambda: tmp_path)
     return tmp_path
+
+
+@pytest.fixture
+def create_client(workspaces_root):
+    conn = connect(":memory:")
+    app.dependency_overrides[get_db_connection] = lambda: conn
+    yield TestClient(app), workspaces_root, conn
+    app.dependency_overrides.clear()
+
+
+def test_create_workspace_writes_config_and_appears_in_list(create_client):
+    client, root, conn = create_client
+
+    response = client.post("/workspaces", json={"id": "nuevo-demo", "nombre": "Nuevo Negocio"})
+
+    assert response.status_code == 201
+    assert response.json() == {"id": "nuevo-demo", "nombre": "Nuevo Negocio"}
+    assert (root / "nuevo-demo" / "config.yaml").is_file()
+    assert (root / "nuevo-demo" / "docs").is_dir()
+    assert conn.execute("SELECT nombre FROM workspaces WHERE id = 'nuevo-demo'").fetchone()["nombre"] == (
+        "Nuevo Negocio"
+    )
+
+    listado = client.get("/workspaces")
+    assert {"id": "nuevo-demo", "nombre": "Nuevo Negocio"} in listado.json()
+
+
+def test_create_workspace_rejects_invalid_id(create_client):
+    client, *_ = create_client
+
+    response = client.post("/workspaces", json={"id": "Negocio Invalido", "nombre": "x"})
+
+    assert response.status_code == 400
+
+
+def test_create_workspace_conflicts_when_already_exists(create_client):
+    client, root, _conn = create_client
+    _write(root, "existente-demo")
+
+    response = client.post("/workspaces", json={"id": "existente-demo", "nombre": "x"})
+
+    assert response.status_code == 409
 
 
 def test_lists_real_workspaces_with_display_names():

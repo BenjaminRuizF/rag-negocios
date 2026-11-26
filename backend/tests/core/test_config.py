@@ -4,7 +4,9 @@ from pathlib import Path
 
 from app.core.config import (
     Settings,
+    WorkspaceAlreadyExistsError,
     WorkspaceNotFoundError,
+    create_workspace_config,
     list_workspace_ids,
     load_workspace_config,
     resolve_data_dir,
@@ -95,6 +97,42 @@ mensaje_sin_respuesta: Sin informacion.
     assert config.recuperacion.fragmentos == 5
     assert config.recuperacion.metrica == "cosine"
     assert config.reglas_extra == []
+
+
+def test_create_workspace_config_writes_yaml_and_docs_dir(tmp_path, monkeypatch):
+    monkeypatch.setattr("app.core.config._workspaces_root", lambda: tmp_path)
+    settings = Settings(
+        _env_file=None, gemini_api_key="fake", gemini_model="modelo-generador", gemini_judge_model="modelo-juez"
+    )
+
+    config_path = create_workspace_config("nuevo-demo", "Nuevo Negocio", settings)
+
+    assert config_path == tmp_path / "nuevo-demo" / "config.yaml"
+    assert (tmp_path / "nuevo-demo" / "docs").is_dir()
+
+    config = load_workspace_config("nuevo-demo")
+    assert config.nombre == "Nuevo Negocio"
+    assert config.modelo.nombre == "modelo-generador"
+    assert config.embeddings.nombre == settings.embeddings_model
+    assert config.mensaje_sin_respuesta
+
+
+@pytest.mark.parametrize("workspace_id", ["Negocio-Invalido", "nuevo.", ""])
+def test_create_workspace_config_rejects_invalid_id(tmp_path, monkeypatch, workspace_id):
+    monkeypatch.setattr("app.core.config._workspaces_root", lambda: tmp_path)
+    settings = Settings(_env_file=None, gemini_api_key="fake", gemini_model="m", gemini_judge_model="j")
+
+    with pytest.raises(ValueError):
+        create_workspace_config(workspace_id, "Nombre", settings)
+
+
+def test_create_workspace_config_conflicts_when_already_exists(tmp_path, monkeypatch):
+    monkeypatch.setattr("app.core.config._workspaces_root", lambda: tmp_path)
+    settings = Settings(_env_file=None, gemini_api_key="fake", gemini_model="m", gemini_judge_model="j")
+    create_workspace_config("nuevo-demo", "Nombre", settings)
+
+    with pytest.raises(WorkspaceAlreadyExistsError):
+        create_workspace_config("nuevo-demo", "Otro nombre", settings)
 
 
 def test_settings_reads_from_environment(monkeypatch):

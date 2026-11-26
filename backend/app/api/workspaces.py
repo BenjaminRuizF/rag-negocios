@@ -1,10 +1,20 @@
 import logging
+import sqlite3
 
 import yaml
-from fastapi import APIRouter
+from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, ValidationError
 
-from app.core.config import WorkspaceNotFoundError, list_workspace_ids, load_workspace_config
+from app.api.deps import get_db_connection, get_settings
+from app.core.config import (
+    Settings,
+    WorkspaceAlreadyExistsError,
+    WorkspaceNotFoundError,
+    create_workspace_config,
+    list_workspace_ids,
+    load_workspace_config,
+)
+from app.services.workspaces import sync_workspace
 
 logger = logging.getLogger(__name__)
 
@@ -14,6 +24,28 @@ router = APIRouter()
 class WorkspaceOut(BaseModel):
     id: str
     nombre: str
+
+
+class WorkspaceCreate(BaseModel):
+    id: str
+    nombre: str
+
+
+@router.post("/workspaces", status_code=201)
+async def create_workspace(
+    payload: WorkspaceCreate,
+    conn: sqlite3.Connection = Depends(get_db_connection),
+    settings: Settings = Depends(get_settings),
+) -> WorkspaceOut:
+    try:
+        config_path = create_workspace_config(payload.id, payload.nombre, settings)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    except WorkspaceAlreadyExistsError as exc:
+        raise HTTPException(status_code=409, detail=str(exc)) from exc
+
+    sync_workspace(conn, payload.id, config_path, payload.nombre)
+    return WorkspaceOut(id=payload.id, nombre=payload.nombre)
 
 
 @router.get("/workspaces")

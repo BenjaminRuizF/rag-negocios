@@ -38,9 +38,12 @@ from app.rag.retrieval import retrieve  # noqa: E402
 from app.stores.chroma import ChromaVectorStore  # noqa: E402
 from judge import Judge, summarize  # noqa: E402
 
-# Tier gratuito de GEMINI_JUDGE_MODEL (gemini-3.8-flash, docs/proveedores.md):
-# 5 peticiones/minuto y 20/dia. 13 s entre llamadas = <= 4,6/minuto.
-_JUDGE_MIN_SECONDS_BETWEEN_CALLS = 13.0
+# Tier gratuito de GEMINI_JUDGE_MODEL (gemma-4-31b-it, docs/proveedores.md):
+# 30 peticiones/minuto, 16 000 tokens/minuto y 14 400/dia. El limite real es
+# el TPM: cada llamada del juez son ~2000-2500 tokens (prompt + fragmentos +
+# hasta 600 de salida). 10 s entre llamadas (<= 6/minuto) deja margen bajo
+# las 16 000 TPM sin depender de la cuota diaria, que es mucho mas generosa.
+_JUDGE_MIN_SECONDS_BETWEEN_CALLS = 10.0
 
 WORKSPACES = ["gimnasio-demo", "academia-demo", "fisioterapia-demo"]
 
@@ -345,7 +348,7 @@ def main() -> None:
     parser.add_argument(
         "--juez-max-llamadas",
         type=int,
-        help="Tope de llamadas reales al juez en esta ejecucion (su tier gratuito es de 20/dia)",
+        help="Tope de llamadas reales al juez en esta ejecucion",
     )
     args = parser.parse_args()
 

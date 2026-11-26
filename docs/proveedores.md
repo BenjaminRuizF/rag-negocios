@@ -6,7 +6,7 @@ Registro de decisiones y condiciones de uso de cada proveedor (SDD, secciones 7 
 
 - **Fecha de consulta:** 19 de noviembre de 2026
 - **Modelo generador:** `gemini-3.5-flash-lite` — modelo rápido y económico, pensado para alto volumen; dentro de la gama ligera del tier gratuito.
-- **Modelo juez:** `gemini-3.8-flash` — modelo Flash más capaz, distinto al generador (sección 12.3 del SDD); misma familia, sesgo declarado.
+- **Modelo juez:** `gemma-4-31b-it` — ver más abajo; desviación declarada de la sección 12.3 del SDD.
 - **Fecha de comprobación de límites:** 25 de noviembre de 2026, en aistudio.google.com/rate-limit.
 - **Límite de peticiones por minuto (RPM):** 15.
 - **Límite de peticiones por día (RPD):** 500.
@@ -58,6 +58,37 @@ Registro de decisiones y condiciones de uso de cada proveedor (SDD, secciones 7 
 - Cualquier excepción del SDK no reconocida se traduce a `unavailable` en
   vez de propagarse tal cual, para no filtrar tipos de excepción internos
   del proveedor fuera de `providers/`.
+
+## Modelo juez: Gemma 4 (desviación de la SDD 12.3)
+
+- **Fecha de la decisión:** 26 de noviembre de 2026.
+- **Modelo:** `gemma-4-31b-it`, vía la misma `GeminiProvider`/`google.genai`
+  (Gemma se sirve por la API de Gemini con el mismo cliente y endpoint; no
+  hizo falta tocar `providers/gemini.py`).
+- **Límites reales, comprobados por el usuario el 26-11-2026 en el panel
+  de AI Studio:** 30 RPM, 16 000 TPM, 14 400 RPD.
+- **El límite que manda es el TPM, no el RPM ni el RPD:** cada llamada del
+  juez (prompt de sistema + fragmentos + hasta 600 tokens de salida) son
+  ~2000-2500 tokens; `run_eval.py` espacia las llamadas 10 s (≤ 6/min) para
+  quedar con margen bajo 16 000 TPM.
+- **Por qué no es un modelo de Gemini (SDD 12.3 dice literalmente "un
+  modelo de Gemini distinto al generador"):** el candidato de Gemini
+  (`gemini-3.8-flash`) tiene una cuota de solo 20 peticiones/día — con
+  ~35 preguntas de `dev` y ~20 de `test`, juzgarlo todo exigía repartirlo
+  en varios días, inviable con la entrega el 30 de noviembre. Se
+  descartaron también `gemini-3.1-flash-lite` (misma cuota generosa que el
+  generador, pero es su predecesor y rinde peor — contradice la
+  preferencia de la 12.3 por "uno de mayor capacidad") y "Gemini Decision
+  1" (API de decisiones acotadas, sin texto libre: el juez necesita
+  justificar el veredicto con un comentario, algo que esa API no genera).
+- **Gemma 4 es la familia de modelos abiertos de Google (no es "Gemini"),
+  lanzada en abril de 2026**, con el 31B (denso) entre los primeros
+  puestos de los rankings de modelos abiertos. Al no pertenecer a la
+  familia Gemini, evita el sesgo de autoevaluación que la 12.3 ya preveía
+  si el juez fuera de la misma familia que el generador — pero sigue
+  siendo una desviación de lo que dice el SDD literalmente, declarada
+  aquí en vez de reescrita en la especificación. Detalle de la decisión en
+  `docs/planes/2026-11-26-modelo-juez-gemma.md`.
 
 ## Segundo proveedor
 

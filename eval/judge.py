@@ -1,9 +1,12 @@
 """LLM judge for the evaluation (SDD 12.3): accuracy, faithfulness,
 relevancy and invented data, per question.
 
-Lives in eval/, outside the application core. The judge is a different
-Gemini model from the generator (same family: self-evaluation bias is a
-declared limitation) called through the same LLMProvider contract.
+Lives in eval/, outside the application core. The judge is Gemma 4
+(Google's open-weight family, not Gemini) called through the same
+LLMProvider contract as the generator — a deliberate deviation from SDD
+12.3's literal "modelo de Gemini", documented in docs/proveedores.md,
+chosen because the Gemini judge candidate's free-tier quota (20
+requests/day) made judging the full dev+test sets infeasible in time.
 """
 
 import hashlib
@@ -121,14 +124,13 @@ def _cache_key(model: str, messages: list[Message]) -> str:
 
 
 class Judge:
-    """Calls the judge model with caching, its own request spacing and a
-    per-run call budget.
+    """Calls the judge model with caching, its own request spacing and an
+    optional per-run call budget.
 
-    The judge's free tier is tiny (5 RPM, 20 RPD for gemini-3.8-flash), so
-    a run never makes more than `max_calls` real calls and stops calling
-    at the first rate_limit: every retry would burn more daily quota.
-    Questions left unjudged are marked "no_evaluado" and picked up by the
-    next run, since verdicts are cached.
+    Stops calling at the first rate_limit regardless of `max_calls`:
+    every retry would burn more quota, and the next run retries it since
+    errors are never cached. Questions left unjudged are marked
+    "no_evaluado" and picked up by the next run.
     """
 
     def __init__(

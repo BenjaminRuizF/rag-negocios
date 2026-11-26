@@ -91,3 +91,7 @@ Chroma aísla por colección, no solo por filtro.
 - `frontend/src/components/Admin/AdminPanel.tsx`
 - `frontend/src/services/api.ts`
 - `frontend/src/services/types.ts`
+
+## Commit
+
+`f8d30c2` — Permitir crear negocios y subir/borrar documentos por API

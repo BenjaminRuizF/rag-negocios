@@ -63,6 +63,9 @@ cd frontend && npm run dev                      # frontend (necesita el backend 
 cd backend && pytest                            # todos los tests
 cd backend && pytest tests/stores/test_chroma.py tests/rag/test_prompting.py  # aislamiento
 python eval/run_eval.py --set dev               # evaluación (desarrollo)
+python eval/run_eval.py --set test --juez       # con modelo juez (medición final ya hecha)
+python eval/run_eval.py --cruzadas              # aislamiento entre negocios
+python eval/revision_humana.py acuerdo --muestra eval/revision_humana/dev_muestra.csv --resultados eval/results/dev_20261126T163308Z.json
 ```
 
 En Windows (PowerShell), los pasos completos están en
@@ -172,7 +175,17 @@ sección 15).
     documentos por `POST`/`DELETE /workspaces/{id}/documents` (pendiente:
     editar configuración básica de un workspace por API; la ingesta
     masiva inicial sigue haciéndose con `backend/scripts/ingest.py`)
--   [x] Frontend y evaluación inicial (chat con citas; `run_eval.py` con
-    abstención y modelo juez; juez de `dev` pendiente de cuota diaria)
--   [ ] Experimentación y tercer negocio (segundo proveedor si hay tiempo)
--   [ ] Entrega
+-   [x] Frontend y evaluación inicial (chat con citas y panel de
+    administración; `run_eval.py` con abstención, modelo juez Gemma 4 31B
+    y trazabilidad)
+-   [x] Experimentación y tercer negocio: experimentos de abstención y de
+    prompt sobre `dev`, tercer negocio (`fisioterapia-demo`, prueba de
+    apertura en `docs/apertura.md`) y **medición final sobre `test`
+    hecha** (commit evaluado `631496b`, resultados en
+    `docs/planes/2026-11-26-medicion-final-test.md`). No se hizo la
+    comparación de K ni de tamaño de fragmento, ni el segundo proveedor.
+    Tras medir `test`, cualquier ajuste nuevo debe declararse como
+    posterior a la medición final.
+-   [ ] Entrega: revisión humana de `eval/revision_humana/dev_muestra.csv`
+    y acuerdo con el juez (pendiente del autor), memoria, demo
+    grabada y revisión final de la reproducibilidad

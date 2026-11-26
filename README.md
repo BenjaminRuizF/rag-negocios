@@ -19,11 +19,12 @@ independientemente del proveedor de modelos de lenguaje?
 |---|---|
 | Núcleo RAG: lectores PDF/DOCX/TXT/Markdown, chunking, embeddings locales, Chroma | Hecho |
 | Backend: API FastAPI, chat con SSE, validación de citas, abstención, aislamiento | Hecho |
-| Frontend: chat con citas, fragmentos y proveedor/modelo/latencia | Hecho |
-| Evaluación reproducible (`eval/run_eval.py`) con modelo juez | Hecho; juicio de `dev` en curso (cuota diaria del juez) |
+| Frontend: chat con citas, fragmentos y proveedor/modelo/latencia; panel para crear negocios y subir/borrar documentos | Hecho |
+| Administración por API: crear negocios, subir y borrar documentos | Hecho (editar la configuración de un negocio por API queda fuera) |
+| Evaluación reproducible (`eval/run_eval.py`) con modelo juez | Hecho |
 | Tercer negocio y prueba de apertura | Hecho ([`docs/apertura.md`](docs/apertura.md)) |
-| Medición final sobre el conjunto `test` | Pendiente |
-| Administración por API (`POST /workspaces`, subida y borrado de documentos) | Pendiente; la ingesta se hace con un script |
+| Medición final sobre el conjunto `test` | Hecho ([resultados](#resultados)) |
+| Revisión humana de una muestra frente al juez | Pendiente ([`eval/revision_humana/`](eval/revision_humana/)) |
 | Segundo proveedor LLM | Pospuesto (SDD v2.2) |
 
 ## Cómo funciona
@@ -93,8 +94,11 @@ reconstruye con `ingest.py`.
 |---|---|
 | `GET /health` | Estado del servicio |
 | `GET /workspaces` | Negocios disponibles (id y nombre) |
+| `POST /workspaces` | Crear un negocio (`config.yaml` con los valores por defecto y `docs/` vacío) |
 | `GET /workspaces/{id}/config` | Configuración activa del negocio |
 | `GET /workspaces/{id}/documents` | Documentos y estado de ingesta |
+| `POST /workspaces/{id}/documents` | Subir e indexar un documento (PDF, DOCX, TXT, Markdown) |
+| `DELETE /workspaces/{id}/documents/{doc_id}` | Borrar un documento y sus fragmentos |
 | `POST /workspaces/{id}/chat` | Pregunta con respuesta en streaming (SSE) |
 
 Documentación interactiva en http://localhost:8000/docs. Eventos SSE y
@@ -119,9 +123,11 @@ distintos para que la prueba de aislamiento sea significativa.
 
 ### Añadir un negocio
 
-1. Crear `workspaces/<id>/config.yaml` (copiando uno existente) y poner
-   los documentos en `workspaces/<id>/docs/`.
-2. `python backend/scripts/ingest.py --workspace <id>`.
+- **Desde la interfaz:** el panel de administración crea el negocio y
+  permite subir sus documentos, que se indexan al subirlos.
+- **Desde ficheros:** crear `workspaces/<id>/config.yaml` (copiando uno
+  existente), poner los documentos en `workspaces/<id>/docs/` y ejecutar
+  `python backend/scripts/ingest.py --workspace <id>`.
 
 No requiere cambios en `backend/app/` ni en el frontend. La prueba de
 apertura midió ~9 minutos y 0 líneas del núcleo; sus incidencias y cómo
@@ -130,9 +136,9 @@ se resolvieron están en [`docs/apertura.md`](docs/apertura.md).
 ## Evaluación
 
 ```bash
-python eval/run_eval.py --set dev                                   # métricas sin juez
-python eval/run_eval.py --set dev --juez --juez-max-llamadas 18     # con el modelo juez
-python eval/run_eval.py --cruzadas                                  # aislamiento entre negocios
+python eval/run_eval.py --set dev            # métricas sin juez
+python eval/run_eval.py --set test --juez     # con el modelo juez (--juez-max-llamadas N para limitar la tanda)
+python eval/run_eval.py --cruzadas            # aislamiento entre negocios
 ```
 
 - **Dataset** (`eval/questions/`): 30 preguntas por negocio del MVP y 15
@@ -147,34 +153,61 @@ python eval/run_eval.py --cruzadas                                  # aislamient
   petición real (prompt, fragmentos, modelo y opciones), ejecución por
   lotes reanudable y llamadas espaciadas según los límites del tier
   gratuito ([`docs/proveedores.md`](docs/proveedores.md)).
+- **Trazabilidad:** cada fichero de resultados guarda los modelos usados,
+  el commit evaluado, si el árbol de trabajo estaba limpio y la
+  configuración completa de cada negocio.
 - **Resultados** en `eval/results/`. El análisis de cada experimento está
   en su plan de [`docs/planes/`](docs/planes/).
 
-### Resultados provisionales (conjunto `dev`, 25-11-2026)
+### Resultados
 
-| | Gimnasio y academia (40) | Fisioterapia (10) |
+Medición final sobre `test` (commit evaluado `631496b`; generador
+`gemini-3.5-flash-lite`, juez `gemma-4-31b-it`), comparada con `dev`.
+Análisis completo y fallos clasificados en
+[`docs/planes/2026-11-26-medicion-final-test.md`](docs/planes/2026-11-26-medicion-final-test.md).
+
+| Métrica | `dev` (50 preguntas) | `test` (25 preguntas) |
 |---|---|---|
-| Recall@5 simples / combinadas | 1,0 / 0,9 | 1,0 / 1,0 |
-| Falso rechazo | 0/28 | 1/7 |
-| Rechazo correcto (estado `sin_informacion`) | 9/12 | 1/3 |
-| Fugas en preguntas cruzadas | 0/13 preguntas | |
+| Exactitud (juez), simples | 95 % | **100 %** (8/8) |
+| Exactitud (juez), combinadas | 75 % | **38 %** (3/8; 4 parciales, 1 incorrecta) |
+| Exactitud (juez), todas las respondibles | 88 % | **69 %** (11/16) |
+| Fidelidad: afirmaciones respaldadas por sus fuentes | 98 % | 97 % |
+| Dato inventado en preguntas sin respuesta | 0 % | **0 %** (0/8) |
+| Dato inventado en preguntas respondibles | 0 % | 6 % (1/16) |
+| Falso rechazo | 1/35 | **0/17** |
+| Rechazo correcto (estado `sin_informacion`) | 60 % | 75 % |
+| Recall@5 simples / combinadas | 1,0 / 0,92 | 0,88 / 0,89 |
+| Fugas entre negocios (13 preguntas cruzadas) | 0 | **0** |
 
-Son resultados de desarrollo, no la medición final. La exactitud se ha
-revisado hasta ahora a mano por el asistente de código; el juicio con el
-modelo juez y la revisión humana están en curso.
+- **Se sostiene en `test`:** las preguntas simples, el aislamiento entre
+  negocios y que el sistema no invente datos cuando los documentos no
+  tienen la respuesta.
+- **No generaliza:** las preguntas que combinan varios documentos caen de
+  75 % a 38 %. La mayoría de los fallos son de recuperación (no llega el
+  segundo dato necesario con K = 5) o respuestas a medias; uno supone una
+  condición que el documento no dice. Con 8 combinadas por conjunto, la
+  diferencia es orientativa, no estadística.
+- Las preguntas sin respuesta que no reciben el estado `sin_informacion`
+  reconocen igualmente que falta el dato, sin inventarlo.
 
 ## Limitaciones conocidas
 
-- Documentos sintéticos, más limpios que los reales.
-- El modelo juez es de la misma familia que el generador (sesgo de
-  autoevaluación declarado); su tier gratuito admite solo 20 peticiones
-  al día.
+- Documentos sintéticos, más limpios que los reales, y conjuntos de
+  evaluación pequeños: las diferencias entre `dev` y `test` son
+  orientativas.
+- El juez es Gemma 4 31B, no un modelo de Gemini como dice el SDD 12.3:
+  el candidato de Gemini solo admitía 20 peticiones al día. Al ser de otra
+  familia evita el sesgo de autoevaluación, pero es una desviación
+  declarada ([`docs/proveedores.md`](docs/proveedores.md)). La revisión
+  humana que debe contrastarlo está pendiente.
+- Las preguntas que combinan varios documentos son el punto débil
+  (38 % de exactitud en `test`).
 - El streaming al cliente se simula troceando la respuesta ya validada;
   no se mide el tiempo hasta el primer token.
-- Sin autenticación: cualquier cliente puede listar los negocios (nunca
-  sus documentos).
-- La ingesta se hace con un script; no hay subida ni borrado de
-  documentos por API.
+- Sin autenticación: cualquier cliente puede listar y crear negocios y
+  subir o borrar documentos. Es un prototipo para uso local.
+- Dentro de un negocio, el id de documento es el nombre de fichero sin
+  extensión: subir `faq.md` y después `faq.pdf` sustituye al primero.
 
 ## Estructura
 
@@ -183,8 +216,8 @@ backend/app/        núcleo y API: api/, core/, loaders/, chunkers/, embeddings/
                     stores/, providers/, rag/, services/, schemas/
 backend/scripts/    ingest.py y generador de documentos sintéticos
 backend/tests/      tests pytest (sin red: los proveedores se simulan)
-frontend/           React + TypeScript + Vite
+frontend/           React + TypeScript + Vite (chat y panel de administración)
 workspaces/<id>/    config.yaml, docs/ y ficha maestra de cada negocio
-eval/               questions/, run_eval.py, judge.py, results/
+eval/               questions/, run_eval.py, judge.py, revision_humana.py, results/
 docs/               SDD, proveedores, despliegue, apertura y planes de cada bloque
 ```

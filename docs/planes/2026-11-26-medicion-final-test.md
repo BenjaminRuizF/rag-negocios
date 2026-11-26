@@ -1,7 +1,7 @@
 # Medición final sobre el conjunto `test`
 
 - **Fecha de aprobación:** 2026-11-26
-- **Commit:** (pendiente)
+- **Commit:** `631496b` (version evaluada) y `483b26f` (resultados)
 
 ## Contexto
 

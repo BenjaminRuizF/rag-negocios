@@ -15,6 +15,7 @@ import argparse
 import hashlib
 import json
 import statistics
+import subprocess
 import sys
 import time
 from datetime import datetime, timezone
@@ -338,6 +339,26 @@ def evaluate_cruzadas(limit: int | None, model: str, embedder, vector_store, llm
     return {"cruzadas": resultados, "resumen": {"n": len(resultados), "fugas_detectadas": fugas}}
 
 
+def _git(*args: str) -> str | None:
+    try:
+        completed = subprocess.run(["git", *args], cwd=REPO_ROOT, capture_output=True, text=True, check=True)
+    except (OSError, subprocess.CalledProcessError):
+        return None
+    return completed.stdout.strip()
+
+
+def trazabilidad(workspace_ids: list[str]) -> dict:
+    """What was evaluated (RNF9): code commit, whether the working tree had
+    uncommitted changes, and each workspace's full config (no secrets live
+    in config.yaml)."""
+    status = _git("status", "--porcelain")
+    return {
+        "commit": _git("rev-parse", "HEAD"),
+        "arbol_limpio": None if status is None else status == "",
+        "configuraciones": {ws: load_workspace_config(ws).model_dump() for ws in workspace_ids},
+    }
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Evaluacion del asistente RAG")
     parser.add_argument("--set", choices=["dev", "test"], help="Conjunto a evaluar")
@@ -357,6 +378,8 @@ def main() -> None:
     if args.juez and args.cruzadas:
         parser.error("--juez solo se aplica a --set dev|test")
 
+    # Captured before any result is written, so arbol_limpio reflects the code evaluated.
+    traza = trazabilidad([args.workspace] if args.workspace else WORKSPACES)
     settings = Settings()
     embedder = LocalEmbedder(settings.embeddings_model)
     # Mismo indice que la API y scripts/ingest.py (DATA_DIR relativo a backend/).
@@ -382,6 +405,7 @@ def main() -> None:
         output["modelos"] = {"generador": settings.gemini_model, "juez": settings.gemini_judge_model if args.juez else None}
         prefix = args.set
 
+    output["trazabilidad"] = traza
     timestamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     results_dir = EVAL_DIR / "results"
     results_dir.mkdir(parents=True, exist_ok=True)

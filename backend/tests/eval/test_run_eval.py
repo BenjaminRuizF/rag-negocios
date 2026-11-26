@@ -72,6 +72,26 @@ def test_cache_key_rejects_config_of_another_workspace(store):
         run_eval._cache_key("academia-demo", "Cuanto cuesta?", _config(), "modelo-a", _FakeEmbedder(), store)
 
 
+def test_trazabilidad_records_commit_tree_state_and_configs():
+    traza = run_eval.trazabilidad(["gimnasio-demo"])
+
+    assert traza["commit"] is None or len(traza["commit"]) == 40
+    assert traza["arbol_limpio"] in (True, False, None)
+    assert traza["configuraciones"]["gimnasio-demo"]["workspace"] == "gimnasio-demo"
+    assert "gemini_api_key" not in str(traza).lower()
+
+
+def test_trazabilidad_tolerates_missing_git(monkeypatch):
+    def _no_git(*args, **kwargs):
+        raise OSError("git no instalado")
+
+    monkeypatch.setattr(run_eval.subprocess, "run", _no_git)
+
+    traza = run_eval.trazabilidad([])
+
+    assert traza == {"commit": None, "arbol_limpio": None, "configuraciones": {}}
+
+
 def test_abstention_rates_count_rejections_and_exclude_errors():
     rows = [
         {"tipo": "sin_respuesta", "status": "sin_informacion", "rechazo_correcto": True},

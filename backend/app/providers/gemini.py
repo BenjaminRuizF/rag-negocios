@@ -88,8 +88,8 @@ class GeminiProvider(LLMProvider):
 
     @retry(
         retry=retry_if_exception(_is_transient),
-        stop=stop_after_attempt(3),
-        wait=wait_exponential(multiplier=1, max=8),
+        stop=stop_after_attempt(5),
+        wait=wait_exponential(multiplier=1, max=15),
         reraise=True,
     )
     def generate(self, messages: list[Message], options: GenerationOptions) -> LLMResponse:

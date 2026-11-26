@@ -82,7 +82,7 @@ def test_system_message_extracted_and_assistant_mapped_to_model(monkeypatch):
 
 def test_rate_limit_error_translated_and_retried_until_exhausted(monkeypatch):
     exc = errors.ClientError(code=429, response_json={"status": "RESOURCE_EXHAUSTED", "message": "Quota exceeded"})
-    models = _FakeModels(generate_side_effect=[exc, exc, exc])
+    models = _FakeModels(generate_side_effect=[exc, exc, exc, exc, exc])
     _install_fake_client(monkeypatch, models)
     monkeypatch.setattr("time.sleep", lambda seconds: None)
 
@@ -92,7 +92,7 @@ def test_rate_limit_error_translated_and_retried_until_exhausted(monkeypatch):
         provider.generate([Message(role="user", content="Hola")], GenerationOptions())
 
     assert exc_info.value.kind == LLMErrorKind.RATE_LIMIT
-    assert len(models.generate_calls) == 3
+    assert len(models.generate_calls) == 5
 
 
 def test_retries_transient_error_then_succeeds(monkeypatch):

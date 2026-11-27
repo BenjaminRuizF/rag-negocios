@@ -84,3 +84,7 @@ en endpoints ya existentes.
 - `frontend/src/components/Sources/SourcesPanel.tsx`
 - `frontend/src/components/Documentos/{DocumentosPanel,TablaDocumentos,DocumentoPreview,SubirDocumentos}.tsx`
 - `frontend/src/services/api.ts`
+
+## Commit
+
+`c5c4779` — Rediseno visual fase 2: paleta, dos columnas, panel de fuente y tabla de documentos

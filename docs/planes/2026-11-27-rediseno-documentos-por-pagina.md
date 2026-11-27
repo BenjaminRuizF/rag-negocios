@@ -77,3 +77,7 @@ el documento pudiera venir de un tercero no confiable.
 - `frontend/src/components/Chat/ChatView.tsx`
 - `frontend/src/App.css`
 - `frontend/src/services/api.ts`
+
+## Commit
+
+`04aa4a6` — Servir el contenido de un documento para previsualizarlo

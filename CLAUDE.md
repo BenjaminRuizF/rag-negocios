@@ -189,3 +189,11 @@ sección 15).
 -   [ ] Entrega: revisión humana de `eval/revision_humana/dev_muestra.csv`
     y acuerdo con el juez (pendiente del autor), memoria, demo
     grabada y revisión final de la reproducibilidad
+
+**Rama `feature/acceso-por-negocio` (sin fusionar, `master` intacto):**
+control de acceso por clave y rediseño visual (login/admin en dos
+columnas, chat con panel de fuente fijo, documentos en tabla con
+previsualización y subida con progreso real). **Pendiente: revisión
+visual del autor** — verificado por el asistente en el navegador, pero
+el usuario aún no lo ha mirado en persona (ver
+`docs/planes/2026-11-27-rediseno-fase-2.md`).

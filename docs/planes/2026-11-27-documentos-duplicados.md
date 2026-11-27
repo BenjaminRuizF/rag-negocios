@@ -2,7 +2,7 @@
 
 - **Fecha de aprobación:** 2026-11-27
 - **Rama:** `feature/acceso-por-negocio`.
-- **Commit:** (pendiente)
+- **Commit:** `be1cf42` — Chat con pestanas en la cabecera y rechazo de documentos duplicados
 
 ## Contexto
 

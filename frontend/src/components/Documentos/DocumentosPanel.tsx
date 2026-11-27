@@ -1,24 +1,27 @@
 import { useCallback, useEffect, useState } from "react";
-import { AccesoDenegadoError, deleteDocument, listDocuments, uploadDocument } from "../../services/api";
+import { AccesoDenegadoError, deleteDocument, listDocuments } from "../../services/api";
 import type { DocumentOut } from "../../services/types";
+import { DocumentoPreview } from "./DocumentoPreview";
+import { SubirDocumentos } from "./SubirDocumentos";
+import { TablaDocumentos } from "./TablaDocumentos";
 
 interface DocumentosPanelProps {
   workspaceId: string;
   clave: string;
   onAccesoDenegado: () => void;
+  /** Filename to open directly in the preview (from "Abrir documento" in
+   * the chat's source panel); consumed once via onDocumentoAbierto. */
+  documentoAAbrir: string | null;
+  onDocumentoAbierto: () => void;
 }
 
-const ESTADO_ETIQUETA: Record<DocumentOut["estado"], string> = {
-  PENDING: "Pendiente",
-  PROCESSING: "Procesando...",
-  INDEXED: "Indexado",
-  ERROR: "Error",
-};
+type Vista = "lista" | "ver" | "subir";
 
-export function DocumentosPanel({ workspaceId, clave, onAccesoDenegado }: DocumentosPanelProps) {
+export function DocumentosPanel({ workspaceId, clave, onAccesoDenegado, documentoAAbrir, onDocumentoAbierto }: DocumentosPanelProps) {
   const [documentos, setDocumentos] = useState<DocumentOut[]>([]);
   const [error, setError] = useState<string | null>(null);
-  const [subiendo, setSubiendo] = useState(false);
+  const [vista, setVista] = useState<Vista>("lista");
+  const [documentoActivo, setDocumentoActivo] = useState<DocumentOut | null>(null);
 
   const manejarError = useCallback(
     (err: unknown, fallback: string) => {
@@ -42,22 +45,18 @@ export function DocumentosPanel({ workspaceId, clave, onAccesoDenegado }: Docume
 
   useEffect(cargarDocumentos, [cargarDocumentos]);
 
-  async function handleUpload(event: React.ChangeEvent<HTMLInputElement>) {
-    const file = event.target.files?.[0];
-    event.target.value = "";
-    if (!file) return;
-
-    setSubiendo(true);
-    setError(null);
-    try {
-      await uploadDocument(workspaceId, clave, file);
-      cargarDocumentos();
-    } catch (err) {
-      manejarError(err, "No se pudo subir el documento.");
-    } finally {
-      setSubiendo(false);
+  useEffect(() => {
+    // Waits for the list to actually load before giving up on a match:
+    // right after switching tabs, `documentos` is still [] from the
+    // previous mount, and consuming the signal then would drop it.
+    if (documentoAAbrir === null || documentos.length === 0) return;
+    const doc = documentos.find((d) => d.nombre === documentoAAbrir);
+    if (doc) {
+      setDocumentoActivo(doc);
+      setVista("ver");
     }
-  }
+    onDocumentoAbierto();
+  }, [documentoAAbrir, documentos, onDocumentoAbierto]);
 
   async function handleDelete(documentId: string) {
     try {
@@ -68,31 +67,55 @@ export function DocumentosPanel({ workspaceId, clave, onAccesoDenegado }: Docume
     }
   }
 
-  return (
-    <details className="admin-panel">
-      <summary>Mis documentos ({documentos.length})</summary>
-      <div className="documentos">
-        <div className="documentos-header">
-          <span>Documentos de este negocio</span>
-          <label className="subir-documento">
-            {subiendo ? "Subiendo..." : "Subir documento"}
-            <input type="file" accept=".pdf,.docx,.txt,.md" onChange={handleUpload} disabled={subiendo} />
-          </label>
+  if (vista === "subir") {
+    return (
+      <SubirDocumentos
+        workspaceId={workspaceId}
+        clave={clave}
+        onAccesoDenegado={onAccesoDenegado}
+        onDocumentoSubido={cargarDocumentos}
+        onVolver={() => {
+          cargarDocumentos();
+          setVista("lista");
+        }}
+      />
+    );
+  }
+
+  if (vista === "ver" && documentoActivo !== null) {
+    return (
+      <div className="maestro-detalle">
+        <div className="maestro-lista">
+          <button type="button" className="enlace" onClick={() => setVista("lista")}>
+            Volver a la lista
+          </button>
+          <ul>
+            {documentos.map((doc) => (
+              <li key={doc.id} className={doc.id === documentoActivo.id ? "activo" : ""}>
+                <button type="button" onClick={() => setDocumentoActivo(doc)}>
+                  {doc.nombre}
+                </button>
+              </li>
+            ))}
+          </ul>
         </div>
-        {error !== null && <p className="error-mensaje">{error}</p>}
-        <ul className="documentos-lista">
-          {documentos.map((doc) => (
-            <li key={doc.id} className={`documento-${doc.estado}`}>
-              <span>{doc.nombre}</span>
-              <span className="documento-estado">{ESTADO_ETIQUETA[doc.estado]}</span>
-              {doc.detalle_error !== null && <span className="error-mensaje">{doc.detalle_error}</span>}
-              <button type="button" onClick={() => handleDelete(doc.id)}>
-                Borrar
-              </button>
-            </li>
-          ))}
-        </ul>
+        <DocumentoPreview workspaceId={workspaceId} clave={clave} documento={documentoActivo} onAccesoDenegado={onAccesoDenegado} />
       </div>
-    </details>
+    );
+  }
+
+  return (
+    <div>
+      {error !== null && <p className="error-mensaje">{error}</p>}
+      <TablaDocumentos
+        documentos={documentos}
+        onVer={(doc) => {
+          setDocumentoActivo(doc);
+          setVista("ver");
+        }}
+        onBorrar={handleDelete}
+        onAnadir={() => setVista("subir")}
+      />
+    </div>
   );
 }

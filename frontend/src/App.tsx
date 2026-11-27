@@ -2,6 +2,7 @@ import { useState } from "react";
 import { AdminView } from "./components/Admin/AdminView";
 import { EntradaView } from "./components/Acceso/EntradaView";
 import { ChatView } from "./components/Chat/ChatView";
+import { Logo } from "./components/Logo";
 import type { Sesion } from "./services/types";
 import "./App.css";
 
@@ -44,29 +45,34 @@ function App() {
     setAviso(mensaje);
   }
 
+  if (!sesion) {
+    return administrando ? (
+      <AdminView onVolver={() => setAdministrando(false)} />
+    ) : (
+      <EntradaView onEntrar={entrar} onAdministracion={() => setAdministrando(true)} aviso={aviso} />
+    );
+  }
+
   return (
-    <main className="app">
+    <div className="app-shell">
       <header className="app-header">
-        <h1>{sesion ? sesion.workspace.nombre : "Asistente RAG de negocios"}</h1>
-        {sesion && (
-          <button type="button" className="enlace" onClick={() => salir()}>
-            Salir
-          </button>
-        )}
+        <div className="marca">
+          <Logo />
+          <h1>{sesion.workspace.nombre}</h1>
+        </div>
+        <button type="button" className="btn-salir" onClick={() => salir()}>
+          Salir
+        </button>
       </header>
-      {aviso !== null && <p className="error-mensaje aviso-sesion">{aviso}</p>}
-      {sesion ? (
+      <div className="app-content">
+        {aviso !== null && <p className="error-mensaje aviso-sesion">{aviso}</p>}
         <ChatView
           key={sesion.workspace.id}
           sesion={sesion}
           onAccesoDenegado={() => salir("La clave de acceso ya no es válida. Vuelve a entrar.")}
         />
-      ) : administrando ? (
-        <AdminView onVolver={() => setAdministrando(false)} />
-      ) : (
-        <EntradaView onEntrar={entrar} onAdministracion={() => setAdministrando(true)} />
-      )}
-    </main>
+      </div>
+    </div>
   );
 }
 

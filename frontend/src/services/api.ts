@@ -133,6 +133,63 @@ export async function uploadDocument(workspaceId: string, clave: string, file: F
   return response.json();
 }
 
+/**
+ * Same upload, but over XMLHttpRequest instead of fetch: fetch exposes no
+ * upload-progress event, so a real "Subiendo, N%" needs XHR's
+ * `upload.onprogress`. `onProgreso` is called with 0..100 while the body is
+ * being sent, and the promise resolves once the server has fully answered
+ * (by then, ingestion already finished — there is no separate "indexing"
+ * event from the backend, the caller can only show its own waiting state).
+ */
+export function uploadDocumentConProgreso(
+  workspaceId: string,
+  clave: string,
+  file: File,
+  onProgreso: (porcentaje: number) => void,
+): Promise<DocumentOut> {
+  return new Promise((resolve, reject) => {
+    const body = new FormData();
+    body.append("file", file);
+
+    const xhr = new XMLHttpRequest();
+    xhr.open("POST", workspaceUrl(workspaceId, "/documents"));
+    xhr.setRequestHeader("Authorization", `Bearer ${clave}`);
+
+    xhr.upload.onprogress = (event) => {
+      if (event.lengthComputable) {
+        onProgreso(Math.round((event.loaded / event.total) * 100));
+      }
+    };
+
+    xhr.onload = () => {
+      if (xhr.status === 401) {
+        reject(new AccesoDenegadoError());
+        return;
+      }
+      if (xhr.status < 200 || xhr.status >= 300) {
+        try {
+          reject(new Error(JSON.parse(xhr.responseText).detail ?? "No se pudo subir el documento."));
+        } catch {
+          reject(new Error("No se pudo subir el documento."));
+        }
+        return;
+      }
+      resolve(JSON.parse(xhr.responseText));
+    };
+
+    xhr.onerror = () => reject(new Error("No se pudo conectar con el servidor."));
+    xhr.send(body);
+  });
+}
+
+export async function getDocumentContent(workspaceId: string, clave: string, documentId: string): Promise<Blob> {
+  const response = await fetch(workspaceUrl(workspaceId, `/documents/${encodeURIComponent(documentId)}/contenido`), {
+    headers: authHeaders(clave),
+  });
+  await ensureOk(response, "No se pudo cargar el documento.");
+  return response.blob();
+}
+
 export async function deleteDocument(workspaceId: string, clave: string, documentId: string): Promise<void> {
   const response = await fetch(workspaceUrl(workspaceId, `/documents/${encodeURIComponent(documentId)}`), {
     method: "DELETE",

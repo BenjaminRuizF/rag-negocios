@@ -1,19 +1,28 @@
-import { useState } from "react";
 import type { Afirmacion, Fragmento } from "../../services/types";
 
 interface Props {
   afirmaciones: Afirmacion[];
   fragmentos: Fragmento[];
+  onSeleccionarFuente: (fragmento: Fragmento, numero: number) => void;
 }
 
-export function SourcesPanel({ afirmaciones, fragmentos }: Props) {
-  const [expandedId, setExpandedId] = useState<string | null>(null);
-
+export function SourcesPanel({ afirmaciones, fragmentos, onSeleccionarFuente }: Props) {
   if (afirmaciones.length === 0) {
     return null;
   }
 
   const fragmentoPorId = new Map(fragmentos.map((fragmento) => [fragmento.id, fragmento]));
+
+  // Sequential numbering (1, 2, 3...), shared across all claims in this
+  // answer, in order of first appearance — not the internal chunk id.
+  const numeroPorFuente = new Map<string, number>();
+  for (const afirmacion of afirmaciones) {
+    for (const fuenteId of afirmacion.fuentes) {
+      if (!numeroPorFuente.has(fuenteId)) {
+        numeroPorFuente.set(fuenteId, numeroPorFuente.size + 1);
+      }
+    }
+  }
 
   return (
     <div className="sources-panel">
@@ -25,33 +34,22 @@ export function SourcesPanel({ afirmaciones, fragmentos }: Props) {
             {afirmacion.fuentes.length === 0 ? (
               <em className="sin-fuente">sin fuente verificada</em>
             ) : (
-              afirmacion.fuentes.map((fuenteId) => (
-                <button
-                  key={fuenteId}
-                  type="button"
-                  className="fuente-badge"
-                  onClick={() => setExpandedId(expandedId === fuenteId ? null : fuenteId)}
-                >
-                  {fuenteId}
-                </button>
-              ))
+              afirmacion.fuentes.map((fuenteId) => {
+                const fragmento = fragmentoPorId.get(fuenteId);
+                const numero = numeroPorFuente.get(fuenteId);
+                if (fragmento === undefined || numero === undefined) return null;
+                return (
+                  <button
+                    key={fuenteId}
+                    type="button"
+                    className="fuente-badge"
+                    onClick={() => onSeleccionarFuente(fragmento, numero)}
+                  >
+                    {numero}
+                  </button>
+                );
+              })
             )}
-            {afirmacion.fuentes.map((fuenteId) => {
-              const fragmento = fragmentoPorId.get(fuenteId);
-              if (fragmento === undefined || expandedId !== fuenteId) {
-                return null;
-              }
-              return (
-                <div key={fuenteId} className="fragmento-detalle">
-                  <div className="fragmento-origen">
-                    {fragmento.fichero}
-                    {fragmento.pagina !== null && ` · página ${fragmento.pagina}`}
-                    {fragmento.apartado !== null && ` · ${fragmento.apartado}`}
-                  </div>
-                  <blockquote>{fragmento.texto}</blockquote>
-                </div>
-              );
-            })}
           </li>
         ))}
       </ul>

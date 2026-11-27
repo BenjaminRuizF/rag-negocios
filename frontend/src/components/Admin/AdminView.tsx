@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { createWorkspace } from "../../services/api";
 import type { WorkspaceCreado } from "../../services/types";
 import { Logo } from "../Logo";
@@ -6,6 +6,18 @@ import { Logo } from "../Logo";
 interface AdminViewProps {
   onVolver: () => void;
 }
+
+/** Fictitious businesses shown in rotation in the preview while the form
+ * is still empty. Purely decorative: none of them exists. */
+const EJEMPLOS = [
+  { nombre: "Clínica Norte", id: "clinica-norte" },
+  { nombre: "Panadería La Espiga", id: "panaderia-la-espiga" },
+  { nombre: "Taller Mecánico Ruiz", id: "taller-ruiz" },
+  { nombre: "Estudio de Yoga Lumen", id: "yoga-lumen" },
+  { nombre: "Gestoría Alba", id: "gestoria-alba" },
+];
+
+const SEGUNDOS_POR_EJEMPLO = 2.6;
 
 /** Platform administration: create a business and show its key once. The
  * administration key is kept only in this component's state, never stored. */
@@ -17,7 +29,25 @@ export function AdminView({ onVolver }: AdminViewProps) {
   const [error, setError] = useState<string | null>(null);
   const [creado, setCreado] = useState<WorkspaceCreado | null>(null);
 
+  const [indiceEjemplo, setIndiceEjemplo] = useState(0);
+
   const completo = claveAdmin.trim() !== "" && nuevoId.trim() !== "" && nuevoNombre.trim() !== "";
+  const formularioVacio = nuevoId.trim() === "" && nuevoNombre.trim() === "";
+
+  // The examples only rotate while nothing has been typed; as soon as the
+  // admin types, the preview shows their own values.
+  useEffect(() => {
+    if (!formularioVacio) return;
+    const intervalo = setInterval(
+      () => setIndiceEjemplo((i) => (i + 1) % EJEMPLOS.length),
+      SEGUNDOS_POR_EJEMPLO * 1000,
+    );
+    return () => clearInterval(intervalo);
+  }, [formularioVacio]);
+
+  const ejemplo = EJEMPLOS[indiceEjemplo];
+  const nombreVista = formularioVacio ? ejemplo.nombre : nuevoNombre.trim() || "Nombre a mostrar";
+  const idVista = formularioVacio ? ejemplo.id : nuevoId.trim();
 
   async function crear(event: React.FormEvent) {
     event.preventDefault();
@@ -48,10 +78,18 @@ export function AdminView({ onVolver }: AdminViewProps) {
 
         <div className="vista-previa-negocio">
           <p className="campo-ayuda-clara">Así aparecerá en la pantalla de acceso</p>
-          <div className="vista-previa-select">{nuevoNombre.trim() !== "" ? nuevoNombre : "Nombre a mostrar"}</div>
-          {nuevoId.trim() !== "" && (
+          <div className="vista-previa-select" aria-live="off">
+            {/* The key restarts the entry animation on every change. */}
+            <span key={nombreVista} className={formularioVacio ? "vista-previa-nombre animado" : "vista-previa-nombre"}>
+              {nombreVista}
+            </span>
+          </div>
+          {idVista !== "" && (
             <p className="campo-ayuda-clara">
-              Identificador: <mark>{nuevoId.trim()}</mark>
+              Identificador:{" "}
+              <mark key={idVista} className={formularioVacio ? "animado" : undefined}>
+                {idVista}
+              </mark>
             </p>
           )}
         </div>

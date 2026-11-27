@@ -57,7 +57,10 @@ export function EntradaView({ onEntrar, onAdministracion, aviso }: EntradaViewPr
         <div className="acceso-decoracion">
           <div className="decoracion-burbuja">¿Cuándo abre secretaría los viernes?</div>
           <div className="decoracion-fuente">
-            <div className="decoracion-fuente-origen">reglamento.pdf · página 1</div>
+            <div className="decoracion-fuente-origen">
+              <span>reglamento.pdf</span>
+              <span>página 1</span>
+            </div>
             <div className="decoracion-fuente-titulo">Horario de secretaría</div>
             <p>
               Lunes a jueves de 09:00 a 13:30 y de 16:00 a 20:00. <mark>Viernes de 09:00 a 14:00.</mark> Sábados,

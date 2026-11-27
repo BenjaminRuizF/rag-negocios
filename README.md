@@ -71,12 +71,13 @@ en [`docs/despliegue-local.md`](docs/despliegue-local.md). En Linux/macOS:
 ```bash
 python -m venv .venv && source .venv/bin/activate
 pip install -r backend/requirements.lock --extra-index-url https://download.pytorch.org/whl/cpu
-cp .env.example .env        # y rellena GEMINI_API_KEY, GEMINI_MODEL, GEMINI_JUDGE_MODEL
+cp .env.example .env        # y rellena GEMINI_API_KEY, GEMINI_MODEL, GEMINI_JUDGE_MODEL y ADMIN_API_KEY
 ```
 
 ```bash
 cd backend && pytest                          # tests (sin red)
 python backend/scripts/ingest.py --all        # indexar todos los negocios
+python backend/scripts/claves.py --all        # claves de acceso de cada negocio (se muestran una vez)
 cd backend && uvicorn app.main:app --reload   # API en http://localhost:8000
 cd frontend && npm ci && npm run dev          # interfaz en http://localhost:5173
 ```
@@ -90,16 +91,25 @@ reconstruye con `ingest.py`.
 
 ## API
 
-| Método y ruta | Función |
-|---|---|
-| `GET /health` | Estado del servicio |
-| `GET /workspaces` | Negocios disponibles (id y nombre) |
-| `POST /workspaces` | Crear un negocio (`config.yaml` con los valores por defecto y `docs/` vacío) |
-| `GET /workspaces/{id}/config` | Configuración activa del negocio |
-| `GET /workspaces/{id}/documents` | Documentos y estado de ingesta |
-| `POST /workspaces/{id}/documents` | Subir e indexar un documento (PDF, DOCX, TXT, Markdown) |
-| `DELETE /workspaces/{id}/documents/{doc_id}` | Borrar un documento y sus fragmentos |
-| `POST /workspaces/{id}/chat` | Pregunta con respuesta en streaming (SSE) |
+| Método y ruta | Función | Acceso |
+|---|---|---|
+| `GET /health` | Estado del servicio | Público |
+| `GET /workspaces` | Negocios disponibles (id y nombre) | Público |
+| `POST /workspaces` | Crear un negocio (`config.yaml` por defecto y `docs/` vacío); devuelve su clave una vez | Administrador |
+| `GET /workspaces/{id}/config` | Configuración activa del negocio | Clave del negocio |
+| `GET /workspaces/{id}/documents` | Documentos y estado de ingesta | Clave del negocio |
+| `POST /workspaces/{id}/documents` | Subir e indexar un documento (PDF, DOCX, TXT, Markdown) | Clave del negocio |
+| `DELETE /workspaces/{id}/documents/{doc_id}` | Borrar un documento y sus fragmentos | Clave del negocio |
+| `POST /workspaces/{id}/chat` | Pregunta con respuesta en streaming (SSE) | Clave del negocio |
+
+**Acceso (SDD 13):** cada negocio tiene su clave
+(`Authorization: Bearer <clave>`), validada en el backend contra el
+negocio de la URL: la clave de un negocio no da acceso a otro. En la base
+de datos solo se guarda su hash. Las claves de los negocios existentes se
+generan con `python backend/scripts/claves.py --all`; crear negocios
+exige la clave de administración (`ADMIN_API_KEY` en `.env`). La
+interfaz pide el negocio y su clave al entrar y, dentro, solo muestra ese
+negocio.
 
 Documentación interactiva en http://localhost:8000/docs. Eventos SSE y
 errores: SDD 10.
@@ -123,8 +133,9 @@ distintos para que la prueba de aislamiento sea significativa.
 
 ### Añadir un negocio
 
-- **Desde la interfaz:** el panel de administración crea el negocio y
-  permite subir sus documentos, que se indexan al subirlos.
+- **Desde la interfaz:** la vista de administración crea el negocio y
+  muestra su clave una vez; entrando con esa clave se suben sus
+  documentos, que se indexan al subirlos.
 - **Desde ficheros:** crear `workspaces/<id>/config.yaml` (copiando uno
   existente), poner los documentos en `workspaces/<id>/docs/` y ejecutar
   `python backend/scripts/ingest.py --workspace <id>`.
@@ -204,8 +215,10 @@ Análisis completo y fallos clasificados en
   (38 % de exactitud en `test`).
 - El streaming al cliente se simula troceando la respuesta ya validada;
   no se mide el tiempo hasta el primer token.
-- Sin autenticación: cualquier cliente puede listar y crear negocios y
-  subir o borrar documentos. Es un prototipo para uso local.
+- Acceso por clave compartida por negocio, sin usuarios ni roles (lo que
+  propone el SDD 13; el 3.2 deja fuera la autenticación completa). Sobre
+  HTTP en local no protege frente a quien observe la red, y la lista de
+  negocios (id y nombre) es pública: es una protección de prototipo.
 - Dentro de un negocio, el id de documento es el nombre de fichero sin
   extensión: subir `faq.md` y después `faq.pdf` sustituye al primero.
 

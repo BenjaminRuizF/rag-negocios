@@ -19,6 +19,12 @@ CREATE TABLE IF NOT EXISTS documentos (
     detalle_error TEXT,
     PRIMARY KEY (workspace_id, id)
 );
+
+CREATE TABLE IF NOT EXISTS claves_acceso (
+    workspace_id TEXT PRIMARY KEY,
+    hash TEXT NOT NULL,
+    creada TEXT NOT NULL
+);
 """
 
 

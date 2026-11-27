@@ -11,6 +11,7 @@ from app.core.config import WorkspaceConfig, WorkspaceNotFoundError, load_worksp
 from app.core.interfaces.embedder import Embedder
 from app.core.interfaces.llm import LLMError, LLMErrorKind, LLMProvider
 from app.core.interfaces.vectorstore import VectorStore
+from app.api.auth import require_workspace_access
 from app.api.deps import get_chunker, get_embedder, get_llm_provider, get_vector_store
 from app.rag.pipeline import ChatResult, run_chat
 
@@ -102,7 +103,7 @@ async def _chat_events(
     yield {"event": "done", "data": json.dumps({"status": "ok"})}
 
 
-@router.post("/workspaces/{workspace_id}/chat")
+@router.post("/workspaces/{workspace_id}/chat", dependencies=[Depends(require_workspace_access)])
 async def chat(
     workspace_id: str,
     body: ChatRequest,

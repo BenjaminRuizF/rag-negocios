@@ -17,6 +17,8 @@ class Settings(BaseSettings):
     gemini_judge_model: str
     embeddings_model: str = "intfloat/multilingual-e5-base"
     data_dir: Path = Path("./data")
+    # Platform administration key (create workspaces). Unset = administration disabled.
+    admin_api_key: str | None = None
 
 
 class ModeloConfig(BaseModel):

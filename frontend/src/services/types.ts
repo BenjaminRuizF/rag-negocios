@@ -3,6 +3,16 @@ export interface Workspace {
   nombre: string;
 }
 
+export interface WorkspaceCreado extends Workspace {
+  /** Access key of the new business: returned only in this response. */
+  clave: string;
+}
+
+export interface Sesion {
+  workspace: Workspace;
+  clave: string;
+}
+
 export type EstadoDocumento = "PENDING" | "PROCESSING" | "INDEXED" | "ERROR";
 
 export interface DocumentOut {

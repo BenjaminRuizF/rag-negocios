@@ -238,3 +238,73 @@ header h1 {
   background: #aaa;
   cursor: default;
 }
+
+.app-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.entrada {
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.entrada h2 {
+  font-size: 1.1rem;
+  margin: 0;
+}
+
+.entrada-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.entrada-form label {
+  font-size: 0.85rem;
+  color: #555;
+  margin-top: 0.4rem;
+}
+
+.entrada-form button[type="submit"] {
+  margin-top: 0.8rem;
+  align-self: flex-start;
+}
+
+.enlace {
+  background: none;
+  border: none;
+  padding: 0;
+  color: #2a5db0;
+  text-decoration: underline;
+  cursor: pointer;
+  align-self: flex-start;
+  font-size: 0.9rem;
+}
+
+.clave-creada {
+  border: 1px solid #b7d7b0;
+  background: #f3faf1;
+  border-radius: 8px;
+  padding: 0.8rem 1rem;
+}
+
+.clave-creada code {
+  display: block;
+  word-break: break-all;
+  padding: 0.4rem 0;
+}
+
+.clave-creada .aviso {
+  font-size: 0.85rem;
+  color: #6a5a1a;
+  margin: 0.3rem 0 0;
+}
+
+.aviso-sesion {
+  margin-bottom: 1rem;
+}

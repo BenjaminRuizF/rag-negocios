@@ -46,7 +46,9 @@ def test_create_workspace_writes_config_and_appears_in_list(create_client):
     response = client.post("/workspaces", json={"id": "nuevo-demo", "nombre": "Nuevo Negocio"})
 
     assert response.status_code == 201
-    assert response.json() == {"id": "nuevo-demo", "nombre": "Nuevo Negocio"}
+    body = response.json()
+    assert {k: body[k] for k in ("id", "nombre")} == {"id": "nuevo-demo", "nombre": "Nuevo Negocio"}
+    assert len(body["clave"]) >= 40
     assert (root / "nuevo-demo" / "config.yaml").is_file()
     assert (root / "nuevo-demo" / "docs").is_dir()
     assert conn.execute("SELECT nombre FROM workspaces WHERE id = 'nuevo-demo'").fetchone()["nombre"] == (

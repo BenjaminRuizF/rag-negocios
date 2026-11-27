@@ -1,7 +1,7 @@
-import { useEffect, useState } from "react";
-import { listWorkspaces, streamChat } from "../../services/api";
-import type { Afirmacion, Fragmento, MetricsPayload, Workspace } from "../../services/types";
-import { AdminPanel } from "../Admin/AdminPanel";
+import { useState } from "react";
+import { AccesoDenegadoError, streamChat } from "../../services/api";
+import type { Afirmacion, Fragmento, MetricsPayload, Sesion } from "../../services/types";
+import { DocumentosPanel } from "../Documentos/DocumentosPanel";
 import { SourcesPanel } from "../Sources/SourcesPanel";
 
 type EstadoExchange = "loading" | "ok" | "sin_informacion" | "error";
@@ -16,29 +16,13 @@ interface Exchange {
   errorMessage: string | null;
 }
 
-export function ChatView() {
-  const [workspaces, setWorkspaces] = useState<Workspace[] | null>(null);
-  const [workspacesError, setWorkspacesError] = useState<string | null>(null);
-  const [workspaceId, setWorkspaceId] = useState("");
+interface ChatViewProps {
+  sesion: Sesion;
+  onAccesoDenegado: () => void;
+}
 
-  useEffect(() => {
-    listWorkspaces()
-      .then((lista) => {
-        setWorkspaces(lista);
-        if (lista.length > 0) {
-          setWorkspaceId(lista[0].id);
-        }
-      })
-      .catch((err: unknown) => {
-        setWorkspacesError(err instanceof Error ? err.message : "No se pudo cargar la lista de negocios.");
-      });
-  }, []);
-
-  function handleWorkspaceCreated(workspace: Workspace) {
-    setWorkspaces((prev) => [...(prev ?? []), workspace]);
-    setWorkspaceId(workspace.id);
-  }
-
+export function ChatView({ sesion, onAccesoDenegado }: ChatViewProps) {
+  const workspaceId = sesion.workspace.id;
   const [pregunta, setPregunta] = useState("");
   const [exchanges, setExchanges] = useState<Exchange[]>([]);
   const [enviando, setEnviando] = useState(false);
@@ -50,7 +34,7 @@ export function ChatView() {
   async function enviarPregunta(event: React.FormEvent) {
     event.preventDefault();
     const preguntaActual = pregunta.trim();
-    if (preguntaActual === "" || enviando || workspaceId === "") {
+    if (preguntaActual === "" || enviando) {
       return;
     }
 
@@ -71,7 +55,7 @@ export function ChatView() {
     ]);
 
     try {
-      for await (const chatEvent of streamChat(workspaceId, preguntaActual)) {
+      for await (const chatEvent of streamChat(workspaceId, sesion.clave, preguntaActual)) {
         if (chatEvent.event === "token") {
           updateExchange(index, (exchange) => ({
             ...exchange,
@@ -94,6 +78,10 @@ export function ChatView() {
         }
       }
     } catch (err) {
+      if (err instanceof AccesoDenegadoError) {
+        onAccesoDenegado();
+        return;
+      }
       updateExchange(index, (exchange) => ({
         ...exchange,
         estado: "error",
@@ -106,31 +94,7 @@ export function ChatView() {
 
   return (
     <div className="chat-view">
-      <div className="workspace-selector">
-        <label htmlFor="workspace">Negocio:</label>
-        {workspacesError !== null ? (
-          <span className="error-mensaje">{workspacesError}</span>
-        ) : workspaces === null ? (
-          <span className="cargando">Cargando negocios...</span>
-        ) : workspaces.length === 0 ? (
-          <span className="error-mensaje">No hay negocios configurados.</span>
-        ) : (
-          <select
-            id="workspace"
-            value={workspaceId}
-            onChange={(e) => setWorkspaceId(e.target.value)}
-            disabled={enviando}
-          >
-            {workspaces.map((workspace) => (
-              <option key={workspace.id} value={workspace.id}>
-                {workspace.nombre}
-              </option>
-            ))}
-          </select>
-        )}
-      </div>
-
-      <AdminPanel workspaceId={workspaceId} onWorkspaceCreated={handleWorkspaceCreated} />
+      <DocumentosPanel workspaceId={workspaceId} clave={sesion.clave} onAccesoDenegado={onAccesoDenegado} />
 
       <div className="exchanges">
         {exchanges.map((exchange, i) => (
@@ -161,9 +125,9 @@ export function ChatView() {
           value={pregunta}
           onChange={(e) => setPregunta(e.target.value)}
           placeholder="Escribe tu pregunta..."
-          disabled={enviando || workspaceId === ""}
+          disabled={enviando}
         />
-        <button type="submit" disabled={enviando || workspaceId === "" || pregunta.trim() === ""}>
+        <button type="submit" disabled={enviando || pregunta.trim() === ""}>
           Enviar
         </button>
       </form>

@@ -49,6 +49,15 @@ GEMINI_MODEL=gemini-3.5-flash-lite
 GEMINI_JUDGE_MODEL=gemma-4-31b-it
 EMBEDDINGS_MODEL=intfloat/multilingual-e5-base
 DATA_DIR=./data
+ADMIN_API_KEY=<una clave larga y aleatoria inventada por ti>
+```
+
+`ADMIN_API_KEY` es la clave de administración de la plataforma (crear
+negocios desde la interfaz). Si se deja vacía, la administración queda
+deshabilitada. Para generar una, por ejemplo:
+
+```powershell
+.\.venv\Scripts\python.exe -c "import secrets; print(secrets.token_urlsafe(32))"
 ```
 
 Si `DATA_DIR` es relativo, se resuelve siempre contra `backend/`,
@@ -88,6 +97,21 @@ No reindexes con `--force` mientras el backend está arrancado: Chroma no
 admite escrituras desde dos procesos a la vez. Detén el backend, indexa y
 vuelve a arrancarlo.
 
+## 5b. Claves de acceso de los negocios
+
+Cada negocio se usa con su propia clave: sin ella, la API responde 401 a
+su chat y a sus documentos, y la clave de un negocio no sirve para otro.
+Para los negocios existentes:
+
+```powershell
+.\.venv\Scripts\python.exe backend\scripts\claves.py --all
+```
+
+Muestra una clave por negocio **una sola vez** (en la base de datos solo
+se guarda su hash): cópialas en un lugar seguro. Volver a ejecutarlo
+genera claves nuevas e invalida las anteriores. Los negocios creados
+desde la vista de administración reciben su clave al crearse.
+
 ## 6. Arrancar el backend
 
 ```powershell
@@ -108,7 +132,9 @@ npm ci
 npm run dev
 ```
 
-Abre http://localhost:5173. El frontend llama a `http://localhost:8000`
+Abre http://localhost:5173: elige el negocio e introduce su clave (paso
+5b). Dentro solo existe ese negocio; "Salir" vuelve a la pantalla de
+acceso. "Administración de la plataforma" pide la `ADMIN_API_KEY`. El frontend llama a `http://localhost:8000`
 (fijo en `src/services/api.ts`) y el backend solo acepta CORS desde
 `http://localhost:5173`, así que hay que usar exactamente esos puertos.
 

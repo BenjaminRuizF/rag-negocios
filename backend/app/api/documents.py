@@ -5,6 +5,7 @@ from pathlib import Path
 from fastapi import APIRouter, Depends, File, HTTPException, UploadFile
 from pydantic import BaseModel
 
+from app.api.auth import require_workspace_access
 from app.api.deps import get_chunker, get_db_connection, get_embedder, get_vector_store
 from app.chunkers.paragraph import ParagraphChunker
 from app.core.config import WorkspaceNotFoundError, load_workspace_config, workspace_docs_dir
@@ -39,7 +40,7 @@ class DocumentOut(BaseModel):
     detalle_error: str | None
 
 
-@router.get("/workspaces/{workspace_id}/documents")
+@router.get("/workspaces/{workspace_id}/documents", dependencies=[Depends(require_workspace_access)])
 async def get_workspace_documents(
     workspace_id: str,
     conn: sqlite3.Connection = Depends(get_db_connection),
@@ -52,7 +53,9 @@ async def get_workspace_documents(
     return [DocumentOut(**record.__dict__) for record in list_documents(conn, workspace_id)]
 
 
-@router.post("/workspaces/{workspace_id}/documents", status_code=201)
+@router.post(
+    "/workspaces/{workspace_id}/documents", status_code=201, dependencies=[Depends(require_workspace_access)]
+)
 async def upload_document(
     workspace_id: str,
     file: UploadFile = File(...),
@@ -84,7 +87,11 @@ async def upload_document(
     return DocumentOut(**record.__dict__)
 
 
-@router.delete("/workspaces/{workspace_id}/documents/{document_id}", status_code=204)
+@router.delete(
+    "/workspaces/{workspace_id}/documents/{document_id}",
+    status_code=204,
+    dependencies=[Depends(require_workspace_access)],
+)
 async def remove_document(
     workspace_id: str,
     document_id: str,

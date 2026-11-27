@@ -4,7 +4,7 @@
 - **Rama:** `feature/acceso-por-negocio` (desde `master` `7e8bd25`). Se
   fusiona a `master` solo con la confirmación del usuario; si no se
   termina, `master` conserva la versión evaluada intacta.
-- **Commit:** (pendiente)
+- **Commit:** `a9c75e7` — Acceso por negocio: clave por workspace y clave de administrador
 
 ## Contexto
 

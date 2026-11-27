@@ -91,6 +91,36 @@ def test_upload_document_404_for_unknown_workspace(doc_upload_client):
     assert response.status_code == 404
 
 
+def test_get_document_content_returns_file_with_correct_type(doc_upload_client):
+    client, *_ = doc_upload_client
+    files = {"file": ("faq.md", b"# Horario\nAbrimos a las 9.", "text/markdown")}
+    client.post("/workspaces/gimnasio-demo/documents", files=files)
+
+    response = client.get("/workspaces/gimnasio-demo/documents/faq/contenido")
+
+    assert response.status_code == 200
+    assert response.headers["content-type"].startswith("text/markdown")
+    assert response.content == b"# Horario\nAbrimos a las 9."
+    # inline, not attachment: the frontend previews it, it must not force a download.
+    assert response.headers["content-disposition"].startswith("inline")
+
+
+def test_get_document_content_404_when_missing(doc_upload_client):
+    client, *_ = doc_upload_client
+
+    response = client.get("/workspaces/gimnasio-demo/documents/no-existe/contenido")
+
+    assert response.status_code == 404
+
+
+def test_get_document_content_404_for_unknown_workspace(doc_upload_client):
+    client, *_ = doc_upload_client
+
+    response = client.get("/workspaces/no-existe/documents/faq/contenido")
+
+    assert response.status_code == 404
+
+
 def test_delete_document_removes_file_db_row_and_vectors(doc_upload_client):
     client, root, conn, store = doc_upload_client
     files = {"file": ("faq.md", b"# Horario\nAbrimos a las 9.", "text/markdown")}

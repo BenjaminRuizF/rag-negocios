@@ -54,6 +54,7 @@ def _bearer(key: str) -> dict[str, str]:
     [
         ("get", "/workspaces/alfa-demo/config"),
         ("get", "/workspaces/alfa-demo/documents"),
+        ("get", "/workspaces/alfa-demo/documents/faq/contenido"),
         ("delete", "/workspaces/alfa-demo/documents/faq"),
         ("post", "/workspaces/alfa-demo/chat"),
     ],

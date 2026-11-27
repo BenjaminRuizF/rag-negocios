@@ -186,14 +186,15 @@ sección 15).
     comparación de K ni de tamaño de fragmento, ni el segundo proveedor.
     Tras medir `test`, cualquier ajuste nuevo debe declararse como
     posterior a la medición final.
+-   [x] Acceso por negocio y rediseño (rama `feature/acceso-por-negocio`,
+    fusionada en `master` el 27-11 tras la revisión visual del autor):
+    clave por workspace validada en backend y clave de administración
+    (`ADMIN_API_KEY`; claves con `backend/scripts/claves.py`), pantallas
+    de acceso y administración, chat con pestañas en la cabecera y panel
+    de fuente fijo, documentos con previsualización y subida con
+    progreso, y rechazo de subidas duplicadas o con nombre en uso. Es
+    posterior a la medición final y no toca el pipeline RAG: los
+    resultados de `test` (commit `631496b`) siguen siendo válidos.
 -   [ ] Entrega: revisión humana de `eval/revision_humana/dev_muestra.csv`
     y acuerdo con el juez (pendiente del autor), memoria, demo
     grabada y revisión final de la reproducibilidad
-
-**Rama `feature/acceso-por-negocio` (sin fusionar, `master` intacto):**
-control de acceso por clave y rediseño visual (login/admin en dos
-columnas, chat con panel de fuente fijo, documentos en tabla con
-previsualización y subida con progreso real). **Pendiente: revisión
-visual del autor** — verificado por el asistente en el navegador, pero
-el usuario aún no lo ha mirado en persona (ver
-`docs/planes/2026-11-27-rediseno-fase-2.md`).

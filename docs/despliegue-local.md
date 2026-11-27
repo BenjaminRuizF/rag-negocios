@@ -46,7 +46,7 @@ Copy-Item .env.example .env
 ```text
 GEMINI_API_KEY=<tu clave>
 GEMINI_MODEL=gemini-3.5-flash-lite
-GEMINI_JUDGE_MODEL=gemini-3.8-flash
+GEMINI_JUDGE_MODEL=gemma-4-31b-it
 EMBEDDINGS_MODEL=intfloat/multilingual-e5-base
 DATA_DIR=./data
 ```

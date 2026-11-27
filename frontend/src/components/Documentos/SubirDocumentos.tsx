@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { AccesoDenegadoError, uploadDocumentConProgreso } from "../../services/api";
+import { AccesoDenegadoError, DocumentoDuplicadoError, uploadDocumentConProgreso } from "../../services/api";
 import type { DocumentOut } from "../../services/types";
 
 interface SubirDocumentosProps {
@@ -12,7 +12,7 @@ interface SubirDocumentosProps {
 
 const EXTENSIONES_ADMITIDAS = [".pdf", ".docx", ".txt", ".md"];
 
-type EstadoSubida = "subiendo" | "indexando" | "indexado" | "error" | "rechazado";
+type EstadoSubida = "subiendo" | "indexando" | "indexado" | "duplicado" | "nombre_en_uso" | "error" | "rechazado";
 
 interface ItemSubida {
   id: string;
@@ -58,6 +58,15 @@ export function SubirDocumentos({ workspaceId, clave, onAccesoDenegado, onDocume
       .catch((err: unknown) => {
         if (err instanceof AccesoDenegadoError) {
           onAccesoDenegado();
+          return;
+        }
+        if (err instanceof DocumentoDuplicadoError) {
+          const enUso = err.codigo === "nombre_en_uso";
+          actualizarItem(id, {
+            estado: enUso ? "nombre_en_uso" : "duplicado",
+            progreso: 100,
+            mensaje: enUso ? err.message : `${err.message} No se ha vuelto a subir.`,
+          });
           return;
         }
         actualizarItem(id, { estado: "error", mensaje: err instanceof Error ? err.message : "No se pudo subir el documento." });
@@ -111,7 +120,9 @@ export function SubirDocumentos({ workspaceId, clave, onAccesoDenegado, onDocume
                 {item.estado === "subiendo" && <span>Subiendo, {item.progreso}%</span>}
                 {item.estado === "indexando" && <span>Indexando...</span>}
                 {item.estado === "indexado" && <span>✓ Indexado</span>}
-                {item.estado === "rechazado" && (
+                {item.estado === "duplicado" && <span className="subida-etiqueta-duplicado">Ya indexado</span>}
+                {item.estado === "nombre_en_uso" && <span className="subida-etiqueta-duplicado">Nombre en uso</span>}
+                {(item.estado === "rechazado" || item.estado === "duplicado" || item.estado === "nombre_en_uso") && (
                   <button type="button" onClick={() => quitar(item.id)}>
                     Quitar
                   </button>

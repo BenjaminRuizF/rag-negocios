@@ -95,33 +95,38 @@ button {
   color: var(--color-text);
 }
 
+/* Header: brand and "Salir" on the first row, the section tabs on the
+   second, sitting on the bottom edge so the active one joins the page. */
 .app-header {
   background: var(--color-navy);
   color: white;
+  padding: 0 1.5rem;
+}
+
+.app-header-fila {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 1rem 2rem;
+  padding: 0.75rem 0;
 }
 
 .btn-salir {
   background: none;
-  border: 1px solid rgba(255, 255, 255, 0.4);
+  border: 1px solid white;
   color: white;
-  padding: 0.5rem 1rem;
-  border-radius: var(--radius);
+  padding: 0.55rem 0.9rem;
+  border-radius: 4px;
   font-weight: var(--font-bold);
   cursor: pointer;
 }
 
 .btn-salir:hover {
-  background: rgba(255, 255, 255, 0.1);
+  background: white;
+  color: var(--color-navy);
 }
 
 .app-content {
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 1.75rem 1.5rem 3rem;
+  padding: 1.75rem 1.5rem 2rem;
 }
 
 /* Acceso y administración: layout de dos columnas */
@@ -550,29 +555,29 @@ button[type="submit"]:disabled,
 .pestanas {
   display: flex;
   gap: 0.25rem;
-  background: var(--color-navy);
-  padding: 0 2rem;
 }
 
 .pestanas button {
-  padding: 0.85rem 1.1rem;
+  padding: 0.75rem 1.5rem;
   border: none;
   background: none;
-  color: rgba(255, 255, 255, 0.7);
+  color: white;
   font-size: 0.92rem;
   font-weight: var(--font-bold);
   cursor: pointer;
-  border-bottom: 3px solid transparent;
+  border-radius: 8px 8px 0 0;
 }
 
+/* The active tab takes the page background, so it reads as the top of
+   the content below (navy text: white on the light background was
+   invisible). */
 .pestanas button.activa {
-  color: white;
+  color: var(--color-navy);
   background: var(--color-bg);
-  border-radius: var(--radius) var(--radius) 0 0;
 }
 
 .pestanas button:hover:not(.activa) {
-  color: white;
+  background: rgba(255, 255, 255, 0.1);
 }
 
 /* Chat */
@@ -736,16 +741,43 @@ button[type="submit"]:disabled,
   background: var(--color-surface);
 }
 
+/* Focus: only the accent glow, no navy border line. */
 .chat-form input:focus {
   outline: none;
-  border-color: var(--color-primary);
+  border-color: var(--color-accent);
   box-shadow: 0 0 0 3px var(--color-primary-soft);
+}
+
+/* Send button exactly like the access screen's "Entrar": secondary colour
+   with navy text, full colour also when disabled. */
+.chat-form button {
+  background: var(--color-accent);
+  color: var(--color-navy);
+}
+
+.chat-form button:hover {
+  background: #f2d466;
+}
+
+.chat-form button:disabled {
+  background: var(--color-accent);
+  opacity: 1;
 }
 
 /* Panel de fuente (fijo a la derecha del chat) */
 
+/* About a third of the width (as in the reference), within sane bounds.
+   Sticky: it stays in view while the conversation scrolls, and a long
+   fragment scrolls inside the panel instead of stretching the page. */
 .fuente-panel {
-  flex: 0 0 340px;
+  flex: 0 0 32%;
+  min-width: 320px;
+  max-width: 560px;
+  position: sticky;
+  top: 1rem;
+  max-height: calc(100vh - 2rem);
+  display: flex;
+  flex-direction: column;
   background: var(--color-surface);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow);
@@ -757,6 +789,11 @@ button[type="submit"]:disabled,
   box-shadow: none;
   padding: 2.5rem 1.5rem;
   text-align: center;
+  align-items: center;
+}
+
+.fuente-panel-header {
+  flex-shrink: 0;
 }
 
 .fuente-panel-icono {
@@ -785,6 +822,9 @@ button[type="submit"]:disabled,
 
 .fuente-panel-cuerpo {
   padding: 1rem 1.2rem;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
 }
 
 .fragmento-origen {
@@ -858,6 +898,7 @@ button[type="submit"]:disabled,
 .tabla-documentos td {
   padding: 0.75rem 0.9rem;
   border-bottom: 1px solid var(--color-border);
+  vertical-align: middle;
 }
 
 .formato-insignia {
@@ -918,10 +959,14 @@ button[type="submit"]:disabled,
   content: "✓ ";
 }
 
+/* Stays a normal table cell (display: flex here broke the row: the cell
+   lost its height and bottom border alignment with the other columns). */
 .acciones {
-  display: flex;
-  gap: 1rem;
   white-space: nowrap;
+}
+
+.acciones > button + button {
+  margin-left: 1rem;
 }
 
 /* Documentos: maestro-detalle */
@@ -1067,9 +1112,23 @@ button[type="submit"]:disabled,
   padding: 0.85rem 1rem;
 }
 
-.subida-rechazado {
+.lista-subidas li.subida-rechazado,
+.lista-subidas li.subida-duplicado,
+.lista-subidas li.subida-nombre_en_uso {
   background: var(--color-danger-soft);
   border-color: #e0a0a0;
+}
+
+/* "Ya indexado": the duplicate upload is flagged in red, not with a tick. */
+.subida-etiqueta-duplicado {
+  margin-left: auto;
+  margin-right: 1rem;
+  color: var(--color-danger);
+  font-weight: var(--font-bold);
+}
+
+.subida-etiqueta-duplicado::before {
+  content: "⚠ ";
 }
 
 .subida-cabecera {

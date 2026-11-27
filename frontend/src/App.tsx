@@ -3,7 +3,7 @@ import { AdminView } from "./components/Admin/AdminView";
 import { EntradaView } from "./components/Acceso/EntradaView";
 import { ChatView } from "./components/Chat/ChatView";
 import { Logo } from "./components/Logo";
-import type { Sesion } from "./services/types";
+import type { Pestana, Sesion } from "./services/types";
 import "./App.css";
 
 const SESION_KEY = "rag-negocios.sesion";
@@ -32,11 +32,13 @@ function App() {
   const [sesion, setSesion] = useState<Sesion | null>(leerSesion);
   const [administrando, setAdministrando] = useState(false);
   const [aviso, setAviso] = useState<string | null>(null);
+  const [pestana, setPestana] = useState<Pestana>("chat");
 
   function entrar(nueva: Sesion) {
     guardarSesion(nueva);
     setSesion(nueva);
     setAviso(null);
+    setPestana("chat");
   }
 
   function salir(mensaje: string | null = null) {
@@ -56,13 +58,28 @@ function App() {
   return (
     <div className="app-shell">
       <header className="app-header">
-        <div className="marca">
-          <Logo />
-          <h1>{sesion.workspace.nombre}</h1>
+        <div className="app-header-fila">
+          <div className="marca">
+            <Logo />
+            <h1>{sesion.workspace.nombre}</h1>
+          </div>
+          <button type="button" className="btn-salir" onClick={() => salir()}>
+            Salir
+          </button>
         </div>
-        <button type="button" className="btn-salir" onClick={() => salir()}>
-          Salir
-        </button>
+        <nav className="pestanas" aria-label="Secciones del negocio">
+          {(["chat", "documentos"] as const).map((p) => (
+            <button
+              key={p}
+              type="button"
+              className={pestana === p ? "activa" : ""}
+              aria-current={pestana === p ? "page" : undefined}
+              onClick={() => setPestana(p)}
+            >
+              {p === "chat" ? "Chat" : "Documentos"}
+            </button>
+          ))}
+        </nav>
       </header>
       <div className="app-content">
         {aviso !== null && <p className="error-mensaje aviso-sesion">{aviso}</p>}
@@ -70,6 +87,8 @@ function App() {
           key={sesion.workspace.id}
           sesion={sesion}
           onAccesoDenegado={() => salir("La clave de acceso ya no es válida. Vuelve a entrar.")}
+          pestana={pestana}
+          onCambiarPestana={setPestana}
         />
       </div>
     </div>

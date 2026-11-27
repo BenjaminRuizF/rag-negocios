@@ -38,6 +38,32 @@ def get_document(conn: sqlite3.Connection, workspace_id: str, document_id: str) 
     return _row_to_record(row) if row is not None else None
 
 
+def find_document_by_id_ignoring_case(
+    conn: sqlite3.Connection, workspace_id: str, document_id: str
+) -> DocumentRecord | None:
+    """A document of this workspace whose id matches ignoring case: on a
+    case-insensitive filesystem (Windows), "Hola" and "hola" would share
+    the same files on disk."""
+    row = conn.execute(
+        "SELECT * FROM documentos WHERE workspace_id = ? AND lower(id) = lower(?) LIMIT 1",
+        (workspace_id, document_id),
+    ).fetchone()
+    return _row_to_record(row) if row is not None else None
+
+
+def find_indexed_document_by_hash(
+    conn: sqlite3.Connection, workspace_id: str, content_hash: str
+) -> DocumentRecord | None:
+    """An INDEXED document of this workspace with exactly this content, if
+    any. Scoped to the workspace: the same file in another business is not
+    a duplicate."""
+    row = conn.execute(
+        "SELECT * FROM documentos WHERE workspace_id = ? AND hash = ? AND estado = 'INDEXED' ORDER BY nombre LIMIT 1",
+        (workspace_id, content_hash),
+    ).fetchone()
+    return _row_to_record(row) if row is not None else None
+
+
 def upsert_document(conn: sqlite3.Connection, record: DocumentRecord) -> None:
     conn.execute(
         """

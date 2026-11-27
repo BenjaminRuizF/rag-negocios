@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { AccesoDenegadoError, listDocuments, streamChat } from "../../services/api";
-import type { Afirmacion, Fragmento, MetricsPayload, Sesion } from "../../services/types";
+import type { Afirmacion, Fragmento, MetricsPayload, Pestana, Sesion } from "../../services/types";
 import { DocumentosPanel } from "../Documentos/DocumentosPanel";
 import { FuentePanel } from "../Sources/FuentePanel";
 import { SourcesPanel } from "../Sources/SourcesPanel";
@@ -20,6 +20,9 @@ interface Exchange {
 interface ChatViewProps {
   sesion: Sesion;
   onAccesoDenegado: () => void;
+  /** The tabs live in the app header; this view only renders the active one. */
+  pestana: Pestana;
+  onCambiarPestana: (pestana: Pestana) => void;
 }
 
 const PREGUNTAS_EJEMPLO = [
@@ -28,11 +31,8 @@ const PREGUNTAS_EJEMPLO = [
   "¿Puedo cancelar o cambiar mi plan?",
 ];
 
-type Pestana = "chat" | "documentos";
-
-export function ChatView({ sesion, onAccesoDenegado }: ChatViewProps) {
+export function ChatView({ sesion, onAccesoDenegado, pestana, onCambiarPestana }: ChatViewProps) {
   const workspaceId = sesion.workspace.id;
-  const [pestana, setPestana] = useState<Pestana>("chat");
   const [pregunta, setPregunta] = useState("");
   const [exchanges, setExchanges] = useState<Exchange[]>([]);
   const [enviando, setEnviando] = useState(false);
@@ -116,26 +116,13 @@ export function ChatView({ sesion, onAccesoDenegado }: ChatViewProps) {
 
   function abrirDocumento(fichero: string) {
     setDocumentoAAbrir(fichero);
-    setPestana("documentos");
+    onCambiarPestana("documentos");
   }
 
   const onDocumentoAbierto = useCallback(() => setDocumentoAAbrir(null), []);
 
   return (
     <div className="chat-view">
-      <nav className="pestanas">
-        <button type="button" className={pestana === "chat" ? "activa" : ""} onClick={() => setPestana("chat")}>
-          Chat
-        </button>
-        <button
-          type="button"
-          className={pestana === "documentos" ? "activa" : ""}
-          onClick={() => setPestana("documentos")}
-        >
-          Documentos
-        </button>
-      </nav>
-
       {pestana === "documentos" ? (
         <DocumentosPanel
           workspaceId={workspaceId}

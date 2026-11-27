@@ -10,6 +10,29 @@ export class AccesoDenegadoError extends Error {
   }
 }
 
+/** The upload conflicts with an existing document of this business (409):
+ * nothing was saved or indexed. `codigo` is "duplicado" (same content
+ * already indexed) or "nombre_en_uso" (same name in another format). */
+export class DocumentoDuplicadoError extends Error {
+  codigo: string;
+
+  constructor(message: string, codigo: string) {
+    super(message);
+    this.name = "DocumentoDuplicadoError";
+    this.codigo = codigo;
+  }
+}
+
+/** FastAPI `detail`: a plain string, or {codigo, mensaje} for upload conflicts. */
+function leerDetalle(detail: unknown, fallback: string): { mensaje: string; codigo: string | null } {
+  if (typeof detail === "string") return { mensaje: detail, codigo: null };
+  if (detail && typeof detail === "object" && "mensaje" in detail) {
+    const d = detail as { mensaje: unknown; codigo?: unknown };
+    return { mensaje: String(d.mensaje), codigo: typeof d.codigo === "string" ? d.codigo : null };
+  }
+  return { mensaje: fallback, codigo: null };
+}
+
 function authHeaders(clave: string): Record<string, string> {
   return { Authorization: `Bearer ${clave}` };
 }
@@ -21,7 +44,7 @@ function workspaceUrl(workspaceId: string, path: string): string {
 async function readErrorDetail(response: Response, fallback: string): Promise<string> {
   try {
     const body = await response.json();
-    return typeof body.detail === "string" ? body.detail : fallback;
+    return leerDetalle(body.detail, fallback).mensaje;
   } catch {
     return fallback;
   }
@@ -167,11 +190,17 @@ export function uploadDocumentConProgreso(
         return;
       }
       if (xhr.status < 200 || xhr.status >= 300) {
+        let detalle = { mensaje: "No se pudo subir el documento.", codigo: null as string | null };
         try {
-          reject(new Error(JSON.parse(xhr.responseText).detail ?? "No se pudo subir el documento."));
+          detalle = leerDetalle(JSON.parse(xhr.responseText).detail, detalle.mensaje);
         } catch {
-          reject(new Error("No se pudo subir el documento."));
+          // Keep the generic message.
         }
+        reject(
+          xhr.status === 409
+            ? new DocumentoDuplicadoError(detalle.mensaje, detalle.codigo ?? "duplicado")
+            : new Error(detalle.mensaje),
+        );
         return;
       }
       resolve(JSON.parse(xhr.responseText));

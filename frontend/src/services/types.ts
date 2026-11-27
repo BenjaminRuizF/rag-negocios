@@ -8,6 +8,8 @@ export interface WorkspaceCreado extends Workspace {
   clave: string;
 }
 
+export type Pestana = "chat" | "documentos";
+
 export interface Sesion {
   workspace: Workspace;
   clave: string;

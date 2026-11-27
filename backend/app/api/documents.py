@@ -1,4 +1,5 @@
 import asyncio
+import hashlib
 import sqlite3
 from pathlib import Path
 
@@ -13,7 +14,14 @@ from app.core.config import WorkspaceNotFoundError, load_workspace_config, works
 from app.core.interfaces.embedder import Embedder
 from app.core.interfaces.loader import LoaderError
 from app.rag.ingestion import ingest_document
-from app.services.documents import EstadoDocumento, delete_document, get_document, list_documents
+from app.services.documents import (
+    EstadoDocumento,
+    delete_document,
+    find_document_by_id_ignoring_case,
+    find_indexed_document_by_hash,
+    get_document,
+    list_documents,
+)
 from app.stores.chroma import ChromaVectorStore
 
 router = APIRouter()
@@ -35,6 +43,13 @@ def _nombre_seguro(filename: str | None) -> str:
     if not name or Path(name).suffix.lower() not in _EXTENSIONES_ADMITIDAS:
         raise ValueError("Formato de fichero no admitido")
     return name
+
+
+def _conflict(codigo: str, mensaje: str) -> HTTPException:
+    """409 for uploads that would duplicate or replace an existing document;
+    `codigo` lets the client tell the cases apart ("duplicado" or
+    "nombre_en_uso")."""
+    return HTTPException(status_code=409, detail={"codigo": codigo, "mensaje": mensaje})
 
 
 class DocumentOut(BaseModel):
@@ -105,12 +120,34 @@ async def upload_document(
 
     try:
         filename = _nombre_seguro(file.filename)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+    # Same content already indexed in this business (under this or another
+    # name, e.g. "x (1).pdf"): reject before touching disk, SQLite or Chroma.
+    contents = await file.read()
+    duplicate = find_indexed_document_by_hash(conn, workspace_id, hashlib.sha256(contents).hexdigest())
+    if duplicate is not None:
+        raise _conflict("duplicado", f"Este documento ya está indexado como «{duplicate.nombre}».")
+
+    # The document id is the filename without extension (same convention as
+    # ingest.py), so "hola.txt" would silently replace "hola.pdf" and orphan
+    # its file. Same name with the same extension is a new version (reindex).
+    # Compared ignoring case: "Hola.md" would overwrite "hola.md" on disk.
+    document_id = Path(filename).stem
+    same_id = find_document_by_id_ignoring_case(conn, workspace_id, document_id)
+    if same_id is not None and same_id.nombre != filename:
+        raise _conflict(
+            "nombre_en_uso",
+            f"Ya existe «{same_id.nombre}» con el mismo nombre. Bórralo o renombra el nuevo fichero antes de subirlo.",
+        )
+
+    try:
         docs_dir = workspace_docs_dir(workspace_id)
         docs_dir.mkdir(parents=True, exist_ok=True)
         destination = docs_dir / filename
-        destination.write_bytes(await file.read())
+        destination.write_bytes(contents)
 
-        document_id = destination.stem
         await asyncio.to_thread(
             ingest_document, workspace_id, document_id, destination, chunker, embedder, vector_store, conn
         )

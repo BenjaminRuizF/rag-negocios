@@ -195,6 +195,8 @@ sección 15).
     progreso, y rechazo de subidas duplicadas o con nombre en uso. Es
     posterior a la medición final y no toca el pipeline RAG: los
     resultados de `test` (commit `631496b`) siguen siendo válidos.
--   [ ] Entrega: revisión humana de `eval/revision_humana/dev_muestra.csv`
-    y acuerdo con el juez (pendiente del autor), memoria, demo
-    grabada y revisión final de la reproducibilidad
+-   [x] Revisión humana del juez (29-11): el autor revisó a ciegas 20
+    respuestas de `dev`; acuerdo 13/13 en exactitud y 16/16 en dato
+    inventado (`docs/planes/2026-11-25-modelo-juez.md`).
+-   [ ] Entrega: memoria, demo grabada y revisión final de la
+    reproducibilidad

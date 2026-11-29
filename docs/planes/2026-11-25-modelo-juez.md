@@ -92,6 +92,39 @@ Punto 8 del diseño, implementado sin gastar cuota:
   veredicto, ida y vuelta del CSV, cálculo del acuerdo); suite 161 en
   verde.
 
+## Resultado de la revisión humana (29-11)
+
+El autor del TFM revisó a ciegas las 20 respuestas de
+`eval/revision_humana/dev_muestra.csv` (paquete con la muestra, los
+documentos y las instrucciones, sin veredictos del juez). Se comparó con
+los veredictos del juez `gemma-4-31b-it` sobre `dev`
+(`eval/results/dev_20261126T163308Z.json`):
+
+| Criterio | Acuerdo juez-humano |
+|---|---|
+| Exactitud (preguntas con respuesta) | **13/13 (100 %)** |
+| Dato inventado | **16/16 (100 %)** |
+
+- Coinciden en los dos casos parciales, los no triviales: `aca-s08`
+  (omite que la congelación solo se concede por motivo médico) y
+  `gym-c04` (no dice cuál de las dos gestiones es más rápida).
+- Fuera del cálculo: 3 abstenciones con veredicto determinista
+  (`aca-n04`, `aca-n05`, `gym-n01`) y `gym-s04` (el juez dio
+  `unavailable`).
+- **Corrección de la métrica, hecha después de ver el resultado y
+  declarada aquí:** la primera versión de `agreement()` comparaba la
+  exactitud también en las preguntas sin respuesta. Daba 15/16 (93,8 %)
+  con un "desacuerdo" en `aca-n02`, donde el juez escribió `correcta`
+  en lugar de `no_aplica`, e inflaba el acuerdo con los `no_aplica`
+  coincidentes. La exactitud no se aplica a esas preguntas (el resumen
+  del juez ya las excluía), así que ahora solo se compara en las
+  respondibles.
+- **Limitaciones:** muestra pequeña (13-16 casos); ninguna respuesta de
+  la muestra inventa datos ni es incorrecta, así que el acuerdo en
+  "dato inventado" solo muestra que el juez no da falsas alarmas, no que
+  detecte bien una invención, y el de exactitud se mide sobre "correcta"
+  y "parcial".
+
 ## Fuera de alcance
 
 - Medición final sobre `test` (siguiente bloque, tras congelar la

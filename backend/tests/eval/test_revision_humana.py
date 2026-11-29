@@ -67,22 +67,25 @@ def test_sheet_round_trips_through_csv(tmp_path):
 
 def test_agreement_counts_only_real_judge_verdicts():
     sheet = [
-        {"id": "a", "workspace": "w", "humano_exactitud": "correcta", "humano_inventa_dato": "no"},
-        {"id": "b", "workspace": "w", "humano_exactitud": "parcial", "humano_inventa_dato": "sí"},
-        {"id": "c", "workspace": "w", "humano_exactitud": "correcta", "humano_inventa_dato": "no"},
-        {"id": "d", "workspace": "w", "humano_exactitud": "", "humano_inventa_dato": ""},
+        {"id": "a", "workspace": "w", "tipo": "simple", "humano_exactitud": "correcta", "humano_inventa_dato": "no"},
+        {"id": "b", "workspace": "w", "tipo": "combinada", "humano_exactitud": "parcial", "humano_inventa_dato": "sí"},
+        {"id": "c", "workspace": "w", "tipo": "simple", "humano_exactitud": "correcta", "humano_inventa_dato": "no"},
+        {"id": "d", "workspace": "w", "tipo": "simple", "humano_exactitud": "", "humano_inventa_dato": ""},
+        # Unanswerable: accuracy does not apply, even if the judge wrote a label.
+        {"id": "e", "workspace": "w", "tipo": "sin_respuesta", "humano_exactitud": "no_aplica", "humano_inventa_dato": "no"},
     ]
     judged = [
         {"id": "a", "workspace_id": "w", "juez": "m", "exactitud": "correcta", "inventa_dato": False},
         {"id": "b", "workspace_id": "w", "juez": "m", "exactitud": "correcta", "inventa_dato": True},
         {"id": "c", "workspace_id": "w", "juez": "determinista", "exactitud": "incorrecta", "inventa_dato": False},
         {"id": "d", "workspace_id": "w", "juez": "m", "exactitud": "correcta", "inventa_dato": False},
+        {"id": "e", "workspace_id": "w", "juez": "m", "exactitud": "correcta", "inventa_dato": False},
     ]
 
     result = rh.agreement(sheet, judged)
 
     assert result["n_exactitud"] == 2
     assert result["acuerdo_exactitud"] == 0.5
-    assert result["n_inventa_dato"] == 2
+    assert result["n_inventa_dato"] == 3
     assert result["acuerdo_inventa_dato"] == 1.0
     assert result["desacuerdos_exactitud"] == [{"id": "b", "humano": "parcial", "juez": "correcta"}]

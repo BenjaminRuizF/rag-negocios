@@ -105,7 +105,10 @@ def agreement(sheet: list[dict], judged: list[dict]) -> dict:
 
     Only rows with both a human answer and a real judge verdict count
     (deterministic verdicts for abstentions and judge errors are left out:
-    there is nothing to agree on).
+    there is nothing to agree on). Accuracy is compared only on answerable
+    questions: on unanswerable ones it does not apply, and counting their
+    "no_aplica" would inflate the agreement (or count as a disagreement a
+    judge that wrote another label where none applies).
     """
     verdicts = {(r["workspace_id"], r["id"]): r for r in judged if r.get("juez") not in (None, "error", "no_evaluado", "determinista")}
     exact, invented = [], []
@@ -115,7 +118,7 @@ def agreement(sheet: list[dict], judged: list[dict]) -> dict:
         if verdict is None:
             continue
         human_exact = row["humano_exactitud"].strip().lower()
-        if human_exact:
+        if human_exact and row.get("tipo") != "sin_respuesta":
             exact.append(human_exact == verdict["exactitud"])
             if human_exact != verdict["exactitud"]:
                 disagreements.append({"id": row["id"], "humano": human_exact, "juez": verdict["exactitud"]})

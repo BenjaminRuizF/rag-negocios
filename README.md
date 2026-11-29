@@ -13,6 +13,15 @@ servir a distintos negocios mediante una arquitectura modular,
 proporcionando respuestas fiables, citadas y verificables,
 independientemente del proveedor de modelos de lenguaje?
 
+## Entrega
+
+| Recurso | Enlace |
+|---|---|
+| Presentación | [`docs/presentacion-tfm.pptx`](docs/presentacion-tfm.pptx) |
+| Vídeo de la demo | _[pendiente de añadir el enlace]_ |
+| Despliegue | No hay despliegue público: se ejecuta en local ([puesta en marcha](#puesta-en-marcha) y guía de Windows en [`docs/despliegue-local.md`](docs/despliegue-local.md)) |
+| Usuario y contraseña de prueba | Acceso con la clave de cada negocio, generada en local ([cómo obtenerla](#usuario-y-contraseña-de-prueba)) |
+
 ## Estado
 
 | Bloque | Estado |

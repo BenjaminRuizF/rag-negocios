@@ -17,8 +17,8 @@ independientemente del proveedor de modelos de lenguaje?
 
 | Recurso | Enlace |
 |---|---|
-| Presentación | [`docs/presentacion-tfm.pptx`](docs/presentacion-tfm.pptx) |
-| Vídeo de la demo | _[pendiente de añadir el enlace]_ |
+| Presentación | [Google Slides](https://docs.google.com/presentation/d/14dRtx8bWR9LWhd28drBTwPt5Lql36gvM/edit?usp=sharing) · copia en el repositorio: [`docs/presentacion-tfm.pptx`](docs/presentacion-tfm.pptx) |
+| Vídeo de la demo | [Google Drive](https://drive.google.com/file/d/1YguzhXTp2R7anwix6XGM-Jr1DK1PK_o2/view) |
 | Despliegue | No hay despliegue público: se ejecuta en local ([puesta en marcha](#puesta-en-marcha) y guía de Windows en [`docs/despliegue-local.md`](docs/despliegue-local.md)) |
 | Usuario y contraseña de prueba | Acceso con la clave de cada negocio, generada en local ([cómo obtenerla](#usuario-y-contraseña-de-prueba)) |
 

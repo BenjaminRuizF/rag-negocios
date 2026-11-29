@@ -71,19 +71,45 @@ en [`docs/despliegue-local.md`](docs/despliegue-local.md). En Linux/macOS:
 ```bash
 python -m venv .venv && source .venv/bin/activate
 pip install -r backend/requirements.lock --extra-index-url https://download.pytorch.org/whl/cpu
-cp .env.example .env        # y rellena GEMINI_API_KEY, GEMINI_MODEL, GEMINI_JUDGE_MODEL y ADMIN_API_KEY
+cp .env.example .env        # y rellena GEMINI_API_KEY y ADMIN_API_KEY
 ```
 
+Todos los comandos se lanzan desde la raíz del repositorio:
+
 ```bash
-cd backend && pytest                          # tests (sin red)
+(cd backend && pytest)                        # tests (sin red)
 python backend/scripts/ingest.py --all        # indexar todos los negocios
 python backend/scripts/claves.py --all        # claves de acceso de cada negocio (se muestran una vez)
-cd backend && uvicorn app.main:app --reload   # API en http://localhost:8000
-cd frontend && npm ci && npm run dev          # interfaz en http://localhost:5173
+(cd backend && uvicorn app.main:app --reload) # API en http://localhost:8000
+```
+
+Y en otra terminal, también desde la raíz:
+
+```bash
+(cd frontend && npm ci && npm run dev)        # interfaz en http://localhost:5173
 ```
 
 El frontend llama a `http://localhost:8000` y el backend solo admite
 CORS desde `http://localhost:5173`: hay que usar esos puertos.
+
+**Despliegue:** no hay despliegue público. El proyecto se ejecuta en
+local siguiendo estos pasos (o la guía de Windows), porque necesita una
+clave de Gemini propia y el modelo de embeddings se ejecuta en la propia
+máquina.
+
+### Usuario y contraseña de prueba
+
+No hay usuarios con contraseña: se entra eligiendo un negocio y
+escribiendo su **clave de acceso**. Por seguridad no se publican claves
+en el repositorio; se generan en local:
+
+1. `python backend/scripts/claves.py --all` muestra una clave por
+   negocio (`gimnasio-demo`, `academia-demo`, `fisioterapia-demo`).
+   Solo se muestran una vez; si se pierden, se vuelve a ejecutar y las
+   anteriores dejan de valer.
+2. En http://localhost:5173 se elige el negocio y se pega su clave.
+3. La vista "Administración de la plataforma" pide la `ADMIN_API_KEY`
+   que hayas puesto en `.env`.
 
 Los secretos van solo en `.env` (excluido del repositorio). El índice
 (Chroma y SQLite) se genera en `backend/data/`, también excluido, y se

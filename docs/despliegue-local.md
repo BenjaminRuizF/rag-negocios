@@ -25,8 +25,23 @@ Linux/macOS los equivalentes están en la sección "Comandos" de
 
 ## 2. Entorno de Python y dependencias
 
+Crea el entorno con el Python instalado. Si lo instalaste con `winget`
+como en el paso 1:
+
 ```powershell
 & "$env:LOCALAPPDATA\Programs\Python\Python312\python.exe" -m venv .venv
+```
+
+Si lo tienes instalado de otra forma, usa el lanzador `py` con tu versión
+(3.11 o superior; por ejemplo, `py -3.11` si tienes la 3.11):
+
+```powershell
+py -3.12 -m venv .venv
+```
+
+Después, instala las dependencias:
+
+```powershell
 .\.venv\Scripts\python.exe -m pip install --upgrade pip
 .\.venv\Scripts\python.exe -m pip install -r backend\requirements.lock --extra-index-url https://download.pytorch.org/whl/cpu
 ```
@@ -36,8 +51,9 @@ que solo está en el índice de PyTorch.
 
 ## 3. Fichero `.env`
 
-Copia la plantilla y rellena la clave a mano (nunca se sube al
-repositorio: está en `.gitignore`):
+Copia la plantilla y rellena a mano `GEMINI_API_KEY` y `ADMIN_API_KEY`;
+el resto ya viene con su valor (`.env` nunca se sube al repositorio: está
+en `.gitignore`):
 
 ```powershell
 Copy-Item .env.example .env
@@ -73,7 +89,7 @@ cd backend
 cd ..
 ```
 
-Resultado esperado: todos en verde (95 el 25-11-2026). El test
+Resultado esperado: todos en verde (209 el 29-11-2026). El test
 `test_real_model_embedding_dimension_is_768` descarga el modelo de
 embeddings si no está en caché.
 
@@ -88,8 +104,8 @@ Se puede lanzar desde cualquier carpeta. Otras opciones:
 `--force` para reindexar aunque los ficheros no hayan cambiado (necesario
 si se cambian `tamano_fragmento` o `solape` en el `config.yaml`).
 
-Cada fichero debe aparecer con su número de fragmentos (13 en
-`gimnasio-demo` y 12 en `academia-demo` el 25-11-2026). Si se repite sin
+Cada fichero debe aparecer con su número de fragmentos (en total, 13 en
+`gimnasio-demo`, 12 en `academia-demo` y 17 en `fisioterapia-demo`). Si se repite sin
 cambios, sale "sin cambios (omitido)". Termina con código 1 si algún
 fichero falla. Para reindexar desde cero, borra `backend\data\`.
 
@@ -97,7 +113,7 @@ No reindexes con `--force` mientras el backend está arrancado: Chroma no
 admite escrituras desde dos procesos a la vez. Detén el backend, indexa y
 vuelve a arrancarlo.
 
-## 5b. Claves de acceso de los negocios
+## 5b. Claves de acceso de los negocios (usuario de prueba)
 
 Cada negocio se usa con su propia clave: sin ella, la API responde 401 a
 su chat y a sus documentos, y la clave de un negocio no sirve para otro.
@@ -137,13 +153,6 @@ Abre http://localhost:5173: elige el negocio e introduce su clave (paso
 acceso. "Administración de la plataforma" pide la `ADMIN_API_KEY`. El frontend llama a `http://localhost:8000`
 (fijo en `src/services/api.ts`) y el backend solo acepta CORS desde
 `http://localhost:5173`, así que hay que usar exactamente esos puertos.
-
-En el panel de navegador de Claude Code, `.claude/launch.json` define las
-configuraciones `backend` y `frontend` para arrancar ambos, con
-`autoPort: false`: si 8000 o 5173 ya están ocupados (por ejemplo, porque
-ya los has arrancado tú desde una terminal), fallan en vez de moverse a
-otro puerto donde no funcionarían juntos. En ese caso usa los que ya
-están en marcha.
 
 ## 8. Evaluación (opcional; hace llamadas reales a Gemini)
 

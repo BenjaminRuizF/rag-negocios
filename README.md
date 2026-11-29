@@ -24,7 +24,7 @@ independientemente del proveedor de modelos de lenguaje?
 | Evaluación reproducible (`eval/run_eval.py`) con modelo juez | Hecho |
 | Tercer negocio y prueba de apertura | Hecho ([`docs/apertura.md`](docs/apertura.md)) |
 | Medición final sobre el conjunto `test` | Hecho ([resultados](#resultados)) |
-| Revisión humana de una muestra frente al juez | Pendiente ([`eval/revision_humana/`](eval/revision_humana/)) |
+| Revisión humana de una muestra frente al juez | Hecho: acuerdo 13/13 en exactitud y 16/16 en dato inventado ([plan](docs/planes/2026-11-25-modelo-juez.md#resultado-de-la-revisión-humana-29-11)) |
 | Segundo proveedor LLM | Pospuesto (SDD v2.2) |
 
 ## Cómo funciona
@@ -209,8 +209,11 @@ Análisis completo y fallos clasificados en
 - El juez es Gemma 4 31B, no un modelo de Gemini como dice el SDD 12.3:
   el candidato de Gemini solo admitía 20 peticiones al día. Al ser de otra
   familia evita el sesgo de autoevaluación, pero es una desviación
-  declarada ([`docs/proveedores.md`](docs/proveedores.md)). La revisión
-  humana que debe contrastarlo está pendiente.
+  declarada ([`docs/proveedores.md`](docs/proveedores.md)). Una revisión
+  humana a ciegas de 20 respuestas de `dev` coincidió con él en 13/13
+  casos de exactitud y 16/16 de dato inventado, pero la muestra es
+  pequeña y no contenía invenciones: muestra que el juez no da falsas
+  alarmas, no que detecte bien una invención.
 - Las preguntas que combinan varios documentos son el punto débil
   (38 % de exactitud en `test`).
 - El streaming al cliente se simula troceando la respuesta ya validada;

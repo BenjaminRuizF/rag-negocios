@@ -167,6 +167,21 @@ Necesita el índice del paso 5. Las respuestas se cachean en
 
 ## Problemas conocidos
 
+- **La lista de negocios sale vacía en la pantalla de acceso:** el
+  frontend se abrió antes de que el backend estuviera listo. Arranca
+  primero el backend (paso 6), espera a "Application startup complete" y
+  recarga la página.
+- **La primera pregunta tarda varios segundos:** el backend carga el
+  modelo de embeddings en la primera consulta (y lo descarga si no está
+  en caché). Las siguientes son rápidas.
+- **El chat responde "No se pudo procesar la respuesta del asistente." a
+  cualquier pregunta:** revisa `GEMINI_API_KEY` en `.env`. Gemini
+  devuelve una clave no válida como petición incorrecta (400), y el
+  adaptador la trata como error de formato. Tras corregir la clave,
+  reinicia el backend.
+- Aviso de `huggingface_hub` pidiendo un `HF_TOKEN`: inofensivo; el
+  modelo de embeddings es público y se descarga sin token.
+
 - Aviso de `huggingface_hub` sobre symlinks en Windows: inofensivo (la
   caché ocupa algo más). Se silencia con `HF_HUB_DISABLE_SYMLINKS_WARNING=1`.
 - `python` en la terminal abre la Microsoft Store si no se ha añadido

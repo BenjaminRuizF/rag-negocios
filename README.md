@@ -83,6 +83,17 @@ pip install -r backend/requirements.lock --extra-index-url https://download.pyto
 cp .env.example .env        # y rellena GEMINI_API_KEY y ADMIN_API_KEY
 ```
 
+En `.env` solo hay que rellenar dos valores; el resto ya viene puesto:
+
+- **`GEMINI_API_KEY`:** clave propia de Gemini, gratuita. Se obtiene en
+  [aistudio.google.com](https://aistudio.google.com) entrando con una
+  cuenta de Google → *Get API key* → *Create API key*.
+- **`ADMIN_API_KEY`:** clave de administración de la plataforma. **No te
+  la da nadie: te la inventas tú** (una cadena larga y aleatoria) y es la
+  que luego pide la vista de administración. Para generar una:
+  `python -c "import secrets; print(secrets.token_urlsafe(32))"`. Si se
+  deja vacía, la administración queda deshabilitada.
+
 Todos los comandos se lanzan desde la raíz del repositorio:
 
 ```bash
